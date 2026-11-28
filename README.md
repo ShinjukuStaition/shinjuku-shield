@@ -591,6 +591,9 @@ to pay again.
 You need Node.js 24.22.1 or later (or Node.js 22.23.4 or later), on Windows or Linux. macOS is not supported
 yet.
 
+On a minimal Linux server (for example Ubuntu Server), Node.js 25 and later need the library libatomic1 first:
+`sudo apt install libatomic1` (Ubuntu, Debian) or `sudo dnf install libatomic` (Fedora).
+
 The stable version is 0.3.281 (wallet release `8d5479bf`, pinned 2026-11-26).
 Every command here names it. Setup prints host lines that name this exact version.
 It uses npm tag `latest`.
@@ -1603,6 +1606,7 @@ is in the [changelog](CHANGELOG.md).
 | 2026-11-28 (candidate, npm `next`, 0.3.295) | [`d8205844`](https://shinjukustaition.com/wallet/d8205844/shinjuku-wallet.mjs) | `d8205844354aaf17336bed58295aa2bcb803a1cf5adcfa87f5517605745b1469` | 12,561,736 | [`ce2b7def`](https://shinjukustaition.com/proof-tools/ce2b7def/SHA256SUMS) | `ce2b7def940c93ff2436b876aad1b2a2f1447f06f78355dad4f594111d118ff6` | 36 (205,457,689 bytes) |
 | 2026-11-28 (candidate, npm `next`, 0.3.296) | [`b64705ea`](https://shinjukustaition.com/wallet/b64705ea/shinjuku-wallet.mjs) | `b64705ea31de172770f1dea26ffc9d121c4ac79a8b003912fdd1c19435b324de` | 12,580,624 | [`ce2b7def`](https://shinjukustaition.com/proof-tools/ce2b7def/SHA256SUMS) | `ce2b7def940c93ff2436b876aad1b2a2f1447f06f78355dad4f594111d118ff6` | 36 (205,457,689 bytes) |
 | 2026-11-28 (candidate, npm `next`, 0.3.297) | [`a881fa61`](https://shinjukustaition.com/wallet/a881fa61/shinjuku-wallet.mjs) | `a881fa6116cd632a07c48f01026d5c7c73ac8ddc335f91e17ce5376ca3fce063` | 12,594,789 | [`ce2b7def`](https://shinjukustaition.com/proof-tools/ce2b7def/SHA256SUMS) | `ce2b7def940c93ff2436b876aad1b2a2f1447f06f78355dad4f594111d118ff6` | 36 (205,457,689 bytes) |
+| 2026-11-28 (candidate, npm `next`, 0.3.298) | [`e791c984`](https://shinjukustaition.com/wallet/e791c984/shinjuku-wallet.mjs) | `e791c98408cfa024b21c3f32145bd74959be66aeded4ec1b63b0d3bdf0b9978e` | 12,613,235 | [`ce2b7def`](https://shinjukustaition.com/proof-tools/ce2b7def/SHA256SUMS) | `ce2b7def940c93ff2436b876aad1b2a2f1447f06f78355dad4f594111d118ff6` | 36 (205,457,689 bytes) |
 
 Beside each wallet file, the website also serves `LICENSE.txt` (the
 copyright notice), `THIRD_PARTY_NOTICES.txt` (the open-source licenses inside
