@@ -4,6 +4,31 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-11-30: wallet release `aefd3cbb`, npm `shinjuku@0.3.312` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version 0.3.281. To try the candidate, install its
+exact version. It is `0.3.311` with these changes:
+
+- A payment over Tor to a seller that did not answer tries again on a new
+  Tor route while the payment has time. Nothing is paid on a route that
+  got no answer.
+- A new Tor route for one payment no longer cuts the open requests of
+  other payments.
+- A payment to a link that the seller did not answer says so in plain
+  words: that nothing was paid, how many tries the wallet made, and the
+  one step to take next.
+- While the wallet tries a new Tor route, a line says so, also in AI
+  apps.
+- `add-funds`, `pay-me` and `shield` take the amount alone, for example
+  `shinjuku add-funds 0.05`, as `unshield` does.
+- A send with a balance of 0 USDC says it never started and names the
+  step to add money.
+- The list of AI apps in setup says which apps have this wallet already,
+  and which have an entry of another wallet folder.
+- An install error from npm is read from npm's own line, so a time-out
+  on the network gets another try.
+
 ## 2026-11-29: wallet release `a91f05b5`, npm `shinjuku@0.3.311` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
