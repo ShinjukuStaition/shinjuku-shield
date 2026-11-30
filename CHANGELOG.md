@@ -4,6 +4,89 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-11-29: wallet release `a91f05b5`, npm `shinjuku@0.3.311` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version 0.3.281. To try the candidate, install its
+exact version. It is `0.3.300` with these changes:
+
+- The end of setup names the AI apps that can start the wallet, also
+  when the wallet program could not be saved on this computer, and the
+  one step that fixes it for the other apps.
+- When the download of the wallet program over Tor fails, setup does not
+  download it again for each AI app.
+- The download over Tor tries a new route when a route cannot reach npm,
+  gives each try more time, and stops within a few minutes.
+- While the wallet waits for a deposit, a line under the wait counts down to
+  the next check and says when a check runs.
+- The QR code for a deposit follows the window when it gets smaller or
+  larger; a window too short for the code shows the address.
+- The chat draws its recent lines again after the window changes size.
+- Setup asks before it changes an AI app entry that another wallet
+  folder wrote, and keeps that entry when it cannot ask.
+- A payment your private balance cannot pay names what it needs (the
+  seller's price plus Shinjuku's fee), what you can spend now, and the
+  least amount to add.
+- A send of the whole balance that sends less than its question named
+  says so, with both amounts.
+- The line that says a server asked the wallet to slow down shows again
+  while that wait goes on.
+- A balance read that could not reach the chain shows the older number
+  with one line that says so, and no error lines above it.
+- A warning about deposit addresses that were not checked names its
+  reason in plain words.
+- A first balance read of a long private history shows its progress
+  from the start.
+- Setup that adds an AI app which is not on this computer yet writes the
+  app's entry and says that the app is not on this computer.
+- A history read or a balance read whose connection timed out tries
+  again by time.
+- More answers for agent apps name no clock time.
+- A private AI question names the price Shinjuku quoted for a short
+  question to that model, with its time, before it pays.
+- A wallet with no payment limit never shows that as a price limit in
+  any message.
+- An AI app on this computer starts the wallet after setup, also after
+  you run setup a second time.
+- Setup says an AI app has the wallet only after that app started this
+  exact wallet version, and it names any app it could not add.
+- A private AI question that meets a busy AI service waits and asks
+  again; it no longer ends with no answer and no words.
+- A private AI question asked by an app gets its refusal as one line the
+  app can read.
+- A payment that waits to try again, or to read a refused payment again,
+  stays open until it has its answer; before, that wait could end it
+  with no words.
+- A send or a payment that got no answer from the network goes on by
+  itself while its time allows, and it never sends twice.
+- Every retry goes by time, not by a fixed count: setup's downloads, the
+  Tor download, the install of the shinjuku command, Tor restarts, add
+  funds and balance reads.
+- A balance from an old read is read again from the chain first. When
+  that read fails, the wallet says the number is from an older read.
+- A send of the whole balance reads it from the chain before it asks.
+- A refusal for a too-low balance gives the number read from the chain
+  just now.
+- A send that failed before it signed anything no longer asks about an
+  earlier send on the next run.
+- Long waits show a line while they wait.
+- Add funds draws its screen again without an old line after the window
+  size changes.
+- Add funds reads the history of private deposits again by itself when
+  it does not answer (nothing was sent).
+- A chain read whose connection fails is sent once more, as a read that
+  timed out already was.
+- A second send of the same amount to the same address, made while
+  another window of the wallet sends it, sends nothing new.
+- A Tor start that stalls early gets a restart.
+- The wallet starts with about 80 MB less memory.
+- Add funds names in plain words what did not answer when it tries
+  again.
+- A command that stops because a server did not answer says so in
+  plain words, with the one step to take.
+- Answers for agent apps no longer tell the agent to wait a number of
+  seconds or minutes, or to ask again on a timer.
+
 ## 2026-11-28: wallet release `f4212d55`, npm `shinjuku@0.3.300` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
