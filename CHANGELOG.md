@@ -4,6 +4,36 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-11-30: wallet release `323d6714`, npm `shinjuku@0.3.313` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version 0.3.281. To try the candidate, install its
+exact version. It is `0.3.312` with these changes:
+
+- "Pay a link" on the home screen works with a seller that asks for a
+  filled-in form: the wallet asks the seller's questions one at a time in
+  plain words, shows the price, and pays only after you answer y.
+- Over Tor, the wallet stops trying a seller after four Tor routes when
+  none of them answered, and says that nothing was paid.
+- The home screen lists every AI app that has this wallet, also an app
+  whose entry starts the saved wallet program directly, and names an app
+  it cannot read instead of leaving it out.
+- A send of your whole balance goes out in whole cents also when you type
+  the exact amount, as `all` does. The question says why, and that the
+  part below one cent pays your next payment.
+- A pay-me link below 0.01 USDC gets one plain sentence: the smallest
+  amount, and what to ask for instead.
+- An AI app checks the price before it pays, and a payment cap you set
+  stays your cap in every answer.
+- An AI app finds, prices and pays a paid service only when you ask for
+  it. When a seller cannot be paid, it offers you another seller instead
+  of paying one by itself.
+- A Windows folder path in a `--json` line keeps the line valid JSON.
+- A wallet with a new Tor reaches Shinjuku's server more reliably: it tries
+  all of the server's Tor addresses at once and keeps the first that answers.
+- When Shinjuku's server does not answer the wallet's settings read, the
+  wallet says that it got no answer, and never that the settings are not
+  valid.
 ## 2026-11-30: wallet release `aefd3cbb`, npm `shinjuku@0.3.312` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
