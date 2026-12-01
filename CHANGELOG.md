@@ -4,6 +4,19 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-01: wallet release `94bd515c`, npm `shinjuku@0.3.316` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version 0.3.281. To try the candidate, install its
+exact version. It is `0.3.315` with these changes:
+
+- Setting up the private AI keeps one copy of its plugin in your AI app.
+  Before, an app that already had the plugin could list it twice.
+- When the private AI stops before a costly question, it names the model
+  the way the AI app's own model list shows it.
+- Setup says where the wallet's tab is in your AI app: beside its Files
+  tab in the right sidebar.
+
 ## 2026-12-01: wallet release `8faff317`, npm `shinjuku@0.3.315` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
