@@ -4,6 +4,27 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-01: wallet release `b3ed03d6`, npm `shinjuku@0.3.320` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version 0.3.281. To try the candidate, install its
+exact version. It is `0.3.319` with these changes:
+
+- A pay-me link takes one payment, like an invoice. When your wallet
+  already paid a link, paying it again in the terminal or through your AI
+  says, for example, "This link was already paid (0.01 USDC, 16:34 UTC,
+  transaction ...). Nothing was paid again. To pay this person again, ask
+  them for a new link." Nothing is paid twice. When you ask your AI
+  whether a link was paid, it asks the wallet about that exact link
+  (and asks you first if paying it would send money), not the list of
+  past payments.
+- In the terminal's "pay a link" job, text that is not a link says so in
+  plain words, with an example of a link. Restore checks that the
+  recovery file opens before it changes anything. A number that is not
+  in a menu is asked again.
+- When a seller takes a network this wallet cannot pay on, the wallet
+  names that network.
+
 ## 2026-12-01: wallet release `5ace8767`, npm `shinjuku@0.3.319` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
