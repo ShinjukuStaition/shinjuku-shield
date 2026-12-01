@@ -4,6 +4,30 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-01: wallet release `8faff317`, npm `shinjuku@0.3.315` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version 0.3.281. To try the candidate, install its
+exact version. It is `0.3.314` with these changes:
+
+- In the private AI chat, `/exit` (or `/quit`, `/q`) typed at the first
+  question ends the chat with one line. Before, it also said a chat mode
+  was picked.
+- When an AI app shows a send, it says "nothing was sent" only when the
+  wallet said so. When the wallet's words leave it open, the app says it
+  cannot tell yet, and it shows the wallet's own wait lines first.
+- Your balance shows right away after several AI answers in a row.
+- The wallet no longer pauses for seconds after a payment while it checks
+  its history.
+- When the private AI suggests another model to pick, it names that model
+  the way the AI app's own model list shows it.
+- When you type your whole balance in an AI app's send, the wallet sends
+  all of it in whole cents and says how much stays below one cent.
+- The `send` command's JSON answer names your private balance after the
+  send, and on a send of all the part below one cent that stays.
+- Setting up the private AI in a fresh AI app install works on the first
+  try again.
+
 ## 2026-12-01: wallet release `f8d6b93f`, npm `shinjuku@0.3.314` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
