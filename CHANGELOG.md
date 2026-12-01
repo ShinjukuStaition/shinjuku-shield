@@ -4,6 +4,29 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-01: wallet release `57e27ea4`, npm `shinjuku@0.3.321` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version 0.3.281. To try the candidate, install its
+exact version. It is `0.3.320` with these changes:
+
+- Setup asks fewer and plainer questions. Each question says what Enter
+  does. The list of agent apps puts the two most used apps first and ticks
+  only those (`a` ticks all, `n` unticks all). The backup step asks one
+  question, and there is one question about adding money.
+- At the end, setup names the apps you picked in plain words and reads
+  back each app entry it wrote. An app that was only partly added says
+  "partly added" and what to do in that app.
+- The terminal chat keeps its command line in sight in narrow windows (a
+  shorter line, down to `/help · /exit`). Pressing 1 or 2 picks the chat
+  mode at once, with no Enter.
+- When you send all of your balance, the part below one cent stays in your
+  private balance. The words now say what it is still good for: it pays AI
+  answers and seller payments, together with any money you add later.
+- When your agent app blocks a wallet tool, or you reject its approval
+  question, your AI tells you that you said no. It never suggests looser
+  approval settings or another way around the question.
+
 ## 2026-12-01: wallet release `b3ed03d6`, npm `shinjuku@0.3.320` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
