@@ -4,6 +4,17 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-01: wallet release `3d933751`, npm `shinjuku@0.3.323` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version 0.3.322. To try the candidate, install its
+exact version. It is `0.3.322` with this change:
+
+- A private balance below one cent cannot go out by itself, also as a
+  typed amount: every way to send refuses it and sends nothing, as a send
+  of all does. Before, a typed amount of it could go out. It stays in your
+  private balance and pays AI answers and seller payments.
+
 ## 2026-12-01: wallet release `ab8896af`, npm `shinjuku@0.3.322` (stable, npm tag `latest`)
 
 The new stable version. It replaces `0.3.281` (wallet release `8d5479bf`). It is
