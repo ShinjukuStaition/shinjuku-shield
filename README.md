@@ -423,7 +423,8 @@ of its own on 0.3.131: one question with `shinjuku infer`. On Windows, type
 - **Private AI address for your apps** (`shinjuku infer start`,
   `inference_server`). A local OpenAI-compatible address
   (`http://127.0.0.1:11402/v1`) with an API key. Any app that speaks the
-  OpenAI chat API, streaming included, gets private paid answers. It runs in
+  OpenAI chat API gets private paid answers. The address accepts the streaming
+  format, and the text arrives when the answer is complete. It runs in
   the background after the terminal closes, but not after the computer
   restarts: then run `shinjuku infer start` again (the API key
   stays the same). Ask: "Start my local private AI address." Terminal: `shinjuku infer start`, `shinjuku infer status`,
@@ -1612,6 +1613,7 @@ is in the [changelog](CHANGELOG.md).
 | 2026-11-29 (candidate, npm `next`, 0.3.311) | [`a91f05b5`](https://shinjukustaition.com/wallet/a91f05b5/shinjuku-wallet.mjs) | `a91f05b5cb2ae5b930658fa40ed105a746267bf218aebf740ed1c172b973869f` | 12,884,158 | [`ce2b7def`](https://shinjukustaition.com/proof-tools/ce2b7def/SHA256SUMS) | `ce2b7def940c93ff2436b876aad1b2a2f1447f06f78355dad4f594111d118ff6` | 36 (205,457,689 bytes) |
 | 2026-11-30 (candidate, npm `next`, 0.3.312) | [`aefd3cbb`](https://shinjukustaition.com/wallet/aefd3cbb/shinjuku-wallet.mjs) | `aefd3cbbcbda10afab7783f58a45bf206f3812e36bfbac7f6c153e70edc2bd29` | 12,937,141 | [`ce2b7def`](https://shinjukustaition.com/proof-tools/ce2b7def/SHA256SUMS) | `ce2b7def940c93ff2436b876aad1b2a2f1447f06f78355dad4f594111d118ff6` | 36 (205,457,689 bytes) |
 | 2026-11-30 (candidate, npm `next`, 0.3.313) | [`323d6714`](https://shinjukustaition.com/wallet/323d6714/shinjuku-wallet.mjs) | `323d67140412c54d6cea9e75901002dfe4a9c0acf870f870955b74807f28c14a` | 12,980,476 | [`ce2b7def`](https://shinjukustaition.com/proof-tools/ce2b7def/SHA256SUMS) | `ce2b7def940c93ff2436b876aad1b2a2f1447f06f78355dad4f594111d118ff6` | 36 (205,457,689 bytes) |
+| 2026-12-01 (candidate, npm `next`, 0.3.314) | [`f8d6b93f`](https://shinjukustaition.com/wallet/f8d6b93f/shinjuku-wallet.mjs) | `f8d6b93f2684362fd944cc03a4c61f4df11767c1ebfcb16a65eb6f35a0ee1662` | 13,040,256 | [`ce2b7def`](https://shinjukustaition.com/proof-tools/ce2b7def/SHA256SUMS) | `ce2b7def940c93ff2436b876aad1b2a2f1447f06f78355dad4f594111d118ff6` | 36 (205,457,689 bytes) |
 
 Beside each wallet file, the website also serves `LICENSE.txt` (the
 copyright notice), `THIRD_PARTY_NOTICES.txt` (the open-source licenses inside
