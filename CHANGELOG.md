@@ -4,6 +4,39 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-01: wallet release `f8d6b93f`, npm `shinjuku@0.3.314` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version 0.3.281. To try the candidate, install its
+exact version. It is `0.3.313` with these changes:
+
+- The private AI answers faster after its first question. When the wallet
+  did not know its balance yet, each answer was paid on its own (25 to 33
+  seconds for an AI app's answer with Tor); now the wallet reads the
+  balance once, and later answers took about 8 to 9 seconds in our test.
+- The private AI chat's first line says "Tor on" when Tor works. Before,
+  it could say "Tor not working" over a line that only said Tor was slow.
+- When an AI app is still getting part of your balance ready in the
+  background, a send or a payment waits for it (one line, at most two
+  minutes) and then goes on, instead of stopping with "busy".
+- When your balance is too small for a price, or not read yet, the AI app
+  says so and does not ask you to approve that payment.
+- A pay link with no private address is refused with one plain sentence,
+  and nothing is sent. The AI app does not send to the address in the link
+  unless you ask for that after you hear it.
+- Over Tor, a seller that no Tor route reaches ends in about 20 seconds
+  (before: about 45), and nothing is paid.
+- When most Tor routes to a site are silent, the words say it "may block
+  most Tor routes", and the wallet offers another seller or a try on new
+  routes.
+- Reading a URL that was free at its price check pays nothing. If the URL
+  asks a price by then, the wallet says so and pays nothing.
+- An AI question during a short restart of Shinjuku's server waits a few
+  seconds and goes through, instead of failing.
+- After an update, setup tells you to restart the AI app, and a private AI
+  address of an older version is replaced by the new one.
+- Setup no longer says the program for AI apps "is not ready" when it is
+  saved and ready.
 ## 2026-11-30: wallet release `323d6714`, npm `shinjuku@0.3.313` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
