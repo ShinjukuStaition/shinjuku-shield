@@ -16,8 +16,8 @@ x402 facilitator on Solana, inside your agent.
 | [Solana Agent Kit plugin](https://github.com/ShinjukuStaition/shinjuku-sak-plugin) | npm `solana-agent-kit-plugin-shinjuku`: the wallet as Solana Agent Kit v2 actions (`SHINJUKU_X402_PAY` and others). |
 | [prompts.md](prompts.md) | 13 plain requests, the tool that each one calls, and the shape of the answer. |
 
-All examples run `npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.281 mcp`: the stable version
-(pinned 2026-11-26, wallet release `8d5479bf`). The commands and flags come
+All examples run `npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.322 mcp`: the stable version
+(pinned 2026-12-01, wallet release `ab8896af`). The commands and flags come
 from `help mcp` and `help setup` of that release. `--prefer-offline` runs the copy of the wallet that npm saved. If npm has not saved it yet, that start asks
 npm once, directly, so npm sees your IP address that one time; later starts ask npm nothing.
 
