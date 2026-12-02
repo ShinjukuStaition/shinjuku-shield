@@ -4,6 +4,21 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-02: wallet release `bb5cc654`, npm `shinjuku@0.3.326` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version 0.3.324. To try the candidate, install its
+exact version. It is `0.3.325` with these changes:
+
+- Before setup asks about money, it says about how many short private AI
+  questions 1 USDC pays for now. Setup ends with one question: with money
+  ready, it offers your first private AI question; with no money yet, it
+  says how to add money and offers to open Shinjuku.
+- Adding money says to pick the network named Solana at an exchange, and
+  says when the money is ready to spend.
+- In the AI chat opened from the home screen, Esc at an empty line goes
+  back to the home screen.
+
 ## 2026-12-02: wallet release `4495f3b0`, npm `shinjuku@0.3.325` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
