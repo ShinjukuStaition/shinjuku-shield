@@ -19,6 +19,8 @@ npm.cmd install -g shinjuku
 shinjuku.cmd setup
 ```
 
+Windows says `shinjuku` is not recognized? Open a new terminal window. If it is still not found (for example on a second Windows account), run `npx.cmd -y shinjuku setup` and follow its prompts: setup adds npm's command folder to your PATH and tells you when to open a new window.
+
 Every wallet command works the same way after `shinjuku`, for example
 `shinjuku balance`, `shinjuku chat` or `shinjuku help` (on Windows `shinjuku.cmd balance`, `shinjuku.cmd chat` or `shinjuku.cmd help`).
 
