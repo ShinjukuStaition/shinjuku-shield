@@ -4,6 +4,20 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-02: wallet release `0e324d89`, npm `shinjuku@0.3.329` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version 0.3.324. To try the candidate, install its
+exact version. It is `0.3.328` with these changes:
+
+- The home screen shows its keys in four groups in a window of 120 columns or
+  more. A small window keeps the balance.
+- Esc goes back at the AI model list, in a chat with no question, and at the
+  question that turns Tor off. Nothing changes.
+- The logo stays whole while setup waits for Tor, and setup ends with one line
+  for each agent app.
+- Help pages mark the beta features.
+
 ## 2026-12-02: wallet release `3f824062`, npm `shinjuku@0.3.328` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
