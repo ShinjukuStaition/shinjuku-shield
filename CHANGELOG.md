@@ -4,6 +4,18 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-02: wallet release `678b3514`, npm `shinjuku@0.3.324` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version 0.3.322. To try the candidate, install its
+exact version. It is `0.3.323` with these changes:
+
+- Setup's backup step offers a folder window only on a computer that can
+  open one. Elsewhere it asks you to pick a place from a list or to type a
+  folder, and it says a window opens only when one does.
+- The AI model list names each model's zero-data-retention state as Lyber
+  states it, with one discount line for the whole list.
+
 ## 2026-12-01: wallet release `3d933751`, npm `shinjuku@0.3.323` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
