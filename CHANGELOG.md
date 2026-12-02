@@ -4,6 +4,18 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-02: wallet release `4495f3b0`, npm `shinjuku@0.3.325` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version 0.3.324. To try the candidate, install its
+exact version. It is `0.3.324` with these changes:
+
+- Your balance (`shinjuku balance` and the home screen) reads the chain
+  again when its last read is a minute old, so USDC that reached your
+  private balance shows, and a line says by how much it went up.
+- On Windows, the wallet's own Tor keeps running when an AI app restarts
+  the wallet, so the next request does not wait for a new Tor.
+
 ## 2026-12-02: wallet release `678b3514`, npm `shinjuku@0.3.324` (stable, npm tag `latest`)
 
 The new stable version. It replaces `0.3.322` (wallet release `ab8896af`). It is
