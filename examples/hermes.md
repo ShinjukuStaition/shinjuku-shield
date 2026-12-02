@@ -15,7 +15,7 @@ words. Each answer is paid from your private balance.
    by itself.
 3. In Hermes, ask in plain words which private AI models you can use, then ask one of them a question.
 
-## The stable version (0.3.322)
+## The stable version (0.3.324)
 
 You need:
 
@@ -87,7 +87,7 @@ that line instead.
 mcp_servers:
   shinjuku:
     command: npx
-    args: ["-y", "--prefer-offline", "--no-audit", "--no-fund", "shinjuku-shield@0.3.322", "mcp"]
+    args: ["-y", "--prefer-offline", "--no-audit", "--no-fund", "shinjuku-shield@0.3.324", "mcp"]
     trust: untrusted
     timeout: 600
 ```
