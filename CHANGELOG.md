@@ -4,6 +4,20 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-03: wallet release `a62c6154`, npm `shinjuku@0.3.334` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version 0.3.324. To try the candidate, install its
+exact version. It is `0.3.333` with these changes:
+
+- On Windows, Ctrl+C in a wait no longer makes the window ask "Terminate batch
+  job (Y/N)?".
+- A server that runs in your window stops with the q key. Ctrl+C works too.
+- Setup's questions say what Enter and Esc do, and a step that you skip tells
+  you which key turns it on later.
+- The private AI address lists 4,096 tokens as the answer length. When an app
+  asks for a longer answer, the answer says what that can cost.
+
 ## 2026-12-03: wallet release `f5f772ac`, npm `shinjuku@0.3.333` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
