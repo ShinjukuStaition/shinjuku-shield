@@ -4,6 +4,19 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-03: wallet release `5e5df248`, npm `shinjuku@0.3.332` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version 0.3.324. To try the candidate, install its
+exact version. It is `0.3.331` with these changes:
+
+- A payment that was prepared and never sent gives its money back by itself
+  when its price ends. Your balance says how much is set aside, and until when.
+- The AI chat keeps the last checked price for 24 hours and shows when it was
+  checked.
+- Failure texts use plain words.
+- On Windows, the window title says what runs during install and setup.
+
 ## 2026-12-03: wallet release `42542314`, npm `shinjuku@0.3.331` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
