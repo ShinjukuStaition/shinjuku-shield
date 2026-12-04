@@ -4,6 +4,31 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-04: wallet release `2c040042`, npm `shinjuku@0.3.338` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.337` with these changes:
+
+- While a payment or a send runs in the terminal, one line shows its
+  step and the seconds so far, and goes away when the result shows.
+- When you type `shinjuku`, the opening goes straight to the home
+  screen, with no empty terminal in between.
+- When a paid service answers too late to take your payment, the
+  answer says so and says that your money comes back by itself.
+- A paid service's own words reach your AI only when they help to fix
+  a refused request.
+- The private AI chat tries the list of AI models once more over new
+  Tor connections before it stops. If it stops, it says only: try
+  again with `shinjuku chat`.
+- A spending limit typed in an AI app's own Shinjuku settings can make
+  that app's limit lower, never higher.
+- Turning Tor on or off names each AI app that uses this wallet, and
+  how to restart it.
+- Plainer words on the limits screen, in setup and in AI app messages.
+- The lines that a command prints after its screen closes keep the
+  Shinjuku look.
+
 ## 2026-12-04: wallet release `9a915ef9`, npm `shinjuku@0.3.337` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
