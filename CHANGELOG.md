@@ -4,6 +4,14 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-04: wallet release `c9fef54e`, npm `shinjuku@0.3.335` (stable, npm tag `latest`)
+
+The new stable version. It replaces `0.3.324` (wallet release `678b3514`). It is
+the same wallet file as the 0.3.335 candidate entry below, with the same SHA-256.
+Set it up with one line: see Get started in the README. The candidate
+entries below, from the 0.3.335 entry down to the 0.3.325 entry, list each
+change since 0.3.324.
+
 ## 2026-12-04: wallet release `2ad7e71d`, npm `shinjuku@0.3.336` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`

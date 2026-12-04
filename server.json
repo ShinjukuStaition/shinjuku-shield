@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.ShinjukuStaition/shinjuku-shield",
   "title": "Shinjuku Shield",
-  "description": "Private x402 payments on Solana: shield, pay, and unshield USDC under caps you set.",
-  "version": "0.3.324",
+  "description": "Private x402 payments on Solana: shield, pay, and unshield USDC with optional spending limits.",
+  "version": "0.3.335",
   "websiteUrl": "https://shinjukustaition.com",
   "repository": {
     "url": "https://github.com/ShinjukuStaition/shinjuku-shield",
@@ -14,7 +14,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "shinjuku-shield",
-      "version": "0.3.324",
+      "version": "0.3.335",
       "runtimeHint": "npx",
       "runtimeArguments": [
         {
