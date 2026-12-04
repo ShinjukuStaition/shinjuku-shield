@@ -1,22 +1,39 @@
 # Claude Code
 
-On Windows, type `npm.cmd`, `npx.cmd` and `shinjuku.cmd` where a line below says `npm`, `npx` or `shinjuku`
-(they run in Command Prompt and in PowerShell). App start lines, app configs and `claude mcp add ... npx ...` lines stay as they are.
+If you installed Shinjuku with npm on Windows, type `npm.cmd`, `npx.cmd` and `shinjuku.cmd` where a line below says `npm`, `npx` or `shinjuku`.
 
-Set up Shinjuku Shield and add it to Claude Code with two commands. You
-need Node.js 24.22.1 or later (or Node.js 22.23.4 or later), on Linux or on Windows with WSL. macOS is not
+Set up Shinjuku Shield on Windows or Linux with one line. macOS is not
 supported.
 
+Windows PowerShell:
+
+```powershell
+irm https://shinjukustaition.com/install.ps1 | iex
+```
+
+Windows Command Prompt:
+
+```bat
+curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o install.cmd && install.cmd && del install.cmd
+```
+
+Linux:
+
 ```sh
-npm install -g shinjuku
+curl -fsSL https://shinjukustaition.com/install.sh | sh
+```
+
+The line installs the `shinjuku` command for your user and starts setup. It needs no Node.js.
+In a new terminal window, type `shinjuku` to open it.
+
+Then add it to Claude Code:
+
+```sh
 shinjuku setup --add-to claude-code
 ```
 
-On Windows (Command Prompt or PowerShell): `npm.cmd install -g shinjuku`, then
-`shinjuku.cmd setup --add-to claude-code`.
-
 Setup makes the wallet, a random passphrase file, the checked proof tools
-(about 191 MB), and `config.json` in `~/.carbon-shielded-wallet`. In our
+(about 205 MB on Linux, 225 MB on Windows), and `config.json` in `~/.shinjuku-shield`. In our
 runs it took about 10-16 s on a fast line. It also writes a recovery file
 with the seed and the key. Copy it to two offline places, then delete it
 from this machine. `--add-to claude-code` then adds the server to Claude
@@ -25,7 +42,7 @@ Code.
 Without `--add-to`, setup prints the command. Run it once:
 
 ```sh
-claude mcp add --scope user shinjuku -- npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.324 mcp
+claude mcp add --scope user shinjuku -- npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.335 mcp
 ```
 
 What each piece of the command does:
@@ -35,7 +52,7 @@ What each piece of the command does:
 | `claude mcp add shinjuku` | Adds a stdio MCP server named `shinjuku` to Claude Code. |
 | `--scope user` | Makes the server available in all your projects. Without it, the scope is `local` (this project only). |
 | `--` | Ends the Claude Code options. All after it is the server command. |
-| `npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.324` | Runs the npm package `shinjuku-shield` at the stable version 0.3.324 from npm's saved copy: if npm has not saved it yet, the first start asks npm once, directly (npm sees your IP address that one time); later starts ask npm nothing. |
+| `npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.335` | Runs the npm package `shinjuku-shield` at the stable version 0.3.335 from npm's saved copy: if npm has not saved it yet, the first start asks npm once, directly (npm sees your IP address that one time); later starts ask npm nothing. |
 | `mcp` | The wallet command that runs the MCP server on stdio. |
 
 On native Windows, the printed command puts `cmd /c` before `npx`. With a
@@ -52,7 +69,7 @@ confirm that it may create a Shinjuku Shielded wallet on this machine, with
 the caps.
 
 - Accept: the setup runs in the background (with the proof-tool download of
-  about 191 MB). Then the same server switches to the wallet tools. You do
+  about 205 MB on Linux, 225 MB on Windows). Then the same server switches to the wallet tools. You do
   not restart it.
 - Decline: nothing is created.
 
@@ -122,7 +139,7 @@ Or add a flag to the server command. A flag wins over `config.json`:
 For example:
 
 ```sh
-claude mcp add --scope user shinjuku -- npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.324 mcp --max-per-host-day 0.5
+claude mcp add --scope user shinjuku -- npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.335 mcp --max-per-host-day 0.5
 ```
 
 `shinjuku help mcp` and `shinjuku help setup`
@@ -138,7 +155,7 @@ your wallet folder and your passphrase file. It keeps your wallet and writes
 SHIELDED_WALLET_HOME=/home/you/.shielded-wallet \
   shinjuku setup --passphrase-file /home/you/shinjuku/passphrase.txt
 claude mcp add --scope user -e SHIELDED_WALLET_HOME=/home/you/.shielded-wallet \
-  shinjuku -- npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.324 mcp
+  shinjuku -- npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.335 mcp
 ```
 
 Or give every flag yourself, as in the
@@ -148,7 +165,7 @@ Or give every flag yourself, as in the
 
 1. Type `/mcp`. The list shows `shinjuku` as connected. After setup it has
    the wallet tools, for example `wallet_balance`, `wallet_add_funds`,
-   `x402_pay` and `inference_chat`. The [README](../README.md) lists every
+   `pay_for_service` and `inference_chat`. The [README](../README.md) lists every
    tool.
 2. Ask: "what is my balance". Claude calls `wallet_balance`. The answer
    has `balanceAtomic` (what the agent can pay with) with its `breakdown`,
@@ -166,7 +183,7 @@ Or give every flag yourself, as in the
    again after 60 s.
 
 If `shinjuku` shows as failed in `/mcp`, run
-`npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.324 mcp` in a terminal. The server writes every log
+`npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.335 mcp` in a terminal. The server writes every log
 line to stderr, and an error names what is wrong.
 
 ## Sends to a new address

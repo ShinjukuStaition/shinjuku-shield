@@ -10,47 +10,42 @@ words. Each answer is paid from your private balance.
 
 1. In the Hermes app, open Capabilities > Plugins > Install from Git, and type
    `https://github.com/ShinjukuStaition/hermes-shinjuku`. Hermes installs the Shinjuku plugin. It needs Git (see "You need" below).
-2. Set up the wallet in a new Command Prompt (step 1 below): `npm.cmd install -g shinjuku`, then
-   `shinjuku.cmd setup`. Keep the default answers. Setup adds the wallet to Hermes, and an open Hermes shows it
+2. Set up the wallet in a new terminal window (step 1 below). Keep the default answers. Setup adds the wallet to Hermes, and an open Hermes shows it
    by itself.
 3. In Hermes, ask in plain words which private AI models you can use, then ask one of them a question.
 
-## The stable version (0.3.324)
+## The stable version (0.3.335)
 
 You need:
 
-- Node.js 24.22.1 or later, or Node.js 22.23.4 or later.
 - Linux, or Windows x64 (no WSL needed). macOS is not supported yet.
 - Git, for the plugin: Hermes installs every plugin with Git. On Windows, Git for Windows from
   https://git-scm.com/download/win (then open Hermes again); on Linux, Git from your system's packages.
 
 ### 1. Set up the wallet
 
-Linux, in a terminal:
+Windows PowerShell:
 
-```sh
-npm install -g shinjuku
-shinjuku setup
+```powershell
+irm https://shinjukustaition.com/install.ps1 | iex
 ```
 
-Windows, in PowerShell or Command Prompt:
+Windows Command Prompt:
 
 ```bat
-npm.cmd install -g shinjuku
-shinjuku.cmd setup
+curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o install.cmd && install.cmd && del install.cmd
 ```
 
-Or, without installing the `shinjuku` command. Linux:
+Linux:
 
 ```sh
-npx -y shinjuku setup
+curl -fsSL https://shinjukustaition.com/install.sh | sh
 ```
 
-Windows:
+The line installs the `shinjuku` command for your user and starts setup. It needs no Node.js.
+In a new terminal window, type `shinjuku` to open it.
 
-```bat
-npx.cmd -y shinjuku setup
-```
+If you installed Shinjuku with npm on Windows, type `npm.cmd`, `npx.cmd` and `shinjuku.cmd` where a line below says `npm`, `npx` or `shinjuku`.
 
 Setup asks two questions:
 
@@ -58,22 +53,16 @@ Setup asks two questions:
   itself runs over Tor too. On Windows the wallet starts its own Tor in the background.
 - **Your own wallet address** (optional; press Enter to skip). The wallet sends money back to you there.
 
-Setup then makes the wallet and downloads the files it needs to make private payments (about 191 MB, checked
+Setup then makes the wallet and downloads the files it needs to make private payments (about 205 MB on Linux, 225 MB on Windows, checked
 before use). It also writes a **recovery file**: copy it to two offline places, then delete it from this
 computer. It is the only way to restore the wallet.
 
 ### 2. Add the wallet to Hermes
 
-Setup can do this for you. Linux:
+Setup can do this for you:
 
 ```sh
-npx -y shinjuku setup --add-to hermes
-```
-
-Windows:
-
-```bat
-npx.cmd -y shinjuku setup --add-to hermes
+shinjuku setup --add-to hermes
 ```
 
 It writes the `shinjuku` entry into Hermes' `config.yaml` (with `trust: untrusted` and `timeout: 600`), keeps
@@ -87,7 +76,7 @@ that line instead.
 mcp_servers:
   shinjuku:
     command: npx
-    args: ["-y", "--prefer-offline", "--no-audit", "--no-fund", "shinjuku-shield@0.3.324", "mcp"]
+    args: ["-y", "--prefer-offline", "--no-audit", "--no-fund", "shinjuku-shield@0.3.335", "mcp"]
     trust: untrusted
     timeout: 600
 ```

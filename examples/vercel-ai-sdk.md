@@ -1,13 +1,12 @@
 # Vercel AI SDK
 
-On Windows, type `npm.cmd`, `npx.cmd` and `shinjuku.cmd` where a line below says `npm`, `npx` or `shinjuku`
-(they run in Command Prompt and in PowerShell). App start lines, app configs and `claude mcp add ... npx ...` lines stay as they are.
+If you installed Shinjuku with npm on Windows, type `npm.cmd`, `npx.cmd` and `shinjuku.cmd` where a line below says `npm`, `npx` or `shinjuku`.
 
 Two ways to use the wallet from the [Vercel AI SDK](https://ai-sdk.dev):
 
 - **Private AI answers for your app** (below, first): the wallet's private AI
   address is the model. You need no other AI account: each answer is paid
-  from your private balance, through Tor.
+  from your private balance, through Tor while Tor is on (the default).
 - **The wallet's tools for your agent** (further down): your app's model calls
   the wallet (balance, pay a link, add funds) through `@ai-sdk/mcp`.
 
@@ -15,14 +14,37 @@ Two ways to use the wallet from the [Vercel AI SDK](https://ai-sdk.dev):
 
 ### 1. Set up the wallet and start the address
 
+Windows PowerShell:
+
+```powershell
+irm https://shinjukustaition.com/install.ps1 | iex
+```
+
+Windows Command Prompt:
+
+```bat
+curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o install.cmd && install.cmd && del install.cmd
+```
+
+Linux:
+
 ```sh
-npm install -g shinjuku
-shinjuku setup
+curl -fsSL https://shinjukustaition.com/install.sh | sh
+```
+
+The line installs the `shinjuku` command for your user and starts setup. It needs no Node.js.
+In a new terminal window, type `shinjuku` to open it.
+
+Then pick a model and start the address:
+
+```sh
+shinjuku model
+shinjuku model 2
 shinjuku infer start
 ```
 
-On Windows (Command Prompt or PowerShell): `npm.cmd install -g shinjuku`,
-`shinjuku.cmd setup`, then `shinjuku.cmd infer start`.
+`shinjuku model` (beta) shows the models. `shinjuku model 2` picks the second one: use the number or name you want.
+Both pay nothing.
 
 `infer start` prints the address (`base_url http://127.0.0.1:11402/v1`) and an
 API key. Put the key where your program can find it: `set OPENAI_API_KEY=<your key>`
@@ -51,32 +73,45 @@ const shinjuku = createOpenAICompatible({
 });
 
 const { text } = await generateText({
-  model: shinjuku("qwen3-8-flash"),
+  model: shinjuku("shinjuku"),
   maxOutputTokens: 4096,
   prompt: "What is the capital of Japan?",
 });
 console.log(text);
 ```
 
-`qwen3-8-flash` thinks before it answers, so it needs `maxOutputTokens` of at
-least 4096 (a short question costs about 0.003 USDC, at most 0.011 USDC). For
-the other models, 256 is the smallest. `GET http://127.0.0.1:11402/v1/models`
+The model name `shinjuku` means the model you picked. The models think before
+they answer, so use a `maxOutputTokens` of at least 256. `GET http://127.0.0.1:11402/v1/models`
 lists the models with their prices.
 
 ## The wallet's tools for your agent
 
 The AI SDK reads MCP servers through `@ai-sdk/mcp`. It runs the same
-`shinjuku-shield@0.3.324 mcp` server as the other examples, so you do not need
+`shinjuku-shield@0.3.335 mcp` server as the other examples, so you do not need
 another package.
 
 ### 1. Set up the wallet in a terminal
 
-```sh
-npm install -g shinjuku
-shinjuku setup
+Windows PowerShell:
+
+```powershell
+irm https://shinjukustaition.com/install.ps1 | iex
 ```
 
-On Windows (Command Prompt or PowerShell): `npm.cmd install -g shinjuku`, then `shinjuku.cmd setup`.
+Windows Command Prompt:
+
+```bat
+curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o install.cmd && install.cmd && del install.cmd
+```
+
+Linux:
+
+```sh
+curl -fsSL https://shinjukustaition.com/install.sh | sh
+```
+
+The line installs the `shinjuku` command for your user and starts setup. It needs no Node.js.
+In a new terminal window, type `shinjuku` to open it.
 
 Setup creates the wallet only after you confirm it. An AI SDK app does not
 show that confirmation to you, so run setup once in a terminal first. If you
@@ -103,7 +138,7 @@ import { anthropic } from "@ai-sdk/anthropic";
 const shinjuku = await createMCPClient({
   transport: new Experimental_StdioMCPTransport({
     command: "npx",
-    args: ["-y", "--prefer-offline", "--no-audit", "--no-fund", "shinjuku-shield@0.3.324", "mcp", "--max-payment", "0.05"],
+    args: ["-y", "--prefer-offline", "--no-audit", "--no-fund", "shinjuku-shield@0.3.335", "mcp", "--max-payment", "0.05"],
   }),
 });
 

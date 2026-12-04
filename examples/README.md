@@ -1,7 +1,6 @@
 # Examples
 
-On Windows, type `npm.cmd`, `npx.cmd` and `shinjuku.cmd` where a line below says `npm`, `npx` or `shinjuku`
-(they run in Command Prompt and in PowerShell). App start lines, app configs and `claude mcp add ... npx ...` lines stay as they are.
+If you installed Shinjuku with npm on Windows, type `npm.cmd`, `npx.cmd` and `shinjuku.cmd` where a line below says `npm`, `npx` or `shinjuku`.
 
 Configs and walkthroughs for the Shinjuku Shield MCP server: the private
 x402 facilitator on Solana, inside your agent.
@@ -16,8 +15,8 @@ x402 facilitator on Solana, inside your agent.
 | [Solana Agent Kit plugin](https://github.com/ShinjukuStaition/shinjuku-sak-plugin) | npm `solana-agent-kit-plugin-shinjuku`: the wallet as Solana Agent Kit v2 actions (`SHINJUKU_X402_PAY` and others). |
 | [prompts.md](prompts.md) | 13 plain requests, the tool that each one calls, and the shape of the answer. |
 
-All examples run `npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.324 mcp`: the stable version
-(pinned 2026-12-02, wallet release `678b3514`). The commands and flags come
+All examples run `npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.335 mcp`: the stable version
+(pinned 2026-12-04, wallet release `c9fef54e`). The commands and flags come
 from `help mcp` and `help setup` of that release. `--prefer-offline` runs the copy of the wallet that npm saved. If npm has not saved it yet, that start asks
 npm once, directly, so npm sees your IP address that one time; later starts ask npm nothing.
 
@@ -34,28 +33,39 @@ npm once, directly, so npm sees your IP address that one time; later starts ask 
 Each step shows what you do, or what you say to the agent and the tool that
 the agent calls. Tool arguments are in atomic USDC: 1000000 = 1 USDC. Flags you type (setup, mcp) are in USDC: 0.05 = 5 cents.
 
-### 1. Install Node.js 24.22.1 or later (or Node.js 22.23.4 or later)
+### 1. Have Node.js for the configs below
 
-```sh
-node --version
-```
-
-The output must be `v22` or higher.
+The install line in step 2 needs no Node.js. The example configs start with `npx`: they need
+Node.js 24.22.1 or later, or Node.js 22.23.4 or later.
 
 ### 2. Set it up in a terminal
 
-```sh
-npm install -g shinjuku
-shinjuku setup
+Windows PowerShell:
+
+```powershell
+irm https://shinjukustaition.com/install.ps1 | iex
 ```
 
-On Windows (Command Prompt or PowerShell): `npm.cmd install -g shinjuku`, then `shinjuku.cmd setup`.
+Windows Command Prompt:
+
+```bat
+curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o install.cmd && install.cmd && del install.cmd
+```
+
+Linux:
+
+```sh
+curl -fsSL https://shinjukustaition.com/install.sh | sh
+```
+
+The line installs the `shinjuku` command for your user and starts setup. It needs no Node.js.
+In a new terminal window, type `shinjuku` to open it.
 
 In our runs, setup took about 10-16 s on a fast line, with the proof-tool
-download of about 191 MB. Add `--add-to claude-code` (or `claude-desktop`,
-`cursor`) to also add the server to that host's config.
+download of about 205 MB on Linux, 225 MB on Windows. `shinjuku setup --add-to claude-code` (or
+`claude-desktop`, `cursor`) also adds the server to that host's config.
 
-Setup writes to `~/.carbon-shielded-wallet`:
+Setup writes to `~/.shinjuku-shield`:
 
 - The wallet, a random passphrase file (readable by you alone, never
   printed), the proof tools (every file checked), and `config.json`.
@@ -78,7 +88,7 @@ You can also add the server first and skip step 2:
 |---|---|
 | "what is my balance" | `shinjuku_setup`. Your client asks you to confirm that it may create a Shinjuku Shielded wallet on this machine, with the caps. |
 
-Accept. The setup runs (with the proof-tool download of about 191 MB) and
+Accept. The setup runs (with the proof-tool download of about 205 MB on Linux, 225 MB on Windows) and
 the same server switches to the wallet tools. If your client cannot show the
 question, run `shinjuku setup` in a terminal, then restart
 the agent host.
@@ -120,16 +130,16 @@ that do not show this wallet. For the exchange route in a terminal, see
 
 | You say | The agent calls |
 |---|---|
-| "find a seller of weather data" | `x402_discover`. It searches public x402 listings on your machine and pays nothing. The first call takes about 15 s. |
-| "what does https://seller.example/report cost?" | `x402_preview {url}`. It pays nothing. It shows the seller's price and whether your caps allow it. |
-| "pay it" | `x402_pay {url}`. It pays the seller's price from your shielded balance and returns the answer. |
+| "find a seller of weather data" | `find_paid_services`. It searches public x402 listings on your machine and pays nothing. The first call takes about 15 s. |
+| "what does https://seller.example/report cost?" | `check_price {url}`. It pays nothing. It shows the seller's price and whether your caps allow it. |
+| "pay it" | `pay_for_service {url}`. It pays the seller's price from your shielded balance and returns the answer. |
 
 A paid answer has `paid: true` and a `transaction`. The agent must not say
 that a payment happened without a `transaction`. A URL that does not answer
 HTTP 402 is fetched once, and nothing is paid. A price above your caps is
 refused before anything is signed. A standard `exact` seller (Coinbase CDP,
 PayAI, or any other facilitator) is paid through Shinjuku: the wallet pays
-us privately, the price plus a flat fee (`x402_preview` shows `feeAtomic`
+us privately, the price plus a flat fee (`check_price` shows `feeAtomic`
 and `totalAtomic`), and we pay the seller from our own float. If that seller
 does not take the payment, the refund comes back to your balance by itself
 within about 7 minutes. An image answer comes back as an image, and the file
