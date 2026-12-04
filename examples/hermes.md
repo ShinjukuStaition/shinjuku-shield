@@ -47,11 +47,14 @@ In a new terminal window, type `shinjuku` to open it.
 
 If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, type that line in Command Prompt.
 
-Setup asks two questions:
+Setup asks these questions, in this order:
 
+- **Make a new wallet, or restore one?** Enter makes a new wallet.
 - **Use Tor?** Tor hides your internet address from the sites the wallet pays and reads. With Tor, setup
   itself runs over Tor too. On Windows the wallet starts its own Tor in the background.
-- **Your own wallet address** (optional; press Enter to skip). The wallet sends money back to you there.
+- **Where to save your backup?** Type a number from the list or a folder.
+- **Add Shinjuku to your AI apps?** Only when setup finds some on this computer.
+- **How much USDC to add now?** Press Enter to add money later.
 
 Setup then makes the wallet and downloads the files it needs to make private payments (about 205 MB on Linux, 225 MB on Windows, checked
 before use). It also writes a **recovery file**: copy it to two offline places, then delete it from this

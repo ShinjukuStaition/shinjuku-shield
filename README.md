@@ -174,8 +174,10 @@ it. On Windows and on Linux x64 the wallet runs its own Tor in the background: y
 
    If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, type that line in Command Prompt.
 
-   Setup asks whether to use Tor and for your own wallet address (optional;
-   Enter keeps the default or skips).
+   Setup asks these questions, in this order: make a new wallet or restore one; use Tor
+   (Enter = yes); where to save your backup; which AI apps on this computer to add Shinjuku
+   to (only when it finds some); and how much USDC to add (Enter = add money later). At the
+   end it asks one more question: open Shinjuku now. Enter keeps the default at each one.
    It makes the wallet on your machine and a private passphrase file, and
    downloads every proof file it needs (about 205 MB on Linux, 225 MB on Windows, checked by hash).
 
@@ -653,11 +655,12 @@ Linux:
 curl -fsSL https://shinjukustaition.com/install.sh | sh
 ```
 
-It asks whether to use Tor and for your own wallet address (optional: your
-agent can then send money back to you without asking for it). When the
-`shinjuku` command is not installed yet, it offers to install it. Enter keeps
-the default or skips. At the end it offers
-to add funds (Enter skips). `--yes` asks nothing. `--add-to claude-code` (or
+It asks, in this order: make a new wallet or restore one; use Tor; where to
+save your backup; which AI apps on this computer to add Shinjuku to (only when
+it finds some); and how much USDC to add (Enter skips). When the `shinjuku`
+command is not installed yet, it offers to install it. Enter keeps the default
+or skips. A first setup does not ask for your own wallet address: you confirm
+each send out when you make it. `--yes` asks nothing. `--add-to claude-code` (or
 `claude-desktop`, `cursor`) also adds the server to that host's config; if
 Claude Code already has a wallet entry for another wallet folder, setup asks
 before it replaces it. In our 0.3.131 runs (2026-10-30), setup took about 17 s
