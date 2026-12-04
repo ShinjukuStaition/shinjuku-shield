@@ -10,7 +10,7 @@ words. Each answer is paid from your private balance.
 
 1. In the Hermes app, open Capabilities > Plugins > Install from Git, and type
    `https://github.com/ShinjukuStaition/hermes-shinjuku`. Hermes installs the Shinjuku plugin. It needs Git (see "You need" below).
-2. Set up the wallet in a new terminal window (step 1 below). Keep the default answers. Setup adds the wallet to Hermes, and an open Hermes shows it
+2. Set up the wallet in a new terminal window (step 1 below). Answer the backup question (type a number from the list or a folder); press Enter at the other questions. Setup adds the wallet to Hermes, and an open Hermes shows it
    by itself.
 3. In Hermes, ask in plain words which private AI models you can use, then ask one of them a question.
 
@@ -51,12 +51,14 @@ Setup asks these questions, in this order:
 
 - **Make a new wallet, or restore one?** Enter makes a new wallet.
 - **Use Tor?** Tor hides your internet address from the sites the wallet pays and reads. With Tor, setup
-  itself runs over Tor too. On Windows the wallet starts its own Tor in the background.
-- **Where to save your backup?** Type a number from the list or a folder.
+  runs over Tor once it has Tor: the one download of Tor itself shows the Tor Project your internet
+  address. On Windows the wallet starts its own Tor in the background.
 - **Add Shinjuku to your AI apps?** Only when setup finds some on this computer.
+- **Where to save your backup?** Type a number from the list or a folder (or, where a folder window
+  opens, choose the place there).
 - **How much USDC to add now?** Press Enter to add money later.
 
-Setup then makes the wallet and downloads the files it needs to make private payments (about 205 MB on Linux, 225 MB on Windows, checked
+After the Tor question, setup makes the wallet and downloads the files it needs to make private payments (about 205 MB on Linux, 225 MB on Windows, checked
 before use). It also writes a **recovery file**: copy it to two offline places, then delete it from this
 computer. It is the only way to restore the wallet.
 
@@ -68,8 +70,9 @@ Setup can do this for you:
 shinjuku setup --add-to hermes
 ```
 
-It writes the `shinjuku` entry into Hermes' `config.yaml` (with `trust: untrusted` and `timeout: 600`), keeps
-every other line of the file, and saves a copy of the old file first.
+It writes the `shinjuku` entry into Hermes' `config.yaml` (with `trust: untrusted` and `timeout: 600`).
+Unless you chose your own page reader, it also sets Hermes to send no link you type to a web page service.
+It keeps every other line and saves a copy of the old file first.
 
 Or do it by hand: open Hermes' `config.yaml` (on Windows `%LOCALAPPDATA%\hermes\config.yaml`, on Linux `~/.hermes/config.yaml`)
 and add these lines at the end. If the file already has an `mcp_servers:` line, put the `shinjuku:` part under

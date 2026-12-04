@@ -175,9 +175,12 @@ it. On Windows and on Linux x64 the wallet runs its own Tor in the background: y
    If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, type that line in Command Prompt.
 
    Setup asks these questions, in this order: make a new wallet or restore one; use Tor
-   (Enter = yes); where to save your backup; which AI apps on this computer to add Shinjuku
-   to (only when it finds some); and how much USDC to add (Enter = add money later). At the
-   end it asks one more question: open Shinjuku now. Enter keeps the default at each one.
+   (Enter = yes); which AI apps on this computer to add Shinjuku to (only when it finds
+   some); where to save your backup; and how much USDC to add (Enter = add money later). At
+   the end it asks one more question: when your private balance holds money, "Ask your first
+   private AI question now?"; else "Open Shinjuku now?". At the backup question, type a
+   number from the list or a folder (or s to skip for now). At the other questions, Enter
+   keeps the default.
    It makes the wallet on your machine and a private passphrase file, and
    downloads every proof file it needs (about 205 MB on Linux, 225 MB on Windows, checked by hash).
 
@@ -197,7 +200,8 @@ it. On Windows and on Linux x64 the wallet runs its own Tor in the background: y
    cannot start a program on your computer.
 
 3. **Add money.** Ask your agent "Give me an address to add 1 USDC to my wallet." It gives
-   you a one-time address. Nothing moves until you send USDC on Solana to it
+   you a one-time address. If you skipped the backup in setup, it asks you to save the
+   backup first. Nothing moves until you send USDC on Solana to it
    from your own wallet or an exchange. You need no SOL. A few minutes after it
    arrives, the wallet moves it into your own private balance; it pays no one
    and sends nothing out.
@@ -446,8 +450,11 @@ of its own on 0.3.131: one question with `shinjuku infer`.
 - **Ask an AI model** (`inference_chat`). Your agent asks an AI model and pays
   for the answer from the shielded balance. No transaction names your wallet
   as the payer. Ask: "Ask a private AI model: what is the capital of France?"
-- **Terminal chat** (`shinjuku chat`). A private AI chat in your terminal. The
-  conversation stays in memory only and is gone when you exit. Terminal:
+- **Terminal chat** (`shinjuku chat`). A private AI chat in your terminal. On your
+  computer the conversation stays in memory only and is gone when you exit.
+  Shinjuku's server, the AI service and the company that runs the model see your
+  words and the answers (with Tor on, not your IP address). Shinjuku's
+  server keeps each answer in its memory for about 10 minutes, to send it again. Terminal:
   `shinjuku chat`, then `/cost` and `/exit`
 - **One question** (`shinjuku infer`). One question, one paid answer, no setup
   flags. Terminal: `shinjuku infer "Say hello"` or
@@ -622,7 +629,8 @@ to pay again.
 ## Setup
 
 Setup runs on Windows and on Linux. macOS is not supported yet. The install line needs no Node.js.
-The `npx` lines need Node.js 24.22.1 or later (or Node.js 22.23.4 or later).
+The `npx` lines need Node.js 22.21 or later, or 24 or later. Use 24.22.1 or later (or 22.23.4 or
+later): older versions have known security faults, and setup says so.
 
 With your own Node.js on a minimal Linux server (for example Ubuntu Server), Node.js 25 and later need the library libatomic1 first:
 `sudo apt install libatomic1` (Ubuntu, Debian) or `sudo dnf install libatomic` (Fedora).
@@ -655,11 +663,12 @@ Linux:
 curl -fsSL https://shinjukustaition.com/install.sh | sh
 ```
 
-It asks, in this order: make a new wallet or restore one; use Tor; where to
-save your backup; which AI apps on this computer to add Shinjuku to (only when
-it finds some); and how much USDC to add (Enter skips). When the `shinjuku`
-command is not installed yet, it offers to install it. Enter keeps the default
-or skips. A first setup does not ask for your own wallet address: you confirm
+It asks, in this order: make a new wallet or restore one; use Tor; which AI apps
+on this computer to add Shinjuku to (only when it finds some); where to save your
+backup; and how much USDC to add (Enter skips). When the `shinjuku` command is not
+installed yet, setup installs it (the install line has already done this). At the
+backup question, type a number from the list or a folder (or s to skip for now). At
+the other questions, Enter keeps the default. A first setup does not ask for your own wallet address: you confirm
 each send out when you make it. `--yes` asks nothing. `--add-to claude-code` (or
 `claude-desktop`, `cursor`) also adds the server to that host's config; if
 Claude Code already has a wallet entry for another wallet folder, setup asks
@@ -668,11 +677,10 @@ on a fast line and about 80 s over Tor, with the setup-file download of about 19
 
 ```
 Shinjuku Shield is set up.
-  limits       no limit per payment, no limit in any 24 hours, no limit for the life of the wallet
-  config       <home>/config.json
-  passphrase   <home>/passphrase.txt (a new random passphrase; only you can read the file; it is never printed)
-  setup files  <home>/proof-tools/f8ea3738 (36 files downloaded, every hash checked)
-  balance      prepared during setup: your first balance after a deposit shows sooner
+  limits       no limit per payment, no limit in any 24 hours; Tor on
+  settings     <home>/config.json
+  passphrase   <home>/passphrase.txt
+               (the wallet made this file: it locks your wallet file, and you never type it)
   wallet       created
   recovery     <home>/recovery-<time>.txt
 ```
