@@ -33,7 +33,7 @@ irm https://shinjukustaition.com/install.ps1 | iex
 Windows Command Prompt:
 
 ```bat
-curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o install.cmd && install.cmd && del install.cmd
+curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o "%TEMP%\install.cmd" && "%TEMP%\install.cmd" && del "%TEMP%\install.cmd"
 ```
 
 Linux:
@@ -45,7 +45,7 @@ curl -fsSL https://shinjukustaition.com/install.sh | sh
 The line installs the `shinjuku` command for your user and starts setup. It needs no Node.js.
 In a new terminal window, type `shinjuku` to open it.
 
-If you installed Shinjuku with npm on Windows, type `npm.cmd`, `npx.cmd` and `shinjuku.cmd` where a line below says `npm`, `npx` or `shinjuku`.
+If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, type that line in Command Prompt.
 
 Setup asks two questions:
 

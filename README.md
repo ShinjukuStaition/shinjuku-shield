@@ -158,7 +158,7 @@ it. On Windows and on Linux x64 the wallet runs its own Tor in the background: y
    Windows Command Prompt:
 
    ```bat
-   curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o install.cmd && install.cmd && del install.cmd
+   curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o "%TEMP%\install.cmd" && "%TEMP%\install.cmd" && del "%TEMP%\install.cmd"
    ```
 
    Linux:
@@ -172,7 +172,7 @@ it. On Windows and on Linux x64 the wallet runs its own Tor in the background: y
    The line downloads Shinjuku from our website and Node.js from nodejs.org directly (Tor is not set
    up yet), so both see your IP address for that download.
 
-   If you installed Shinjuku with npm on Windows, type `npm.cmd`, `npx.cmd` and `shinjuku.cmd` where a line below says `npm`, `npx` or `shinjuku`.
+   If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, type that line in Command Prompt.
 
    Setup asks whether to use Tor and for your own wallet address (optional;
    Enter keeps the default or skips).
@@ -644,7 +644,7 @@ irm https://shinjukustaition.com/install.ps1 | iex
 Windows Command Prompt:
 
 ```bat
-curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o install.cmd && install.cmd && del install.cmd
+curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o "%TEMP%\install.cmd" && "%TEMP%\install.cmd" && del "%TEMP%\install.cmd"
 ```
 
 Linux:

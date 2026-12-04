@@ -1,6 +1,6 @@
 # Vercel AI SDK
 
-If you installed Shinjuku with npm on Windows, type `npm.cmd`, `npx.cmd` and `shinjuku.cmd` where a line below says `npm`, `npx` or `shinjuku`.
+If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, type that line in Command Prompt.
 
 Two ways to use the wallet from the [Vercel AI SDK](https://ai-sdk.dev):
 
@@ -23,7 +23,7 @@ irm https://shinjukustaition.com/install.ps1 | iex
 Windows Command Prompt:
 
 ```bat
-curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o install.cmd && install.cmd && del install.cmd
+curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o "%TEMP%\install.cmd" && "%TEMP%\install.cmd" && del "%TEMP%\install.cmd"
 ```
 
 Linux:
@@ -101,7 +101,7 @@ irm https://shinjukustaition.com/install.ps1 | iex
 Windows Command Prompt:
 
 ```bat
-curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o install.cmd && install.cmd && del install.cmd
+curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o "%TEMP%\install.cmd" && "%TEMP%\install.cmd" && del "%TEMP%\install.cmd"
 ```
 
 Linux:

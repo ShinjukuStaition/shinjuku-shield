@@ -1,8 +1,5 @@
 # Shinjuku Shield
 
-On Windows, type `npm.cmd`, `npx.cmd` and `shinjuku.cmd` where a line below says `npm`, `npx` or `shinjuku`
-(they run in Command Prompt and in PowerShell). App start lines, app configs and `claude mcp add ... npx ...` lines stay as they are.
-
 Shinjuku Shield is a private wallet on your own computer. It pays for paid
 web services and AI answers from your private balance, so the payment does
 not show who paid. It works inside your AI app (Claude, Cursor, Codex) and in
@@ -12,33 +9,40 @@ This is version {{VERSION}}. The command is `shinjuku`.
 
 ## Set up
 
+Windows PowerShell:
+
+```powershell
+irm https://shinjukustaition.com/install.ps1 | iex
+```
+
+Windows Command Prompt:
+
+```bat
+curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o "%TEMP%\install.cmd" && "%TEMP%\install.cmd" && del "%TEMP%\install.cmd"
+```
+
 Linux:
 
 ```sh
-npx -y shinjuku setup
+curl -fsSL https://shinjukustaition.com/install.sh | sh
 ```
 
-Windows (Command Prompt or PowerShell):
-
-```bat
-npm.cmd install -g shinjuku
-shinjuku.cmd setup
-```
-
-Windows says `shinjuku` is not recognized? Open a new terminal window. If it is still not found (for example on a second Windows account), run `npx.cmd -y shinjuku setup` and follow its prompts: setup adds npm's command folder to your PATH and tells you when to open a new window.
+The line installs the `shinjuku` command and starts setup. If you start setup with npm or npx instead,
+setup installs the command by itself.
+If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, type that line in Command Prompt.
 
 Setup does every step for you:
 
 - It makes your wallet on this computer, with a passphrase file that only you
   can read.
 - It asks "Use Tor?" (Tor hides your internet address; on by default). With
-  Tor, on Windows the wallet gets Tor and runs it in the
-  background for you: you start nothing yourself. On another system (Linux too), setup
+  Tor, on Windows and on Linux x64 the wallet gets Tor and runs it in the
+  background for you: you start nothing yourself. On another system, setup
   gives the command that starts Tor.
 - It downloads and checks the files the wallet needs (about 200 MB), so later
   payments do not wait for them.
-- On Windows it puts the `shinjuku` command on your PATH: open a new window
-  after setup to type `shinjuku.cmd`.
+- It puts the `shinjuku` command on your PATH: open a new window after setup
+  to type `shinjuku`.
 - It writes a recovery file. Copy it to two offline places (for example two
   USB drives), then delete it from this computer. It is the only way to get
   your wallet back if this computer is lost.
@@ -77,7 +81,7 @@ Each answer says what happened and what to do next. A payment that the seller
 does not take comes back to your private balance by itself.
 
 Spending limits are off by default: only your balance limits a payment. To
-set limits, run `shinjuku limits` (on Windows `shinjuku.cmd limits`).
+set limits, run `shinjuku limits`.
 
 ## Private AI
 
@@ -95,13 +99,13 @@ who paid. The wallet keeps no copy of a conversation.
 ## The `shinjuku` command
 
 Every wallet command starts with `shinjuku`, for example `shinjuku balance`,
-`shinjuku add-funds` or `shinjuku chat`. `shinjuku help` lists them all. On Windows,
-type `shinjuku.cmd`, for example `shinjuku.cmd balance`.
+`shinjuku add-funds` or `shinjuku chat`. `shinjuku help` lists them all.
 
 ## What you need
 
 - Windows (x64) or Linux. macOS is not offered yet.
-- Node.js 24.22.1 or later, or Node.js 22.23.4 or later (older versions have known security faults; npm and the wallet warn about them).
+- The one-line install needs nothing more: it gets its own Node.js.
+- An npm or npx install needs Node.js 24.22.1 or later, or Node.js 22.23.4 or later (older versions have known security faults; npm and the wallet warn about them).
   `node --version` shows yours.
 
 ## If setup cannot add the wallet to your app

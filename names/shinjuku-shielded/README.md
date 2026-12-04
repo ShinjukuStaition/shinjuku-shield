@@ -9,18 +9,27 @@ keep working with it.
 
 New installs use the `shinjuku` command:
 
+Windows PowerShell:
+
+```powershell
+irm https://shinjukustaition.com/install.ps1 | iex
+```
+
+Windows Command Prompt:
+
+```bat
+curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o "%TEMP%\install.cmd" && "%TEMP%\install.cmd" && del "%TEMP%\install.cmd"
+```
+
 Linux:
 
 ```sh
-npx -y shinjuku setup
+curl -fsSL https://shinjukustaition.com/install.sh | sh
 ```
 
-Windows (Command Prompt or PowerShell):
-
-```bat
-npm.cmd install -g shinjuku
-shinjuku.cmd setup
-```
+The line installs the `shinjuku` command and starts setup. If you start setup with npm or npx instead,
+setup installs the command by itself.
+If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, type that line in Command Prompt.
 
 Docs, host configs and the release table:
 https://github.com/ShinjukuStaition/shinjuku-shield

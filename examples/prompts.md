@@ -1,6 +1,6 @@
 # Plain requests
 
-If you installed Shinjuku with npm on Windows, type `npm.cmd`, `npx.cmd` and `shinjuku.cmd` where a line below says `npm`, `npx` or `shinjuku`.
+If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, type that line in Command Prompt.
 
 Talk to your agent the way you talk to a person. The server tells the agent
 which tool fits each request. Every answer is JSON text with a `next` field

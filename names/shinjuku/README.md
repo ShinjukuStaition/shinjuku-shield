@@ -6,23 +6,30 @@ answers privately. This package runs the wallet package `shinjuku-shield` at
 the exact version it names (the same version number as this package). Your
 keys never leave your machine.
 
+Windows PowerShell:
+
+```powershell
+irm https://shinjukustaition.com/install.ps1 | iex
+```
+
+Windows Command Prompt:
+
+```bat
+curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o "%TEMP%\install.cmd" && "%TEMP%\install.cmd" && del "%TEMP%\install.cmd"
+```
+
 Linux:
 
 ```sh
-npx -y shinjuku setup
+curl -fsSL https://shinjukustaition.com/install.sh | sh
 ```
 
-Windows (Command Prompt or PowerShell):
-
-```bat
-npm.cmd install -g shinjuku
-shinjuku.cmd setup
-```
-
-Windows says `shinjuku` is not recognized? Open a new terminal window. If it is still not found (for example on a second Windows account), run `npx.cmd -y shinjuku setup` and follow its prompts: setup adds npm's command folder to your PATH and tells you when to open a new window.
+The line installs the `shinjuku` command and starts setup. If you start setup with npm or npx instead,
+setup installs the command by itself.
+If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, type that line in Command Prompt.
 
 Every wallet command works the same way after `shinjuku`, for example
-`shinjuku balance`, `shinjuku chat` or `shinjuku help` (on Windows `shinjuku.cmd balance`, `shinjuku.cmd chat` or `shinjuku.cmd help`).
+`shinjuku balance`, `shinjuku chat` or `shinjuku help`.
 
 Docs, host configs and the release table:
 https://github.com/ShinjukuStaition/shinjuku-shield
