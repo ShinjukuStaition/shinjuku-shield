@@ -4,6 +4,34 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-05: wallet release `26ace9bc`, npm `shinjuku@0.3.339` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.338` with these changes:
+
+- When you pay a link and no answer comes back, the command says that
+  the payment was sent and is still open. It names the price, how much
+  of your balance it holds until it closes, and when it closes. You
+  need to do nothing: the money that was not paid comes back by itself.
+- A new payment that meets an earlier payment that is still open says
+  when that payment closes, in plain words.
+- Keys you type while the home screen reads your balance are kept for
+  the next question.
+- The private AI chat says what a price pays for: a short question, an
+  answer of up to about 1,500 words, and a shorter answer costs the
+  same.
+- When an AI provider is busy, the wallet tries once more. If it is
+  still busy, it says so with the model's name, and nothing is paid.
+- After you make the USDC on your own address private, the balance
+  read counts in place and shows your new private balance.
+- The limits screen says that new limits count for every payment, in
+  the terminal too.
+- A paid link on the home screen that you answer with no ends with
+  "nothing was paid".
+- No empty screen shows before the home screen opens.
+- A stop you choose yourself (a no, Esc or Ctrl+C) shows no error mark.
+
 ## 2026-12-04: wallet release `2c040042`, npm `shinjuku@0.3.338` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
