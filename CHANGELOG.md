@@ -4,6 +4,32 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-05: wallet release `3e136599`, npm `shinjuku@0.3.343` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.342` with these changes:
+
+- With Tor on, `shinjuku infer models`, `shinjuku remove-from` and
+  `shinjuku uninstall` made one read of the blockchain without Tor, before
+  Tor started. The read went to Shinjuku's own server and held no wallet
+  address and no key. They no longer make that read without Tor.
+- Setup's question about adding Shinjuku to your AI apps now says what
+  adding does: that app's AI gets the wallet's tools (your balance and
+  payments), and adding pays nothing. For Hermes, it says whether private
+  AI in Hermes is already on through Hermes's own Shinjuku plugin. The end
+  of setup and the screen for adding apps (press c) give the same facts,
+  with separate steps for Hermes in a terminal and the Hermes desktop app.
+- When an app sends the same message again and its paid answer is more
+  than 10 minutes old, the private AI address answers it as a new question
+  with one new payment, also after the address restarted. Before, an app
+  could get a refusal for that message after a restart. The words for an
+  answer that was not kept now name the 10 minutes.
+- The private AI address screen names the wallet only when this computer
+  has more than one wallet folder. With Tor on, when another Shinjuku
+  address already uses the address's place, the wallet names it as
+  Shinjuku.
+
 ## 2026-12-05: wallet release `5975cb5c`, npm `shinjuku@0.3.342` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
