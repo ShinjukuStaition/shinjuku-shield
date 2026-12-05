@@ -172,7 +172,7 @@ it. On Windows and on Linux x64 the wallet runs its own Tor in the background: y
    The line downloads Shinjuku from our website and Node.js from nodejs.org directly (Tor is not set
    up yet), so both see your IP address for that download.
 
-   If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, type that line in Command Prompt.
+   If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, use the Command Prompt line above.
 
    Setup asks these questions, in this order: make a new wallet or restore one; use Tor
    (Enter = yes); which AI apps on this computer to add Shinjuku to (only when it finds

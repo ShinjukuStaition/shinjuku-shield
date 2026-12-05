@@ -25,7 +25,7 @@ curl -fsSL https://shinjukustaition.com/install.sh | sh
 
 The line installs the `shinjuku` command and starts setup. If you start setup with npm or npx instead,
 setup installs the command by itself.
-If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, type that line in Command Prompt.
+If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, use the Command Prompt line above.
 
 The README of the repository below names the exact stable version.
 

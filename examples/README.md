@@ -1,6 +1,6 @@
 # Examples
 
-If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, type that line in Command Prompt.
+If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, use the Command Prompt install line in the README's Get started section.
 
 Configs and walkthroughs for the Shinjuku Shield MCP server: the private
 x402 facilitator on Solana, inside your agent.

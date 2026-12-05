@@ -1,6 +1,6 @@
 # Claude Code
 
-If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, type that line in Command Prompt.
+If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, use the Command Prompt install line in the README's Get started section.
 
 Set up Shinjuku Shield on Windows or Linux with one line. macOS is not
 supported.

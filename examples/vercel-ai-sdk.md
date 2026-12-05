@@ -1,6 +1,6 @@
 # Vercel AI SDK
 
-If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, type that line in Command Prompt.
+If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, use the Command Prompt install line in the README's Get started section.
 
 Two ways to use the wallet from the [Vercel AI SDK](https://ai-sdk.dev):
 
