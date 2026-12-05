@@ -4,6 +4,28 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-05: wallet release `a9a0321c`, npm `shinjuku@0.3.341` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.340` with these changes:
+
+- The private AI address for your apps keeps the last model list it read.
+  When a new read of the list fails, an app gets the kept list after 3
+  seconds (for up to 24 hours), and the wallet tries the read again after
+  5 seconds.
+- In an app's chat, a refusal comes as a plain chat answer: Tor not ready,
+  a busy AI provider, or your 24-hour spending limit. That answer is not
+  paid.
+- On Linux, the private AI address can start by itself each time you log
+  in. The wallet asks once, after the address starts (Enter = yes).
+  `shinjuku infer login` shows the setting; `shinjuku infer login on` and
+  `shinjuku infer login off` change it.
+- Turning Tor on or off on the home screen ([o]) restarts a running private
+  AI address with the new setting, on the same port.
+- When Shinjuku's server does not answer the wallet's read of its payment
+  settings, or answers that it is busy, the wallet tries once more.
+
 ## 2026-12-05: wallet release `db354c52`, npm `shinjuku@0.3.340` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
