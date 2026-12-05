@@ -4,6 +4,30 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-05: wallet release `5975cb5c`, npm `shinjuku@0.3.342` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.341` with these changes:
+
+- The private AI address for your apps answers two more cases as a plain
+  chat answer. A message that was already paid once says that nothing
+  more was paid. An answer that was lost when the address restarted says
+  so: type the question again as a new message, and it is paid once.
+- When Shinjuku has just upgraded its payment program and your wallet
+  cannot check the new version yet, the private AI address says so in
+  plain words and asks you to send the message again in a minute. It
+  never pays one message twice.
+- When another program, or another Shinjuku private AI address, already
+  uses the place your address needs, the wallet says which one and what
+  to do. Nothing is paid. A start that fails shows its reason in plain
+  words.
+- Payment times name their time zone.
+- When a seller cannot receive the payment, the wallet asks Shinjuku once,
+  not twice, so "Nothing was paid" comes sooner.
+- In an agent app, the wallet's background check of the payment pool keeps
+  one steady clock from the start. A payment no longer moves that clock.
+
 ## 2026-12-05: wallet release `a9a0321c`, npm `shinjuku@0.3.341` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
