@@ -20,7 +20,8 @@ Install it once. Take your privacy everywhere you and your AI go.
   More is coming.
 - **Your keys stay with you.** The wallet makes your keys on your computer. We never hold them,
   and only they can spend your balance.
-- **No SOL needed.** Add USDC from any wallet or exchange. We pay the network fees.
+- **No SOL needed.** Add USDC from any wallet or exchange. USDC is a digital dollar: 1 USDC is
+  worth about 1 US dollar. We pay the network fees.
 
 It works today in Claude Code and in a terminal. To start, follow the line in
 [Get started](#get-started).
