@@ -4,6 +4,29 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-05: wallet release `db354c52`, npm `shinjuku@0.3.340` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.339` with these changes:
+
+- Setup says what USDC is where it first names it: a digital dollar,
+  1 USDC is worth about 1 US dollar. The setup box in an agent app says
+  the same.
+- The private AI chat says each question's own price before it pays.
+  A refusal names the limit it met and how to change it. Token prices
+  are in plain words, and `/cost` and `/help cost` are shorter.
+- The limits screen names Shinjuku's fee for a paid link from the
+  fees it last read.
+- A seller that cannot receive USDC is named in plain words: the fault
+  is on the seller's side, and nothing was paid.
+- Esc, or Enter with no link, at a home screen job's first question
+  goes straight back to the home screen.
+- The home screen's notice about an old Node.js version takes two rows,
+  so a 120 x 30 window keeps your last payments. When rows are cut for
+  room, the panel says how many more there are.
+- Long questions break between words and fit the window.
+
 ## 2026-12-05: wallet release `26ace9bc`, npm `shinjuku@0.3.339` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
