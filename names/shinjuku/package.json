@@ -21,19 +21,18 @@
     "wallet",
     "privacy"
   ],
-  "type": "module",
   "bin": {
-    "shinjuku": "shinjuku.mjs"
+    "shinjuku": "shinjuku.cjs"
   },
   "files": [
-    "shinjuku.mjs",
+    "shinjuku.cjs",
     "LICENSE.txt"
   ],
   "dependencies": {
     "shinjuku-shield": "0.0.0"
   },
   "engines": {
-    "node": "^22.21.0 || >=24.0.0"
+    "node": ">=8"
   },
   "publishConfig": {
     "access": "public"

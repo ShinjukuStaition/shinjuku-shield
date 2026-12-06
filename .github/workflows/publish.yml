@@ -218,7 +218,8 @@ jobs:
           BYTES: ${{ steps.hash.outputs.bytes }}
         run: |
           set -euo pipefail
-          for f in shinjuku-wallet.mjs shinjuku-seller.mjs LICENSE.txt THIRD_PARTY_NOTICES.txt SELLER_THIRD_PARTY_NOTICES.txt manifest.json; do
+          for f in shinjuku-wallet.mjs shinjuku-seller.mjs LICENSE.txt THIRD_PARTY_NOTICES.txt SELLER_THIRD_PARTY_NOTICES.txt manifest.json \
+            shinjuku.cjs install.sh install.ps1; do
             curl -fsS --proto '=https' --tlsv1.2 --connect-timeout 20 --max-time 60 --retry 3 --retry-all-errors \
               "$SITE/wallet/$RELEASE/$f" -o "$f"
           done
@@ -234,6 +235,21 @@ jobs:
           echo "$(jq -r '.seller.notices.sha256' manifest.json)  SELLER_THIRD_PARTY_NOTICES.txt" | sha256sum -c -
           [[ "$(stat -c %s shinjuku-seller.mjs)" == "$(jq -r '.seller.bytes' manifest.json)" ]] || { echo "::error::seller library size differs from the manifest"; exit 1; }
           head -n 1 shinjuku-wallet.mjs | grep -qx '#!/usr/bin/env node' || { echo "::error::wallet file has no node shebang"; exit 1; }
+          # The npm command is the launcher (shinjuku.cjs, old syntax): on a Node.js outside the wallet's rule it gets
+          # Shinjuku's own checked Node.js through the packaged installers' node-only mode, which are the site's own
+          # install.sh and install.ps1 of the release commit. Each file against the release's manifest; the rule is the one
+          # the wallet build names. A release built before the launcher has no `launcher` and cannot use this package.json.
+          # Session-made, 2026-12-06 (the owner, 2026-12-06 04:53 UTC: the setup gets a fitting Node.js itself).
+          [[ "$(jq -r '.launcher.file' manifest.json)" == "shinjuku.cjs" ]] || { echo "::error::manifest.json names no launcher (a release built before shinjuku.cjs)"; exit 1; }
+          echo "$(jq -r '.launcher.sha256' manifest.json)  shinjuku.cjs" | sha256sum -c -
+          [[ "$(stat -c %s shinjuku.cjs)" == "$(jq -r '.launcher.bytes' manifest.json)" ]] || { echo "::error::launcher size differs from the manifest"; exit 1; }
+          for f in install.sh install.ps1; do
+            want=$(jq -r --arg f "$f" '.installers[] | select(.file == $f) | .sha256' manifest.json)
+            [[ "$want" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::manifest.json names no $f"; exit 1; }
+            echo "$want  $f" | sha256sum -c -
+          done
+          [[ "$(jq -r '.nodeEngines' manifest.json)" == "^22.21.0 || >=24.0.0" ]] || { echo "::error::manifest.json nodeEngines is not the rule this workflow knows"; exit 1; }
+          head -n 1 shinjuku.cjs | grep -qx '#!/usr/bin/env node' || { echo "::error::launcher has no node shebang"; exit 1; }
 
       # The Tor files the wallet pins (manifest.json `tor`, the wallet's net/proxy.mjs TOR_PACKAGED): with them in the
       # package, setup with Tor makes no direct request to the Tor Project (the npm registry already serves this package).
@@ -389,6 +405,11 @@ jobs:
         run: |
           set -euo pipefail
           node shinjuku-wallet.mjs help mcp > /dev/null
+          node shinjuku.cjs help mcp > /dev/null
+          # npm picks an older version when the newest one's engines range does not fit the running Node.js (0.3.246 for
+          # npm on Node 24.13.0, 2026-11-24): the launcher's packages admit every Node.js from 8 on; the rule is the launcher's.
+          [[ "$(jq -r '.engines.node' package.json)" == ">=8" ]] || { echo "::error::shinjuku-shield engines must be >=8 (the launcher's range)"; exit 1; }
+          [[ "$(jq -r '.engines.node' ../names/shinjuku/package.json)" == ">=8" ]] || { echo "::error::shinjuku engines must be >=8 (the launcher's range)"; exit 1; }
           node --check seller.mjs
           node --check shinjuku-seller.mjs
           # The name a seller's server imports resolves to the checked file, and the name the two pointers resolve still does.
@@ -400,7 +421,7 @@ jobs:
           # A text check: loading the library needs the x402 packages, which this job does not install.
           node --input-type=commonjs -e 'const fs = require("fs"); if (!/export\s*\{[^}]*\bcreateShinjukuSeller\b[^}]*\}/.test(fs.readFileSync("shinjuku-seller.mjs", "utf8"))) throw new Error("the seller library does not export createShinjukuSeller"); const loader = fs.readFileSync("seller.mjs", "utf8"); if (!/export async function createShinjukuSeller\b/.test(loader) || !/library\.createShinjukuSeller\(/.test(loader)) throw new Error("seller.mjs does not call createShinjukuSeller");'
           npm pack --dry-run --json > "$RUNNER_TEMP/pack.json"
-          for f in shinjuku-wallet.mjs seller.mjs shinjuku-seller.mjs SELLER_THIRD_PARTY_NOTICES.txt manifest.json; do
+          for f in shinjuku-wallet.mjs seller.mjs shinjuku-seller.mjs SELLER_THIRD_PARTY_NOTICES.txt manifest.json shinjuku.cjs install.sh install.ps1; do
             jq -e --arg f "$f" '.[0].files | any(.path == $f)' "$RUNNER_TEMP/pack.json" > /dev/null || { echo "::error::the package does not hold $f"; exit 1; }
           done
           # The package holds exactly the Tor files the step above laid out from its fixed list (a release in TOR_LEGACY:
@@ -425,7 +446,7 @@ jobs:
           # The command users run is `shinjuku`; npx still runs the bin named like the package.
           [[ "$(jq -r '.name' package.json)" == "shinjuku-shield" ]] || { echo "::error::npm/package.json is not shinjuku-shield"; exit 1; }
           for b in shinjuku shinjuku-shield; do
-            [[ "$(jq -r --arg b "$b" '.bin[$b]' package.json)" == "shinjuku-wallet.mjs" ]] || { echo "::error::shinjuku-shield has no bin $b"; exit 1; }
+            [[ "$(jq -r --arg b "$b" '.bin[$b]' package.json)" == "shinjuku.cjs" ]] || { echo "::error::shinjuku-shield has no bin $b"; exit 1; }
           done
           if npm view "shinjuku-shield@$VERSION" version >/dev/null 2>&1; then echo "already published"; exit 0; fi
           npm publish --provenance --access public --tag "$DIST_TAG" --loglevel verbose
@@ -467,7 +488,8 @@ jobs:
           npm pack --pack-destination "$RUNNER_TEMP"
           mkdir -p "$RUNNER_TEMP/try/node_modules/shinjuku" "$RUNNER_TEMP/try/node_modules/shinjuku-shield"
           tar -xzf "$RUNNER_TEMP/shinjuku-$VERSION.tgz" -C "$RUNNER_TEMP/try/node_modules/shinjuku" --strip-components=1
-          cp ../../npm/package.json ../../npm/shinjuku-wallet.mjs ../../npm/manifest.json "$RUNNER_TEMP/try/node_modules/shinjuku-shield/"
-          node "$RUNNER_TEMP/try/node_modules/shinjuku/shinjuku.mjs" version | tee "$RUNNER_TEMP/version.txt"
+          cp ../../npm/package.json ../../npm/shinjuku-wallet.mjs ../../npm/manifest.json ../../npm/shinjuku.cjs ../../npm/install.sh ../../npm/install.ps1 \
+            "$RUNNER_TEMP/try/node_modules/shinjuku-shield/"
+          node "$RUNNER_TEMP/try/node_modules/shinjuku/shinjuku.cjs" version | tee "$RUNNER_TEMP/version.txt"
           grep -q "$VERSION" "$RUNNER_TEMP/version.txt" || { echo "::error::shinjuku did not run the wallet at $VERSION"; exit 1; }
           npm publish --provenance --access public --tag "$DIST_TAG" --loglevel verbose

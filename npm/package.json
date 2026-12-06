@@ -26,18 +26,22 @@
     "shielded"
   ],
   "bin": {
-    "shinjuku": "shinjuku-wallet.mjs",
-    "shinjuku-shield": "shinjuku-wallet.mjs",
-    "shinjuku-shielded": "shinjuku-wallet.mjs",
-    "shinjuku-wallet": "shinjuku-wallet.mjs"
+    "shinjuku": "shinjuku.cjs",
+    "shinjuku-shield": "shinjuku.cjs",
+    "shinjuku-shielded": "shinjuku.cjs",
+    "shinjuku-wallet": "shinjuku.cjs"
   },
   "exports": {
     "./seller": "./seller.mjs",
     "./shinjuku-wallet.mjs": "./shinjuku-wallet.mjs",
+    "./shinjuku.cjs": "./shinjuku.cjs",
     "./manifest.json": "./manifest.json",
     "./package.json": "./package.json"
   },
   "files": [
+    "shinjuku.cjs",
+    "install.sh",
+    "install.ps1",
     "shinjuku-wallet.mjs",
     "seller.mjs",
     "shinjuku-seller.mjs",
@@ -48,7 +52,7 @@
     "tor/"
   ],
   "engines": {
-    "node": "^22.21.0 || >=24.0.0"
+    "node": ">=8"
   },
   "publishConfig": {
     "access": "public",
