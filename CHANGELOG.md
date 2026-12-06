@@ -4,6 +4,40 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-06: wallet release `70f1d4dd`, npm `shinjuku@0.3.345` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.344` with these changes:
+
+- On Windows, the wallet's proof programs carry the code signature of
+  Shinjuku Staition LLC, with a timestamp. Windows shows who made each
+  program.
+- `npm install -g shinjuku` now works on Linux and Windows when the
+  computer's Node.js is too old for the wallet: at the first `shinjuku`
+  command, Shinjuku installs itself with its own checked copy of Node.js,
+  the same way as its one-line installer. Your own Node.js is not
+  changed. The packages accept any Node.js from version 8 on, so npm no
+  longer picks an older Shinjuku. On Windows, type `shinjuku` in Command
+  Prompt: a default Windows PowerShell blocks the commands that npm
+  installs.
+- When a paid question to the private AI address for your apps got no
+  answer, the wallet now decides from the chain, after a short wait,
+  whether it was paid. The same question asked again after that wait is
+  a new question, and the address no longer stays blocked until a
+  restart.
+- When the server pauses an AI credit (beta) top-up for a moment, the
+  wallet tries the top-up again after the time the server names (30
+  seconds), not after 5 minutes, and the message says so. The largest AI
+  credit top-up is now 20 USDC (it was 5 USDC).
+- Clearer messages in the private AI chat when a model is away, when the
+  payment service cannot pay the network fee, and after an answer was
+  lost: each says that nothing was paid and what to do next.
+- After an update moves your private AI address to the new version,
+  Shinjuku offers to start it when you open it.
+- The price screen no longer prints payment history lines under a
+  seller's refusal.
+
 ## 2026-12-06: wallet release `4d192d3f`, npm `shinjuku@0.3.344` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
