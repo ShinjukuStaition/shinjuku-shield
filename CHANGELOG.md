@@ -4,6 +4,31 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-06: wallet release `4d192d3f`, npm `shinjuku@0.3.344` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.343` with these changes:
+
+- Setup's questions say what each answer does. The Tor question says that
+  with yes the wallet first gets Tor once, straight from the Tor Project,
+  which sees this computer's IP address. The question about your AI apps
+  names, before you press Enter, each change that adding makes in each app
+  and how to undo it (`shinjuku help setup`).
+- The private AI address for your apps shows its answer length (an app
+  that sets none gets 4,096 tokens; a longer answer can cost more) and its
+  version. After an update, Shinjuku moves a running private AI address to
+  the new version the next time you finish setup or open Shinjuku, with
+  the same address and key.
+- A refusal that the private AI address sends into an app's chat comes in
+  whole lines, so a narrow chat window no longer breaks it inside words.
+- Once Tor runs, the wallet refuses every direct connection to the
+  internet that does not go through Tor, also one made with Node.js's own
+  web modules. The wallet's restart of Tor after an onion stops answering
+  now waits for the old Tor to end.
+- A seller service that does not use Tor is named so on the home screen's
+  privacy row and in the Tor screen (press o).
+
 ## 2026-12-05: wallet release `3e136599`, npm `shinjuku@0.3.343` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
