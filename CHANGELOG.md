@@ -4,6 +4,39 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-07: wallet release `39ec580f`, npm `shinjuku@0.3.346` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.345` with these changes:
+
+- Spending limits: when you raise or remove your total limit or your
+  24-hour limit, the limit for one payment that it lowered comes back
+  to the value you set. `shinjuku limits` now tells you when your agent
+  app has its own lower limit for one payment, and how to remove it.
+- When adding money to your AI credit (beta) would go past your limit
+  for all payments, the wallet skips the top-up. It pays that question
+  once from your private balance, and the message names your limit.
+  Before, the message said only that the top-up "could not be made just
+  now".
+- Running setup again keeps the settings that setup does not ask about,
+  and it keeps the spending limits that you chose.
+- A private AI question that your limit for one payment stopped now
+  tries your AI credit (beta) first after you raise the limit. Before,
+  it was paid directly at its full price.
+- When the same AI question is tried again while its first try is
+  already set to be paid from your AI credit, the wallet stops the
+  second try and says so in plain words: ask a new question.
+- A restore of a wallet with much AI credit (beta) history now waits
+  for Shinjuku's limit of reads a minute and tells you, and reads the
+  whole credit back. If the time runs out first, it says so and keeps
+  the part it read. Shinjuku now allows six times more of these reads
+  a minute (120, it was 20), so only a very long history waits.
+- Your balance now shows AI credit (beta) that came back from a stopped
+  question, with no need to ask a new question.
+- When the AI provider refuses a question for a moment, Shinjuku now
+  asks one more time, so you can get your answer some seconds later.
+
 ## 2026-12-06: wallet release `70f1d4dd`, npm `shinjuku@0.3.345` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
@@ -11,8 +44,8 @@ stays on the stable version. To try the candidate, install its exact
 version. It is `0.3.344` with these changes:
 
 - On Windows, the wallet's proof programs carry the code signature of
-  Shinjuku Staition LLC, with a timestamp. Windows shows who made each
-  program.
+  Shinjuku Staition LLC, with a timestamp. The file's Digital Signatures
+  tab names Shinjuku Staition LLC.
 - `npm install -g shinjuku` now works on Linux and Windows when the
   computer's Node.js is too old for the wallet: at the first `shinjuku`
   command, Shinjuku installs itself with its own checked copy of Node.js,
