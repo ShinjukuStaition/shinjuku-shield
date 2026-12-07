@@ -4,6 +4,38 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-07: wallet release `1b6b1910`, npm `shinjuku@0.3.347` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.346` with these changes:
+
+- AI credit (beta) with a second copy of your wallet (for example a
+  restore on another computer): when the other copy already used part
+  of the credit, the wallet now checks your credit and tries it once
+  more. Before, it paid that question at its full price from your
+  private balance. While that check is not finished, the wallet shows
+  your AI credit as "not checked yet", and your next question or
+  balance read finishes the check. A copy that is far behind the other
+  copy can still pay one question from your private balance.
+- After a private AI question, the line names where the money came
+  from right after "paid privately": your AI credit or your private
+  balance. An answer that cost nothing from your AI credit says that
+  nothing was charged.
+- A top-up of your AI credit (beta) is now at least 0.25 USDC, and the
+  wallet makes one only when your private balance is 0.50 USDC or more.
+  It stays at most half of your private balance and inside your
+  spending limits. Before, a top-up could be as small as 0.02 USDC.
+- When Shinjuku's limit of unpaid AI requests a minute is reached, the
+  wallet tells you how long to wait and asks again by itself. Ctrl+C
+  during that wait stops the question, and nothing is paid.
+- A restore of a wallet with AI credit (beta) reads the credit back
+  faster. When its time runs out first, it says that your next balance
+  read goes on from the part it saved. A restore asked to run without
+  Tor is refused, and the message says what works.
+- When Shinjuku's payment history is a few moments behind the network,
+  the wallet's wait for it now ends as soon as it has caught up.
+
 ## 2026-12-07: wallet release `39ec580f`, npm `shinjuku@0.3.346` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
