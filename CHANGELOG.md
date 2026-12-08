@@ -4,6 +4,26 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-08: wallet release `d948127a`, npm `shinjuku@0.3.348` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.347` with these changes:
+
+- Setup with Tor on a computer where a firewall or an antivirus stops
+  Tor's connections: setup no longer ends with an error. It asks you to
+  try Tor again or to set up without Tor, and it says what stops Tor.
+  Without Tor, Shinjuku's server sees your IP address (it keeps no log
+  of it). While Tor waits, a note says what happens, and setup asks
+  sooner when Tor itself reports the cause.
+- When Tor cannot reach the Tor network after setup, a command in the
+  terminal now says how to go on without Tor for now: turn Tor off
+  with [o] on the shinjuku home screen.
+- When the wallet starts, it marks payments of an earlier run as final
+  before your first payment needs them. This helps when another request
+  comes first. A payment that is the first request of a new start still
+  waits for that step as before.
+
 ## 2026-12-07: wallet release `1b6b1910`, npm `shinjuku@0.3.347` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
