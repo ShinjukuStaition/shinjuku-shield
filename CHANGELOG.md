@@ -4,6 +4,25 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-10: wallet release `1fb23192`, npm `shinjuku@0.3.350` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.349` with these changes:
+
+- Your limit for any 24 hours counts at once in a chat and in the private
+  AI address for your other apps: a limit you set or raise while they run
+  counts at the next question, with no restart.
+- A private AI address started under a limit for any 24 hours answers
+  every question that fits the limit. Before, it refused each question
+  after its first paid one.
+- When the limits file cannot be read, the wallet keeps the lower limit it
+  knew and says why.
+- A question paid from your AI credit starts sooner: the wallet reads its
+  file fewer times first.
+- The backup check when the wallet starts is faster.
+- The wallet keeps a smaller record of each finished AI credit question.
+
 ## 2026-12-10: wallet release `752625b6`, npm `shinjuku@0.3.349` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
