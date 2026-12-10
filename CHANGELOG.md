@@ -4,6 +4,22 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-10: wallet release `acba5698`, npm `shinjuku@0.3.351` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.350` with these changes:
+
+- A question from Hermes to the Ergo or Ling 3.2 model is answered. Before,
+  the private AI address refused it, because Hermes asks for a reasoning
+  setting that those models do not offer. The address now leaves that
+  setting out.
+- Money that arrives by a pay-me link says that it can pay after one
+  add-funds step.
+- On Linux, `source ~/.bashrc` in the window where you installed now finds
+  the `shinjuku` command, also in an ssh login or a tmux window. Before,
+  only a new terminal found it.
+
 ## 2026-12-10: wallet release `1fb23192`, npm `shinjuku@0.3.350` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
