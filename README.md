@@ -1152,6 +1152,7 @@ one to another place.
 
 - **A seller whose 402 offers `shielded-exact`.** The wallet pays it from
   your shielded balance, and our facilitator settles the payment.
+- [Radar Cripto Omega x402 Suite](https://tryponcho.com/m/x402.omegascriptsvip.com) ([GitHub](https://github.com/ommega666-lgtm/omega-x402-suite) | [x402scan](https://www.x402scan.com/recipient/0x1f4EE77D40AF1bb7b2B88AEBB34dE41048623E59/resources)) — 8 live x402 v2 pay-per-call endpoints on Base Mainnet (USDC): anti-rug token scanner, domain phishing audit, Base wallet check, headless Chromium Markdown scraper, code security scanner, OCR, and GPU Whisper transcription (`$0.02`–`$0.25` USDC).
 - **Any other Solana x402 `exact` endpoint that takes USDC, whichever
   facilitator settles it (float pay).** `pay` (or the MCP `pay_for_service`) pays
   us privately from your shielded balance: the seller's price plus a fee of
