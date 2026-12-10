@@ -4,6 +4,32 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-10: wallet release `b5cd282f`, npm `shinjuku@0.3.352` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.351` with these changes:
+
+- Stopping your private AI address now waits for an answer that is under
+  way, so that answer is not cut off. The stop says at once that an
+  answer is under way.
+- The first private AI answer after a start no longer waits for money to
+  move into your AI credit: the address adds it at the start.
+- When your private balance is too small for the next AI credit amount,
+  the answer says why, the full price it paid, and the amount to add so
+  that later answers use the AI credit.
+- A model name that is not one of Shinjuku's private models is refused,
+  and nothing is paid. Before, the saved model answered it. A model that
+  one request names now answers that request only and does not change
+  the model you saved.
+- Shorter words when a question with tools costs more than you hold: one
+  line for each way on.
+- The limits screen says that money counts when it moves into your AI
+  credit.
+- Setup says "if it asks for your key" for the Hermes private AI step.
+- The home screen says where AI credit money goes back to: your private
+  balance.
+
 ## 2026-12-10: wallet release `acba5698`, npm `shinjuku@0.3.351` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
