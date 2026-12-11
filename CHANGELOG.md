@@ -4,6 +4,32 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-11: wallet release `6bdcfacd`, npm `shinjuku@0.3.353` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.352` with these changes:
+
+- When the wallet has no backup yet and money is already in it, the home
+  screen says that the wallet holds money and asks you to save a backup
+  now (it no longer says "before you add money").
+- The limits screen says that its total counts money moved into your AI
+  credit, and how much of it is still in the credit.
+- AI credit rows in your payments show six decimals and line up with the
+  other rows.
+- When you stop the private AI address, a Hermes question with tool steps
+  that is under way can finish.
+- When the private AI address starts, it adds nothing to your AI credit if
+  the credit covers your last question twice.
+- Setup's question about your AI apps is shorter, and it tells adding the
+  wallet to Hermes apart from private AI in Hermes, with one way to get it.
+- Adding money from the home screen shows six lines before the QR code.
+- The private AI address screen of the home screen is shorter: the three
+  lines for your AI app, what the address paid and moved into your AI
+  credit, and one key line to go back, stop it or make a new key.
+- The end of setup is short: what is set up, one line for each choice, and
+  one next step.
+
 ## 2026-12-10: wallet release `b5cd282f`, npm `shinjuku@0.3.352` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
