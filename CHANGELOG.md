@@ -4,6 +4,25 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-12: wallet release `70296358`, npm `shinjuku@0.3.356` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.355` with these changes:
+
+- An AI question that comes right after a payment into your AI credit (beta)
+  can now add to the credit again. Before, the wallet could pay the full
+  price of that answer in place of the credit price.
+- An AI question that needs many small parts of your AI credit now uses the
+  largest parts first. Before, with more than 64 small parts, it could be
+  paid at the full price beside credit that covers it.
+- When an AI question finishes an earlier payment into your AI credit, the
+  wallet now says so in each case, also when that question is then refused.
+- A payment that the wallet confirmed later from the blockchain now shows
+  the time when it began, not the time of that check.
+- When the private AI address started again in the middle of an answer, a
+  refusal now says "at least" before the number of steps already paid.
+
 ## 2026-12-12: wallet release `1052d381`, npm `shinjuku@0.3.355` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
