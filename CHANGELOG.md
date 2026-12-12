@@ -4,6 +4,32 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-12: wallet release `1052d381`, npm `shinjuku@0.3.355` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.354` with these changes:
+
+- A payment into your AI credit (beta) that was cut, for example when the
+  program closed, is now finished at your next AI question. Before, it could
+  stay open with no end. Until it is finished, your payments list shows it
+  as "coming", not as done.
+- Each private AI question now gives the model the facts about who serves
+  it, who can read it and who pays. A model asked about this answers from
+  those facts, not from a guess.
+- When your balance is low, the wallet can move what is left of it into your
+  AI credit, so an answer with several tool steps is not refused too early.
+- When an AI question needs more money, the wallet names the real cause, the
+  tool steps already paid, and an amount that lets you send the question
+  again.
+- The approval check of Hermes Agent now works with the models that can
+  answer without thinking first. Before, the wallet refused that small
+  question.
+- A stop of the private AI address no longer waits for a step that your chat
+  app left. While a payment is finishing, the stop screen says so.
+- The home screen names Hermes Agent when it uses your private AI, and the
+  limits question says that "none" means no limit.
+
 ## 2026-12-11: wallet release `d73fcd4e`, npm `shinjuku@0.3.354` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
