@@ -4,6 +4,43 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-13: wallet release `7a2ec16e`, npm `shinjuku@0.3.357` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version. To try the candidate, install its exact
+version. It is `0.3.356` with these changes:
+
+- After an update, setup moves your AI apps to the new version by itself,
+  and so does the home screen when you open it. One line says it for each
+  app. Before, setup said that the app had this wallet already, and the app
+  stayed on the old version.
+- The private AI address answers until its limit is really spent. After an
+  update it could refuse every question after its first paid one, when you
+  had set a limit for any 24 hours. Your 24-hour limit now stays a 24-hour
+  limit, and the line after the update names the limits, for example: "Its
+  limits: 1 USDC in any 24 hours. It has no limit of its own until it stops."
+- `shinjuku infer start --max-session` works beside a limit for any 24 hours
+  that is higher. When the two limits you type do not fit together, it says
+  which one to change.
+- The update notice of a wallet from the one-line install names the step
+  that works: run the install line again, then restart the app. If setup
+  asks you to close the app first, close it.
+- The typed commands in Hermes, for example `/shinjuku-balance` and
+  `/shinjuku-ask`, answer again on the current Hermes. Before, they said
+  "Not run: Hermes did not get your OK for this step" and showed no
+  question.
+- When you decline a price check in Hermes, the wallet does not pay that
+  service, also when its address is written another way. Allow the price
+  check of that service to pay it.
+- The AI model list shows a price that covers a real short question of
+  about 100 characters. Before, each model cost a little more than its
+  price in the list. A much longer question still costs more.
+- Shinjuku says that a long AI chat can cost several times more after a
+  break of a few hours.
+- When a question finishes its own earlier payment into your AI credit
+  (beta), the wallet names the added money.
+- The messages about Node.js say in plain words which version you need.
+
 ## 2026-12-12: wallet release `70296358`, npm `shinjuku@0.3.356` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
