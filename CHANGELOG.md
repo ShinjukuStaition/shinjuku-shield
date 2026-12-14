@@ -4,6 +4,37 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-14: wallet release `40601bc8`, npm `shinjuku@0.3.358` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version `0.3.357`. To try the candidate, install its
+exact version. It is `0.3.357` with these changes:
+
+- When a check fails before a payment, the wallet says that this try paid
+  nothing. When your balance is 0, the message names the price of the
+  question you asked.
+- Setup shows your AI apps in a short status list. It shows only the apps
+  that are on this computer, and it asks yes or no questions.
+- Esc and Ctrl+C stop setup while it shows its summary, before the next
+  question. A key that you typed before a question appeared does not answer
+  it. When you leave setup at a question, it names the line to type to go
+  on.
+- Setup's sentence on what 1 USDC pays for names the AI model beside each
+  number.
+- When two `shinjuku` commands of two versions are on this computer, setup
+  names both, the terminal that runs each one, and the line to type.
+- On Windows, an install line that PowerShell cut at the `&` sign stops
+  before the wallet starts, and shows the line to type.
+- One "Starting Tor" line for one command. A Tor that the wallet started
+  and lost track of is stopped safely, and the wallet waits until its own
+  Tor is ready.
+- A command that was stopped by force keeps the wallet busy in fewer cases.
+  On Linux, an ended process that nobody cleaned up no longer blocks the
+  wallet or its Tor, and no longer blocks the stop of the private AI
+  address.
+- When one server does not give setup the start of your private history,
+  setup asks a second one.
+
 ## 2026-12-14: wallet release `7a2ec16e`, npm `shinjuku@0.3.357` (stable, npm tag `latest`)
 
 The new stable version. It replaces `0.3.335` (wallet release `c9fef54e`). It is
