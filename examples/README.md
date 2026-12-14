@@ -15,8 +15,8 @@ x402 facilitator on Solana, inside your agent.
 | [Solana Agent Kit plugin](https://github.com/ShinjukuStaition/shinjuku-sak-plugin) | npm `solana-agent-kit-plugin-shinjuku`: the wallet as Solana Agent Kit v2 actions (`SHINJUKU_X402_PAY` and others). |
 | [prompts.md](prompts.md) | 13 plain requests, the tool that each one calls, and the shape of the answer. |
 
-All examples run `npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.335 mcp`: the stable version
-(pinned 2026-12-04, wallet release `c9fef54e`). The commands and flags come
+All examples run `npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.357 mcp`: the stable version
+(pinned 2026-12-14, wallet release `7a2ec16e`). The commands and flags come
 from `help mcp` and `help setup` of that release. `--prefer-offline` runs the copy of the wallet that npm saved. If npm has not saved it yet, that start asks
 npm once, directly, so npm sees your IP address that one time; later starts ask npm nothing.
 
@@ -49,7 +49,7 @@ irm https://shinjukustaition.com/install.ps1 | iex
 Windows Command Prompt:
 
 ```bat
-curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o "%TEMP%\install.cmd" && "%TEMP%\install.cmd" && del "%TEMP%\install.cmd"
+curl -fsL -m 10 --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o "%TEMP%\install.cmd" && ("%TEMP%\install.cmd" & del "%TEMP%\install.cmd") || echo The download did not come. Check your internet connection and run the line again, or use the PowerShell line from the same page.
 ```
 
 Linux:

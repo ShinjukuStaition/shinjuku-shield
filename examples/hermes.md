@@ -14,7 +14,7 @@ words. Each answer is paid from your private balance.
    by itself.
 3. In Hermes, ask in plain words which private AI models you can use, then ask one of them a question.
 
-## The stable version (0.3.335)
+## The stable version (0.3.357)
 
 You need:
 
@@ -33,7 +33,7 @@ irm https://shinjukustaition.com/install.ps1 | iex
 Windows Command Prompt:
 
 ```bat
-curl -fsSL --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o "%TEMP%\install.cmd" && "%TEMP%\install.cmd" && del "%TEMP%\install.cmd"
+curl -fsL -m 10 --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o "%TEMP%\install.cmd" && ("%TEMP%\install.cmd" & del "%TEMP%\install.cmd") || echo The download did not come. Check your internet connection and run the line again, or use the PowerShell line from the same page.
 ```
 
 Linux:
@@ -82,7 +82,7 @@ that line instead.
 mcp_servers:
   shinjuku:
     command: npx
-    args: ["-y", "--prefer-offline", "--no-audit", "--no-fund", "shinjuku-shield@0.3.335", "mcp"]
+    args: ["-y", "--prefer-offline", "--no-audit", "--no-fund", "shinjuku-shield@0.3.357", "mcp"]
     trust: untrusted
     timeout: 600
 ```
