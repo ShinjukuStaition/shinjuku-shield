@@ -2,7 +2,7 @@ name: Publish shinjuku-shield and shinjuku to npm
 
 # One wallet release goes out as shinjuku-shield (npm/package.json), the only package that holds the wallet. A small
 # pointer package at the same version depends on it at that exact version and runs it: the shinjuku command
-# (names/shinjuku). The older name shinjuku-shielded gets no new versions (owner, 2026-11-19): its published versions
+# (names/shinjuku). The older name shinjuku-shielded gets no new versions: its published versions
 # stay on npm (no npm deprecation message yet: that needs the owner's npm login), and a wallet setup moves an app
 # line that names it to shinjuku-shield. Each name has
 # its npm Trusted Publisher on this file.
@@ -239,7 +239,7 @@ jobs:
           # Shinjuku's own checked Node.js through the packaged installers' node-only mode, which are the site's own
           # install.sh and install.ps1 of the release commit. Each file against the release's manifest; the rule is the one
           # the wallet build names. A release built before the launcher has no `launcher` and cannot use this package.json.
-          # Session-made, 2026-12-06 (the owner, 2026-12-06 04:53 UTC: the setup gets a fitting Node.js itself).
+          # So setup gets a fitting Node.js itself, and the user's own Node.js is not changed.
           [[ "$(jq -r '.launcher.file' manifest.json)" == "shinjuku.cjs" ]] || { echo "::error::manifest.json names no launcher (a release built before shinjuku.cjs)"; exit 1; }
           echo "$(jq -r '.launcher.sha256' manifest.json)  shinjuku.cjs" | sha256sum -c -
           [[ "$(stat -c %s shinjuku.cjs)" == "$(jq -r '.launcher.bytes' manifest.json)" ]] || { echo "::error::launcher size differs from the manifest"; exit 1; }

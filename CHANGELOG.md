@@ -10,9 +10,9 @@ A candidate: npm publishes it under the tag `next`, and the tag `latest`
 stays on the stable version `0.3.357`. To try the candidate, install its
 exact version. It is `0.3.359` with these changes:
 
-- Tor starts again after a long time without use. Before, when the wallet
-  made no Tor connection for about a day, its Tor could stay at 0% and the
-  wallet said that Tor could not start.
+- Tor starts again after a long time without use. Before, when the wallet's
+  Tor had run for 24 hours in all with no use, its next start stayed at 0%
+  and the wallet said that Tor could not start.
 - When your balance is too low for a private AI question, the message names
   the model and its price.
 - When a model leaves the AI service's list while a paid question waits for

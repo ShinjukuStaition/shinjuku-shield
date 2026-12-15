@@ -309,7 +309,7 @@ function walletSetUp() {
  * How often the not-installed server looks for the finished setup. When Hermes starts this plugin before the wallet
  * is installed and the user then sets the wallet up with Hermes open, Hermes keeps this small server and its one tool:
  * its 60 s reconcile and /reload-mcp skip a server name that is live, and a respawn keeps the registered tools (Hermes
- * desktop 2026.7855, hermes-agent 8fc03744; seen on a Windows test computer, row 119, 2026-11-25). Hermes re-lists a
+ * desktop 2026.7855, hermes-agent 8fc03744). Hermes re-lists a
  * server's tools on notifications/tools/list_changed, so this server switches to the installed wallet in place and
  * sends that notice. The signal is the wallet's own "set up" mark (walletSetUp): setup's last config write. From then
  * on setup only saves the start copy, checks each app (those checks start the wallet too) and asks its last questions,
@@ -346,7 +346,7 @@ const SETUP_TOOL_SHAPE = {
   annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
 };
 /**
- * The same tool name once the wallet is installed (row 119 run 7 on 0.3.270, 2026-11-24 19:20:35Z, TC-D13): in a
+ * The same tool name once the wallet is installed: in a
  * conversation that began before setup, Hermes called setup_wallet_first again after the gateway restart, and Hermes
  * refused it itself ("not a known tool name"), a red line for the user. The launcher lists it beside the wallet's own
  * tools and answers it here; the wallet never sees the call.
