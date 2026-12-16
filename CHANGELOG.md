@@ -4,6 +4,37 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-16: wallet release `3e996fbe`, npm `shinjuku@0.3.366` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version `0.3.362`. To try the candidate, install its
+exact version. It is the candidate `0.3.364` with these changes:
+
+- **Tor on a network that blocks it.** When Tor cannot connect, the wallet now tries a
+  Tor bridge by itself. If that fails too, setup asks whether to go through a volunteer's
+  computer (Snowflake), because more parties then see your IP address. A bridge is slower.
+  Windows and Linux only.
+- **Setup files on such a network.** Setup asks whether its public files may come straight
+  from our site, because they can take an hour or more over a bridge. Our server sees your
+  IP address for that download, and nothing about your wallet.
+- **A payment that was cut off.** When the connection ends in the middle of a payment on a
+  slow line, the wallet says that the result is not known yet, checks the same payment
+  again and never pays it twice. Money that was held for it comes free by itself.
+- **USDC only.** The wallet pays every seller and every AI answer in USDC. The code that
+  paid in another coin, which was never on offer, is gone.
+- **Help when the install line was cut.** If you type only the first part of the install
+  line, your window prints the installer and installs nothing. Its last lines now say so
+  and give you the whole line to copy.
+- **Clearer words for Hermes.** Setup says that an answer in Hermes usually costs more
+  than one in the wallet's chat. A balance that is too low names the page where you add
+  money. After a new key, you paste nothing when your plugin makes its own.
+- The version `0.3.365` is not on npm; this one replaces it.
+- **Installers of this version**, for programs that check an installer by its SHA-256:
+  - `https://shinjukustaition.com/wallet/3e996fbe/install-0.3.366.sh`
+    `198ef8049b35be7beaf745a42717251ec1046fbcc1edccef64779c3f7f03837a`
+  - `https://shinjukustaition.com/wallet/3e996fbe/install-0.3.366.ps1`
+    `91b8a402195be6ee64640525d8dfc3b246f1dc0045c2d0a61cbf2bfba74fe3c3`
+
 ## 2026-12-16: wallet release `5e681fe4`, npm `shinjuku@0.3.364` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
