@@ -275,13 +275,13 @@ jobs:
           fi
           # platform key -> archive platform | the files the wallet runs (sorted)
           declare -A EXPECT=(
-            [win32-x64]="windows-x86_64|tor/tor.exe"
+            [win32-x64]="windows-x86_64|tor/pluggable_transports/lyrebird.exe tor/tor.exe"
             [darwin-arm64]="macos-aarch64|tor/libevent-2.1.7.dylib tor/tor"
             [darwin-x64]="macos-x86_64|tor/libevent-2.1.7.dylib tor/tor"
-            [linux-x64]="linux-x86_64|tor/libcrypto.so.3 tor/libevent-2.1.so.7 tor/libssl.so.3 tor/tor"
+            [linux-x64]="linux-x86_64|tor/libcrypto.so.3 tor/libevent-2.1.so.7 tor/libssl.so.3 tor/pluggable_transports/lyrebird tor/tor"
           )
           EXPECT_KEYS="darwin-arm64 darwin-x64 linux-x64 win32-x64"
-          EXPECT_DOCS="docs/libevent.txt docs/openssl.txt docs/tor.txt docs/zlib.txt"
+          EXPECT_DOCS="docs/libevent.txt docs/lyrebird.txt docs/openssl.txt docs/tor.txt docs/zlib.txt"
           DOCS_FROM=win32-x64
           # Every jq result is read into a variable first, so a jq failure stops the step (set -e).
           version=$(jq -r '.tor.version' manifest.json)
@@ -313,6 +313,7 @@ jobs:
               [[ -f "$work/$key/$path" && ! -L "$work/$key/$path" ]] || { echo "::error::$key $path is not a plain file in the archive"; exit 1; }
               echo "$fsha  $work/$key/$path" | sha256sum -c -
               [[ "$(stat -c %s "$work/$key/$path")" == "$fbytes" ]] || { echo "::error::$key $path size differs from the manifest"; exit 1; }
+              mkdir -p "$(dirname "tor/$key/$path")"
               cp "$work/$key/$path" "tor/$key/$path"
               echo "tor/$key/$path" >> "$RUNNER_TEMP/tor-files.txt"
             done <<< "$list"
@@ -334,7 +335,7 @@ jobs:
           sort -o "$RUNNER_TEMP/tor-files.txt" "$RUNNER_TEMP/tor-files.txt"
           laid=$(find tor -type f | sort)
           [[ "$laid" == "$(cat "$RUNNER_TEMP/tor-files.txt")" ]] || { echo "::error::the tor folder holds other files than the list"; exit 1; }
-          [[ "$(wc -l < "$RUNNER_TEMP/tor-files.txt")" == "13" ]] || { echo "::error::expected 13 Tor files"; exit 1; }
+          [[ "$(wc -l < "$RUNNER_TEMP/tor-files.txt")" == "16" ]] || { echo "::error::expected 16 Tor files"; exit 1; }
           cat "$RUNNER_TEMP/tor-files.txt"
 
       # Fails closed: without the secret, with any match, or when grep cannot run the check (a bad pattern, a file it
