@@ -40,7 +40,8 @@ Setup does every step for you:
   background for you: you start nothing yourself. On another system, setup
   gives the command that starts Tor.
 - It downloads and checks the files the wallet needs (about 200 MB), so later
-  payments do not wait for them.
+  payments do not wait for them. Some of them are programs from us: the wallet
+  runs them on this computer to make the proofs for its private payments.
 - It puts the `shinjuku` command on your PATH: open a new window after setup
   to type `shinjuku`.
 - It writes a recovery file. Copy it to two offline places (for example two
