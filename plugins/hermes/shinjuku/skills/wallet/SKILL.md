@@ -36,10 +36,13 @@ A self-custody Shinjuku Shield wallet; no tool takes or returns its keys or pass
   send (`wallet_unshield`) only when the user asked for that one, in this conversation. A payment the user
   asked for earlier does not cover a new one.
 - **Hermes asks first.** The plugin marks the wallet as untrusted, so Hermes asks the user for an OK (once, for
-  this session, or always) before each wallet call except the reads (`wallet_balance`, `wallet_receipts`,
-  `find_paid_services` and the wallet's other status reads). A price check asks too: it sends one request to the
-  seller. The user's approval setting in Hermes can change this. Tell the user it is Hermes asking for the wallet,
+  this session, or always) before each wallet call. Newer Hermes versions ask before the reads too (`wallet_balance`,
+  `wallet_receipts`, `find_paid_services`), in a box that Hermes calls "Dangerous Command". Before the first one, tell
+  the user in one sentence that this box comes and that a read moves nothing out of the wallet. The user's approval
+  setting in Hermes can change this. Tell the user it is Hermes asking for the wallet,
   and that saying no is safe: nothing happens.
+  For a payment or a send, tell the user to choose "Allow once". "Add to permanent allowlist" stops Hermes's question
+  for that tool in every chat.
 - **The wallet can ask too.** Some calls show the wallet's own question ("Allow once"). That is a second,
   separate question from the wallet itself. Tell the user what it allows, in the words of its text.
 - **What changes nothing:** `check_price` and `find_paid_services` pay and send nothing. `wallet_receipts`

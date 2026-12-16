@@ -86,9 +86,12 @@ Ask in plain words:
   when it is private and ready to spend.
 
 The agent pays or sends only when you ask for that payment or send. The plugin marks the wallet as
-untrusted, so Hermes asks for your OK before each wallet call that is not a read (a payment, a send, a stop,
-a new deposit address); you can say no, and nothing happens. Your approval setting in Hermes can change
-when Hermes asks. The wallet can also ask you itself ("Allow once") before some steps. A balance check pays
+untrusted, so Hermes asks for your OK before each wallet call; you can say no, and nothing happens. Hermes 1.0.4
+asks before a balance check too, in a box with the title "Dangerous Command": that is Hermes's own title, and the
+box names the wallet's tool, for example `wallet_balance`. "Allow once" allows that one call. "Allow for this
+session" allows that one tool in this chat. "Add to permanent allowlist" stops Hermes's question for that tool in
+every chat. Choose "Allow once" for a payment or a send, never "Add to permanent allowlist". Your approval setting in
+Hermes can change when Hermes asks. The wallet can also ask you itself ("Allow once") before some steps. A balance check pays
 and sends nothing, but when USDC you added is waiting, it makes that USDC private.
 
 ## Update the wallet

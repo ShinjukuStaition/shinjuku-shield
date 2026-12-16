@@ -28,7 +28,7 @@ import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from "n
 import { homedir } from "node:os";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 
-const PLUGIN_VERSION = "0.2.4";
+const PLUGIN_VERSION = "0.2.5";
 const WINDOWS = process.platform === "win32";
 const MAC = process.platform === "darwin";
 // Where the user gets the install line for Windows or Linux: the page, not the line itself. The typed command is the plain
