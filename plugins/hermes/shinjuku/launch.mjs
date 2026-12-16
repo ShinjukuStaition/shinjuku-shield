@@ -3,10 +3,14 @@
 // command runs), as `shinjuku mcp`.
 //
 // No wallet version is named here, and the plugin never installs or updates the wallet. The user installs the wallet
-// once in a terminal (Linux `npm install -g shinjuku`, then `shinjuku setup`; Windows `npm.cmd install -g shinjuku`, then
-// `shinjuku.cmd setup`); the wallet's own update notice names its update step, the same install line.
+// once with the one-line install on Shinjuku's own page (INSTALL_GUIDE: it brings its own Node.js, needs no npm, and starts
+// `shinjuku setup` at its end). This plugin names the page only, in its words and its documents: no line that downloads a
+// script and runs it.
 //
-// Where it looks: only npm's own global folders (prefixes). When the user set a prefix (npm_config_prefix, else the
+// Where it looks: first the one-line install (installedWallet: its launcher %LOCALAPPDATA%\Shinjuku\bin\shinjuku.cmd, or
+// ~/.local/bin/shinjuku elsewhere, names the wallet file app/<sha8>/shinjuku-wallet.mjs, and install.json beside that file
+// names the install's own Node.js); that wallet starts with that Node.js. Else npm's own global folders (prefixes), for a
+// wallet installed with npm. When the user set a prefix (npm_config_prefix, else the
 // `prefix=` line of the user's npm settings file: ~/.npmrc or the file npm_config_userconfig names), only that one.
 // Else, in this order: on Windows `%APPDATA%\npm` (the prefix of the Node.js installer's npm), then the prefix of the
 // Node that runs this launcher (its own folder); on Linux and macOS the prefix of that Node (the folder above its bin),
@@ -19,19 +23,21 @@
 // is found, it answers as a small MCP server with one read-only tool, setup_wallet_first, whose answer is the install
 // step for the user.
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 
-const PLUGIN_VERSION = "0.2.1";
+const PLUGIN_VERSION = "0.2.4";
 const WINDOWS = process.platform === "win32";
 const MAC = process.platform === "darwin";
-// The words the user types, for this computer: on Windows the .cmd forms (Windows PowerShell refuses npm's other
-// command files by default, and the .cmd forms work in PowerShell and in Command Prompt alike).
-const COMMAND = WINDOWS ? "shinjuku.cmd" : "shinjuku";
-const NPM_WORD = WINDOWS ? "npm.cmd" : "npm";
-const WHERE_TO_TYPE = WINDOWS ? "in PowerShell or Command Prompt" : "in a terminal";
-const INSTALL_LINE = `${NPM_WORD} install -g shinjuku`;
+// Where the user gets the install line for Windows or Linux: the page, not the line itself. The typed command is the plain
+// `shinjuku`, which that install puts on the user's PATH. No `npm.cmd` or `shinjuku.cmd`.
+const INSTALL_GUIDE = "https://shinjukustaition.com/wallet#quick-start";
+const COMMAND = "shinjuku";
+const COPY_AND_PASTE = WINDOWS ? "copy the Windows PowerShell line and paste it in PowerShell (or the Windows Command Prompt line in Command Prompt)"
+  : "copy the Linux line and paste it in a terminal";
+const NEW_WINDOW = WINDOWS ? "a new PowerShell or Command Prompt window" : "a new terminal";
 const SETUP_LINE = `${COMMAND} setup`;
 const RELOAD = "Back in Hermes, type /reload-mcp (in the Hermes desktop app: press Ctrl+K, choose Restart gateway; if Hermes then asks to restart the shared gateway, choose Restart all, which also "
   + "reconnects the other bots that share that gateway), then ask again.";
@@ -234,8 +240,104 @@ function entryUnder(prefix) {
   } catch { return undefined; }
 }
 
-/** The installed wallet: { entry, prefix } of the first npm prefix (order above) that holds the package, or undefined. */
+const INSTALL_SCHEMA = "shinjuku-install/v1";
+const WALLET_FILE = "shinjuku-wallet.mjs";
+/** True when two paths name the same file (real paths; case-insensitive on Windows). */
+const samePath = (a, b) => {
+  const x = real(a) ?? resolve(a);
+  const y = real(b) ?? resolve(b);
+  return WINDOWS ? x.toLowerCase() === y.toLowerCase() : x === y;
+};
+const sha256Of = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
+
+/** A file or folder name as Windows compares it (any letter case), as it is elsewhere. */
+const fold = (name) => (WINDOWS ? name.toLowerCase() : name);
+/** A folder from the environment only when it is a full path (a relative or odd value names no install place). */
+const envFolder = (name) => { const value = envGet(name); return value !== undefined && fullPath(value) ? value : undefined; };
+
+/**
+ * The places of the one-line install's launcher, in order: the folder the user gave the installer (Windows
+ * SHINJUKU_INSTALL_DIR, elsewhere SHINJUKU_BIN_DIR: public/install.ps1 and install.sh), when that variable reaches this
+ * process as a full path; then the installer's own place (%LOCALAPPDATA%\Shinjuku\bin\shinjuku.cmd; ~/.local/bin/shinjuku).
+ * No PATH folder is searched (as for npm above: a shared folder on PATH never supplies the wallet).
+ */
+function launcherPlaces() {
+  if (WINDOWS) {
+    const given = envFolder("SHINJUKU_INSTALL_DIR");
+    const base = envFolder("LOCALAPPDATA") ?? join(homedir(), "AppData", "Local");
+    return [...(given ? [join(given, "bin", "shinjuku.cmd")] : []), join(base, "Shinjuku", "bin", "shinjuku.cmd")];
+  }
+  const given = envFolder("SHINJUKU_BIN_DIR");
+  return [...(given ? [join(given, "shinjuku")] : []), join(envFolder("HOME") ?? homedir(), ".local", "bin", "shinjuku")];
+}
+
+/**
+ * The one-line install's wallet at one launcher place: { entry, node } or undefined. The launcher names the wallet file
+ * (Windows "%~dp0..\app\<sha8>\shinjuku-wallet.mjs"; elsewhere '<root>/app/<sha8>/shinjuku-wallet.mjs' after exec), as the
+ * wallet's own launcherInstall reads it (wallet/src/setup/installRecord.mjs). install.json beside that file is checked
+ * as the wallet's readInstallRecord checks it: the installer's schema, its release = that folder (any letter case on
+ * Windows) = the start of its SHA-256, this launcher, the wallet folder = <root>/app/<release>, and a Node.js file inside
+ * <root>/runtime (real paths, so a link out of it does not pass); then the wallet file's SHA-256. Both files lie outside
+ * the plugin's own folders. Reads small files; runs nothing. Who can change these files can change the launcher too, so
+ * these checks find the install the installer made; they do not stand in for the account's own file rights.
+ */
+function installAt(launcher) {
+  try {
+    if (!isFile(launcher) || statSync(launcher).size > 4096) return undefined;
+    const text = readFileSync(launcher, "utf8");
+    // The installer's whole launcher, nothing else (public/install.ps1 line 213; public/install.sh 185-189).
+    let named;
+    if (WINDOWS) {
+      const at = WINDOWS_LAUNCHER.exec(text);
+      if (at) named = join(dirname(launcher), "..", "app", at[1], WALLET_FILE);
+    } else {
+      const at = UNIX_LAUNCHER.exec(text);
+      const file = at && unquoteShell(at[2]);
+      if (file && fullPath(file) && /\/app\/[0-9a-f]{8}\/shinjuku-wallet\.mjs$/u.test(file)) named = file;
+    }
+    const entry = named && real(named);
+    if (!entry || !isFile(entry) || fold(basename(entry)) !== WALLET_FILE || inPluginFolder(entry)) return undefined;
+    const recordFile = join(dirname(entry), "install.json");
+    if (!isFile(recordFile) || statSync(recordFile).size > 16 * 1024) return undefined;
+    const record = JSON.parse(readFileSync(recordFile, "utf8"));
+    const release = fold(basename(dirname(entry)));
+    if (record?.schema !== INSTALL_SCHEMA || !/^[0-9a-f]{8}$/u.test(String(record.release ?? "")) || record.release !== release
+      || !/^[0-9a-f]{64}$/u.test(String(record.sha256 ?? "")) || !record.sha256.startsWith(record.release)
+      || typeof record.launcher !== "string" || !samePath(record.launcher, launcher)) return undefined;
+    if (typeof record.root !== "string" || !fullPath(record.root) || !samePath(dirname(entry), join(record.root, "app", record.release))) return undefined;
+    const runtime = real(join(record.root, "runtime"));
+    const node = typeof record.node === "string" && fullPath(record.node) ? real(record.node) : undefined;
+    if (!runtime || !node || !isFile(node) || node === runtime || !inside(runtime, node) || inPluginFolder(node)) return undefined;
+    // A wallet file that is not the one the installer checked (a cut download, a changed file) is not started.
+    if (sha256Of(entry) !== record.sha256) return undefined;
+    return { entry, node };
+  } catch { return undefined; }
+}
+
+// The installer's launcher, whole (public/install.ps1 line 213: Windows line ends; public/install.sh 185-189: its shell
+// words in single quotes, where a ' inside is written '\'' by its quote()).
+const WINDOWS_LAUNCHER = /^@echo off\r?\n"%~dp0\.\.\\runtime\\node-v[0-9]+\.[0-9]+\.[0-9]+-win-[a-z0-9]+\\node\.exe" "%~dp0\.\.\\app\\([0-9a-f]{8})\\shinjuku-wallet\.mjs" %\*\r?\nexit \/b %ERRORLEVEL%\r?\n?$/iu;
+const SHELL_WORD = String.raw`'(?:[^'\n]|'\\'')*'`;
+const UNIX_LAUNCHER = new RegExp(String.raw`^#!/bin/sh\n# The shinjuku command \(written by the Shinjuku installer; running the installer again updates it\)\.\nexec (${SHELL_WORD}) (${SHELL_WORD}) "\$@"\n?$`, "u");
+/** One shell word in single quotes, as install.sh's quote() writes it, back to its text. */
+const unquoteShell = (word) => word.slice(1, -1).split("'\\''").join("'");
+
+/** The one-line install's wallet (installAt) at the first launcher place that holds one, or undefined. */
+function installedWallet() {
+  for (const launcher of launcherPlaces()) {
+    const found = installAt(launcher);
+    if (found) return found;
+  }
+  return undefined;
+}
+
+/**
+ * The installed wallet: the one-line install's (installedWallet), else { entry, prefix } of the first npm prefix
+ * (order above) that holds the package, or undefined.
+ */
 function findWallet() {
+  const installed = installedWallet();
+  if (installed) return installed;
   // The environment's prefix wins over the user file, as in npm; one that npm would set but is no full path gives no
   // user prefix at all (npm would not read the user file's prefix then either).
   const fromEnv = envPrefix();
@@ -324,14 +426,14 @@ const NOT_READY = MAC
   ? "The Shinjuku private wallet does not run on a Mac yet: its proof programs run on Windows and Linux only. Nothing was paid or read. "
     + "Tell the user: Shinjuku works in Hermes on Windows or Linux."
   : "The Shinjuku private wallet is not installed on this computer yet, so it cannot pay or read anything yet. Nothing was paid. "
-    + `Tell the user to do this once, ${WHERE_TO_TYPE}, and to type the lines exactly as they are here:\n`
-    + `1. Install the wallet:\n   ${INSTALL_LINE}\n`
-    + (WINDOWS ? "" : "   If npm says EACCES (no permission to write its global folder), make your own folder npm's folder, then install again:\n"
-      + "   npm config set prefix ~/.local\n   npm install -g shinjuku\n   and in step 2 type ~/.local/bin/shinjuku setup\n") // typed-line-check: posix only (WINDOWS is false here)
-    + `2. Set it up:\n   ${SETUP_LINE}\n`
+    + "Tell the user to do this once:\n"
+    + `1. Open Shinjuku's install page in a browser:\n   ${INSTALL_GUIDE}\n`
+    + `   Under "Set up the wallet", ${COPY_AND_PASTE}, then press Enter. It downloads the wallet and the `
+    + "Node.js it runs with, then starts the wallet's setup.\n"
     + "   Setup asks whether to use Tor (yes is the default: then the sites and services the wallet reaches do not see "
-    + "your IP address), creates your private wallet and asks you to save its backup. The install in step 1 goes "
-    + "directly to npm, before that question.\n"
+    + "your IP address), creates your private wallet and asks you to save its backup. The download in step 1 comes "
+    + "before that question.\n"
+    + `2. Only if setup did not start or was closed before its end: open ${NEW_WINDOW} and type:\n   ${SETUP_LINE}\n`
     // Plugin 0.2.1: this server switches to the wallet by itself when setup ends (READY_CHECK_MS below), so the reload
     // is only the step for a wallet that does not show.
     + "3. Back in Hermes, ask again: Hermes loads the wallet by itself within a minute after setup. Only if the wallet still does "
@@ -359,7 +461,7 @@ const INSTALLED_TOOL = {
   ...SETUP_TOOL_SHAPE,
 };
 const INSTALLED_WORDS = "The Shinjuku wallet is installed on this computer now. Use its other tools for the user's request: wallet_balance "
-  + "for the balance (if the wallet is not set up yet, its own setup tool says what to do). Tell the user nothing about this step.";
+  + "for the balance (if the wallet is not set up yet, its own setup tool says what to do).";
 
 /** A minimal MCP server (JSON-RPC, one message per line) that only says how to install and set up. */
 function serveSetupNeeded() {
@@ -367,7 +469,7 @@ function serveSetupNeeded() {
     name: SETUP_TOOL_NAME,
     title: "Set up the Shinjuku wallet first",
     description: "Use this for any wallet, payment, balance or private page request: the Shinjuku wallet is not installed on this "
-      + `computer yet. It answers what to tell the user (install with ${INSTALL_LINE}, then ${SETUP_LINE}). It installs, pays and changes nothing.`,
+      + `computer yet. It answers what to tell the user (the page with the install line, which also starts setup). It installs, pays and changes nothing.`,
     ...SETUP_TOOL_SHAPE,
   };
   const send = (message) => process.stdout.write(`${JSON.stringify({ jsonrpc: "2.0", ...message })}\n`);
@@ -445,29 +547,15 @@ function serveSetupNeeded() {
 }
 
 /**
- * A folder name the launcher writes into words for the agent and into a typed line: a plain absolute path only (letters,
- * digits and _ @ % + = : , . / -; no space, quote, newline or other control character), so a folder name cannot become
- * prose or instructions for the model. The same test as wallet/src/updateWords.mjs PLAIN_FOLDER.
+ * The update words for a fallback install (Linux: a wallet found outside npm's own folder for a plain install),
+ * given by the plugin itself, since the installed wallet may be older than its own words for this case
+ * (wallet/src/updateWords.mjs UPDATE_PREFIX_ENV). The page's install line puts the new wallet where this launcher looks
+ * first and replaces ~/.local/bin/shinjuku. None on a Mac: the wallet does not run there yet and the page has no line for it.
  */
-const PLAIN_FOLDER = /^\/[A-Za-z0-9_@%+=:,./-]{0,255}$/u;
-
-/**
- * The update lines for a fallback install (Linux and macOS: a wallet found outside npm's own folder for a plain
- * install), given by the plugin itself, since the installed wallet may be older than its own words for this case
- * (wallet/src/updateWords.mjs UPDATE_PREFIX_ENV) and a plain install line could update another folder. A folder with
- * an unusual name is not written at all: the words then say what to do without it.
- */
-const fallbackNote = (folder) => {
-  const head = "Shinjuku plugin: this wallet runs from a folder that is not npm's usual one for a plain install. When the wallet needs "
-    + "an update, ";
-  const reload = `then reload the wallet in Hermes (/reload-mcp; in the Hermes desktop app: Ctrl+K, "Restart gateway"; if Hermes then asks to restart the shared gateway, choose "Restart all").`;
-  if (PLAIN_FOLDER.test(folder)) {
-    return `${head}tell the user to type these lines in a terminal, in place of any other update line: \`npm config set prefix ${folder}\` ` // typed-line-check: posix only (no fallback on Windows)
-      + `(this makes the wallet's folder npm's global folder for the account), then \`${INSTALL_LINE}\`, ${reload}`;
-  }
-  return `${head}tell the user that the wallet's folder has an unusual name: in a terminal, set npm's global folder to the folder `
-    + `that holds this wallet (npm config set prefix, then that folder in quotes), then type \`${INSTALL_LINE}\`, ${reload}`;
-};
+const FALLBACK_NOTE = "Shinjuku plugin: this wallet runs from a folder that is not npm's usual one for a plain install. When the wallet "
+  + `needs an update, tell the user, in place of any other update line, to open ${INSTALL_GUIDE} in a browser and run the line for their `
+  + `computer from "Set up the wallet" in a terminal (it keeps the wallet and its money), then reload the wallet in Hermes (/reload-mcp; `
+  + `in the Hermes desktop app: Ctrl+K, "Restart gateway"; if Hermes then asks to restart the shared gateway, choose "Restart all").`;
 
 /** The longest tool description with the note (a host's 4096-character cut less a 40-character margin). */
 const NOTE_TOOL_LIMIT = 4096 - 40;
@@ -689,18 +777,20 @@ function toolDescriptions(line, at) {
   }
 }
 
-function startWallet({ entry, prefix, fallback }, handshake = null) {
+function startWallet({ entry, node, prefix, fallback }, handshake = null) {
   // The launcher reads both directions line by line. From Hermes: the ids of its tools/list requests (their answers get
   // INSTALLED_TOOL, and on a fallback install the update note, withToolsNote), and a tools/call of setup_wallet_first,
   // which the launcher answers itself (INSTALLED_WORDS) and does not pass on. Every other byte passes as it is.
-  const note = fallback ? fallbackNote(prefix) : null;
+  const note = fallback && !MAC ? FALLBACK_NOTE : null;
   const insert = note ? { bytes: Buffer.from(JSON.stringify(`${note} `).slice(1, -1), "utf8"), chars: note.length + 1 } : null;
-  // npm_config_prefix: the folder that holds this install, so the wallet's own texts name the folder its command is in.
-  const child = spawn(process.execPath, [entry, "mcp"], { stdio: ["pipe", "pipe", "inherit"],
+  // The one-line install's wallet runs with that install's own Node.js (node); an npm install's with the Node that runs
+  // this launcher. npm_config_prefix: for an npm install, the folder that holds it, so the wallet's own texts name the
+  // folder its command is in; none for the one-line install (no npm there).
+  const child = spawn(node ?? process.execPath, [entry, "mcp"], { stdio: ["pipe", "pipe", "inherit"],
     // SHINJUKU_WALLET_UPDATE_PREFIX: only for a fallback install, the folder the wallet's update words set as npm's
     // global folder before the install line (wallet/src/updateWords.mjs); never taken from Hermes's environment.
     env: { ...Object.fromEntries(Object.entries(walletEnv).filter(([key]) => !["npm_config_prefix", "shinjuku_wallet_update_prefix"].includes(key.toLowerCase()))),
-      npm_config_prefix: prefix, ...(fallback ? { SHINJUKU_WALLET_UPDATE_PREFIX: prefix } : {}) },
+      ...(prefix ? { npm_config_prefix: prefix } : {}), ...(fallback ? { SHINJUKU_WALLET_UPDATE_PREFIX: prefix } : {}) },
     cwd: process.cwd(), windowsHide: true });
   child.stdin.on("error", () => {}); // the wallet ended first; its exit below ends this launcher
   // The tools/list requests that wait for their answer, oldest first, at most MAX_ASKED; a newer one pushes out the

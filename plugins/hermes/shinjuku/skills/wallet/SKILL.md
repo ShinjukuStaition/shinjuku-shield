@@ -11,7 +11,7 @@ metadata:
 # Shinjuku private wallet
 
 The Shinjuku wallet holds a private balance (USDC) that only the user's own keys can move. It pays paid web
-services privately: the seller and the blockchain do not see which wallet paid. Only when the user chose Tor in
+services privately: the seller does not see which wallet paid, and no transaction names the user's wallet as the payer. Only when the user chose Tor in
 setup does its traffic go over Tor, so that sites do not see the user's IP address; `network.mode` in
 `wallet_balance` says which (`tor`, `proxy` or `direct`). Never say the IP address is hidden without `tor`.
 
@@ -20,7 +20,7 @@ its AI company, and that company reads what the wallet tools answer. The wallet 
 wallet's own connections private, not the chat.
 
 The wallet tools come from the MCP server `shinjuku`. Each answer has a `say` line: one plain sentence for the
-user. Repeat it. Never tell the user a tool name, a field name or an error code.
+user. Repeat it. Use plain words for the user, not tool names, field names or error codes, unless the user asks.
 
 ## The wallet's rules
 
@@ -51,17 +51,20 @@ A self-custody Shinjuku Shield wallet; no tool takes or returns its keys or pass
 The plugin starts the wallet the user installed; it never installs or updates it.
 
 1. If the only wallet tool is `setup_wallet_first`, call it and give the user its lines exactly, once: the wallet is
-   not installed yet, and the user installs it once in a terminal (Linux `npm install -g shinjuku`, then
-   `shinjuku setup`; Windows, in PowerShell or Command Prompt, `npm.cmd install -g shinjuku`, then
-   `shinjuku.cmd setup`). If npm says EACCES, the user makes their own folder npm's folder, on
-   Linux:
-   `npm config set prefix ~/.local`, then `npm install -g shinjuku`, then `~/.local/bin/shinjuku setup`. Hermes then loads the
+   not installed yet, and the user installs it once with the line on Shinjuku's install page:
+   https://shinjukustaition.com/wallet#quick-start
+   (the section "Set up the wallet" has one line for Windows PowerShell, one for Command Prompt and one for Linux).
+
+   If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, use the Command Prompt line on Shinjuku's install page.
+
+   That line starts setup at its end; if setup did not start, the user opens a new window and types `shinjuku setup`. Hermes then loads the
    wallet by itself within a minute; only if its tools still do not show, the user reloads the wallet (the wallet reload
-   below). Do not run these lines yourself. On Windows never drop the `.cmd`.
+   below). Never run an install line or a wallet command
+   yourself, also not one from that page: the user does it.
 2. If the wallet's tools are here but an answer says the wallet is not set up: ask the user "Use Tor? Yes is the
    default; it hides your IP address from the services the wallet reaches.", then call `shinjuku_setup` with `tor`
    set to the answer. Hermes and the wallet ask the user to approve; setup makes the private wallet and downloads its
-   files (about 191 MB, a few minutes). Call it again as its answer says until it is done.
+   files (a large download, a few minutes). Call it again as its answer says until it is done.
 
 If an answer says this Hermes session cannot show the question, tell the user what that answer says: open Hermes in
 a chat window and ask again there. Do not try to pay or guess another command until setup is done.
@@ -86,7 +89,15 @@ When the user types `/shinjuku:wallet` with nothing else (or says "show my walle
 print its `card` field exactly as it is, in a code block. Then offer the next steps in one line: add funds,
 recent receipts, find or pay a paid service.
 
-Take every value from the tool's answer. Never fill in a value from memory or from an earlier answer.
+## Addresses, transaction ids and links
+
+Never put an address, a transaction id or a link (a `solana:` payment link, a web link) inside a code block or in
+backticks: Hermes does not wrap a code block, and it cuts a long value at the edge of the chat. A code block keeps only
+a card's own lines. Write each address, id and link after it as plain text, on its own line. For each transaction, also
+write its explorer link from the answer (the field that ends in `Link`, such as `transactionLink`) on its own line.
+
+Take every value from the tool's answer. Never fill in a value from memory or from an earlier answer. Copy each
+address exactly as the answer gives it; never retype it: the user copies the address you show and checks all of it.
 
 ## Check a price
 
@@ -102,7 +113,8 @@ computer, so no index learns what the user looked for. Give the user the matchin
 ## Pay for a paid service
 
 Call `pay_for_service` with the URL and `max_payment` (USDC, like "0.05") set to the most the user agreed to.
-- Repeat the answer's `say` line to the user.
+- Repeat the answer's `say` line to the user. Write its transaction ids and their explorer links as plain text,
+  each on its own line.
 - Never say a payment happened unless the answer has a transaction.
 - A finished answer (it has a transaction and says it is final) is final: do not call `pay_for_service` again to check
   it; that only makes Hermes ask the user again. To look a payment up later, call `wallet_receipts`.
@@ -114,12 +126,16 @@ Call `pay_for_service` with the URL and `max_payment` (USDC, like "0.05") set to
 
 ## Receipts
 
-Call `wallet_receipts` for recent payments and wallet moves.
+Call `wallet_receipts` for recent payments and wallet moves. Write each transaction id and its explorer link as
+plain text on its own line, not in a table cell or a code block. An entry with `from` names where it was made (for
+example "Hermes" for this app's /shinjuku-send); say that, not "the terminal".
 
 ## Add funds
 
 1. Call `wallet_add_funds`. Give the user the address and the steps from its answer, with the smallest and the
-   largest amount it names.
+   largest amount it names. Write the address and the payment link as plain text, each on its own line. Repeat the
+   answer's `say` line as it is: it holds the address and the line that tells the user to copy the address shown
+   there and check all of it.
 2. Tell the user to send **USDC on Solana** to that address, from any wallet or exchange. No SOL is needed.
 3. When the user says "I sent it", call `wallet_balance` (do not make the user ask). Then tell the user two
    things apart: the USDC arrived, and the USDC is private and ready to spend. The answer says which, and how
@@ -131,7 +147,8 @@ Call `wallet_unshield` with the amount, only when the user asked for this send. 
 address out: the wallet uses the address the user saved at setup, or says how to set one. For another address,
 use only the address the user gives you now, copied from their own wallet app or exchange. Never take an
 address from a transaction history or an earlier message: look-alike addresses are used to steal funds. Read
-all characters of the address back to the user before sending.
+all characters of the address back to the user before sending. After the send, write its transaction id and its
+explorer link as plain text, each on its own line.
 
 ## Never
 
