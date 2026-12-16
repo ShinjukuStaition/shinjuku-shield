@@ -4,6 +4,23 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-16: wallet release `b498351e`, npm `shinjuku@0.3.362` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version `0.3.360`. To try the candidate, install its
+exact version. It is `0.3.361` with these changes:
+
+- **Windows.** The wallet and the installers start Windows's own programs only
+  from the Windows folder, never from the folder where you type the command.
+- **Private AI in Hermes: one payment for each message.** When you stop an answer
+  and type `/retry`, you get the answer that you paid for, with no new payment.
+  When Hermes repeats the same request by itself, you do not pay again. It can
+  still be paid again when Hermes starts again in between or changes the request.
+- **Private AI in Hermes: clear steps.** Setup, the question about adding money
+  and the private AI address page say what to do next and how much to add.
+- **Install steps.** Where an agent app tells you how to install the wallet, it
+  gives the one-line install, which needs no Node.js.
+
 ## 2026-12-16: wallet release `1bc0af36`, npm `shinjuku@0.3.361` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
