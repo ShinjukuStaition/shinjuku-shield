@@ -4,6 +4,28 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-16: wallet release `1e708ac8`, npm `shinjuku@0.3.363` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version `0.3.362`. To try the candidate, install its
+exact version. It is `0.3.362` with these changes:
+
+- **One installer per version.** Each wallet version from this one on has its own
+  installer for Linux and macOS, and for Windows, that never changes and installs only that
+  version. Install Shinjuku yourself with the line in the README; these files are
+  for programs that check an installer by its SHA-256:
+  - `https://shinjukustaition.com/wallet/1e708ac8/install-0.3.363.sh`
+    `14b14db4cf4be69f4a12e75d24da0c11b4bf9336b858d335ff931103c3888813`
+  - `https://shinjukustaition.com/wallet/1e708ac8/install-0.3.363.ps1`
+    `245d86c3778d9915a5a0cd53ee638cfc0c92754b911aaafe647cc3832d01c19b`
+- **Setup and Hermes.** When Hermes still has the settings of another wallet, setup
+  says so and gives the steps. An app entry of Shinjuku whose program is gone is
+  named as that, and Enter repairs it. Setup no longer asks you to add money when
+  the wallet has some.
+- **Private AI for an app on your computer.** A new command, `shinjuku infer allow`,
+  lets an app use your private AI with a key of its own after your yes, so you copy
+  no key. No app uses it yet.
+
 ## 2026-12-16: wallet release `b498351e`, npm `shinjuku@0.3.362` (stable, npm tag `latest`)
 
 The new stable version. It replaces `0.3.360` (wallet release `f94e4f7c`). It is
