@@ -47,7 +47,7 @@ transaction names its wallet as the payer.
   seller, never your wallet.
 
 > **Notice, 2026-11-01:** Shinjuku updated its on-chain program at 11:50 UTC.
-> If you use version 0.3.131, update to the stable version 0.3.360: run the line in
+> If you use version 0.3.131, update to the stable version 0.3.362: run the line in
 > [Get started](#get-started). Your balance is safe.
 > The next release follows such an update by itself.
 
@@ -106,7 +106,7 @@ This repository holds the setup guide, the [examples](examples/), the [docs](#do
   changelog of the wallet file, up to `08a4b56f` (npm 0.3.8):
   [changelog-to-0.3.8.md](docs/changelog-to-0.3.8.md).
 
-## Release 0.3.360
+## Release 0.3.362
 
 Stable version, pinned 2026-12-16. A self-custody wallet for AI agents. It
 pays any x402 endpoint from a shielded balance, and no transaction names
@@ -115,33 +115,32 @@ agent does the rest from plain requests.
 
 | | |
 |---|---|
-| Pinned version | `shinjuku-shield@0.3.360` |
-| Wallet release | f94e4f7c ([its hash](#releases)) |
+| Pinned version | `shinjuku-shield@0.3.362` |
+| Wallet release | b498351e ([its hash](#releases)) |
 | Network | Solana, USDC |
 
-0.3.360 replaces 0.3.357. The [changelog](CHANGELOG.md) entries for 0.3.358,
-0.3.359 and 0.3.360 list each change.
+0.3.362 replaces 0.3.360. Its [changelog](CHANGELOG.md) entry lists each change.
 
-### What changed since 0.3.357
+### What changed since 0.3.360
 
-- **Tor.** The wallet's Tor starts again after a long time without use. Before,
-  when it had run for 24 hours in all with no use, its next start stayed at 0%.
-- **Private AI models.** When the AI service gives a model a new version name, the
-  wallet keeps your saved model, its number and its plain name. The first question
-  after the change pays nothing: the wallet says the new price first.
-- **Private AI address.** It does not change the model by itself. When your saved
-  model has a new version, it refuses before any payment and names the step that
-  picks the new version.
-- **Payments.** When a check fails before a payment, the wallet says that this try
-  paid nothing. When your balance is too low for a private AI question, the message
-  names the model and its price.
-- **Setup.** It shows only the AI apps that are on this computer, in a short list.
-  Esc and Ctrl+C stop it before the next question, and it names the line to type to
-  go on. A key that you typed before a question appeared does not answer it.
-- **Two versions on one computer.** Setup names both `shinjuku` commands, the
-  terminal that runs each one, and the line to type.
-- **After a forced stop.** A command that was stopped by force keeps the wallet busy
-  in fewer cases.
+- **Windows.** The wallet and the installers start Windows's own programs only
+  from the Windows folder, never from the folder where you type the command.
+  Versions up to 0.3.361 could start a program with the same name that lay in that
+  folder, so please update.
+- **Private AI in Hermes: one payment for each message.** When you stop an answer
+  and type `/retry`, you get the answer that you paid for, with no new payment.
+  When Hermes repeats the same request by itself, you do not pay again. It can
+  still be paid again when Hermes starts again in between or changes the request.
+- **Hermes setup.** Setup for private AI in Hermes asks no question about paying in
+  a token, names no token price and writes no coin setting. It says what to do next. A new profile pays in
+  USDC. A setting that you saved before stays.
+- **Pay-me links.** When a Shinjuku wallet pays your link, the get-paid screen shows
+  "Paid" in seconds. Before, it could take about a minute.
+- **While a payment runs.** A payment that started less than two minutes ago says
+  "started a moment ago" and is no longer called unfinished.
+- **Private AI.** Each screen says that your AI credit pays first when it can, else
+  your private balance. The wallet tells you when your saved model has a new version.
+- **Balance.** Each balance of 0 that you ask for names the step that adds money.
 
 ### Get started
 
@@ -251,6 +250,21 @@ does not name these steps. Use the steps above.
 - To go back to an older version, install it again, then run `shinjuku setup` and tick
   each AI app. An older version does not move the apps or a running private AI address
   by itself.
+
+## Release 0.3.360
+
+The previous stable version, pinned 2026-12-16 and replaced by 0.3.362 on
+2026-12-16.
+
+| | |
+|---|---|
+| Pinned version | `shinjuku-shield@0.3.360` |
+| Wallet release | f94e4f7c ([its hash](#releases)) |
+| Network | Solana, USDC |
+
+0.3.360 replaced 0.3.357: the wallet's Tor starts again after a long time without
+use, the wallet keeps your saved AI model when the AI service gives it a new version
+name, and setup shows only the AI apps that are on this computer.
 
 ## Release 0.3.357
 
@@ -507,7 +521,7 @@ of its own on 0.3.131: one question with `shinjuku infer`.
   refused before anything is paid, and the answer says how to change the
   limit. Set them in setup or in your host's MCP entry, for example
   `--max-payment 0.05`.
-- **Version pin and update notice** (`npx ... shinjuku-shield@0.3.360 mcp`).
+- **Version pin and update notice** (`npx ... shinjuku-shield@0.3.362 mcp`).
   Your host runs the exact version it names. When a new stable version is ready,
   the wallet tells you in your agent app. [Update](#update-from-an-older-version)
   says what to do for each way to install.
@@ -702,7 +716,7 @@ later): older versions have known security faults, and setup says so.
 With your own Node.js on a minimal Linux server (for example Ubuntu Server), Node.js 25 and later need the library libatomic1 first:
 `sudo apt install libatomic1` (Ubuntu, Debian) or `sudo dnf install libatomic` (Fedora).
 
-The stable version is 0.3.360 (wallet release `f94e4f7c`, pinned 2026-12-16).
+The stable version is 0.3.362 (wallet release `b498351e`, pinned 2026-12-16).
 The install line gives it, and the `npx` lines here name it. It uses npm tag `latest`.
 [Status](#status) and the [changelog](CHANGELOG.md) list its changes.
 
@@ -781,7 +795,7 @@ prints these lines. Add the wallet once: one entry named `shinjuku`.
 Claude Code:
 
 ```sh
-claude mcp add --scope user shinjuku -- npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.360 mcp
+claude mcp add --scope user shinjuku -- npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.362 mcp
 ```
 
 `--no-audit --no-fund` stop npx from asking npm's audit and funding
@@ -801,7 +815,7 @@ and other JSON-config hosts:
   "mcpServers": {
     "shinjuku": {
       "command": "npx",
-      "args": ["-y", "--prefer-offline", "--no-audit", "--no-fund", "shinjuku-shield@0.3.360", "mcp"]
+      "args": ["-y", "--prefer-offline", "--no-audit", "--no-fund", "shinjuku-shield@0.3.362", "mcp"]
     }
   }
 }
@@ -845,9 +859,9 @@ USDC that is already on the wallet's own address (`ownAddress` in
 The wallet is one file, `shinjuku-wallet.mjs`. The same file, with the same
 SHA-256, is in three places: the npm package `shinjuku-shield`, our website,
 and the [Releases table](#releases) of this repository. The steps below check
-the stable version 0.3.360 (wallet release `f94e4f7c`). Its SHA-256 in the
+the stable version 0.3.362 (wallet release `b498351e`). Its SHA-256 in the
 Releases table is
-`f94e4f7c9c5cfdb58b1d9d8bdbb166f3cea36961fba0dee0abc18012fc3151dc`.
+`b498351e596ad1cc17d11e55802d5e5646a1292a127362464c818d947be9d035`.
 
 1. Install the npm package into a new, empty folder. Type each line alone:
 
@@ -855,7 +869,7 @@ Releases table is
    mkdir shinjuku-check
    cd shinjuku-check
    npm init -y
-   npm install --ignore-scripts shinjuku-shield@0.3.360
+   npm install --ignore-scripts shinjuku-shield@0.3.362
    ```
 
 2. The npm copy. Hash the wallet file inside the installed package. The hash
@@ -886,7 +900,7 @@ Releases table is
 
 4. Who built it. The provenance attestation is a statement, signed through
    Sigstore during the build, of where the package was built. To read it, open
-   https://www.npmjs.com/package/shinjuku-shield/v/0.3.360, select the green
+   https://www.npmjs.com/package/shinjuku-shield/v/0.3.362, select the green
    check mark next to the version, then "View more details". "Source Commit"
    must be a commit of `ShinjukuStaition/shinjuku-shield`, and "Build File"
    must be `.github/workflows/publish.yml`.
@@ -895,8 +909,8 @@ Releases table is
    check prints `OK`:
 
    ```sh
-   curl -fsSLO https://shinjukustaition.com/wallet/f94e4f7c/shinjuku-wallet.mjs
-   echo "f94e4f7c9c5cfdb58b1d9d8bdbb166f3cea36961fba0dee0abc18012fc3151dc  shinjuku-wallet.mjs" | sha256sum -c -
+   curl -fsSLO https://shinjukustaition.com/wallet/b498351e/shinjuku-wallet.mjs
+   echo "b498351e596ad1cc17d11e55802d5e5646a1292a127362464c818d947be9d035  shinjuku-wallet.mjs" | sha256sum -c -
    ```
 
    On macOS, end the second line with `shasum -a 256 -c -` in place of
@@ -905,7 +919,7 @@ Releases table is
    On Windows (PowerShell), type `curl.exe` in place of `curl`, then:
 
    ```powershell
-   if ((Get-FileHash .\shinjuku-wallet.mjs -Algorithm SHA256).Hash -eq "f94e4f7c9c5cfdb58b1d9d8bdbb166f3cea36961fba0dee0abc18012fc3151dc") { "OK" } else { "MISMATCH" }
+   if ((Get-FileHash .\shinjuku-wallet.mjs -Algorithm SHA256).Hash -eq "b498351e596ad1cc17d11e55802d5e5646a1292a127362464c818d947be9d035") { "OK" } else { "MISMATCH" }
    ```
 
    The file and its hash are also in section 7b of
@@ -925,7 +939,7 @@ To give the flags yourself (for example, for a wallet that you made with
 `init` before 0.2.0):
 
 ```sh
-claude mcp add --scope user shinjuku -- npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.360 mcp \
+claude mcp add --scope user shinjuku -- npx -y --prefer-offline --no-audit --no-fund shinjuku-shield@0.3.362 mcp \
   --max-payment 0.05 --max-session 0.2 --tor \
   --pool <pool> \
   --program 8PYPw3FSFTMbvSneXdcoH6jNoN4VD23nHwPY2A2riUy1 \
@@ -1246,15 +1260,17 @@ our first customer and our live demo.
 
 ## Status
 
-- Stable version (pinned 2026-12-16): wallet release `f94e4f7c`, npm
-  `shinjuku-shield@0.3.360`.
+- Stable version (pinned 2026-12-16): wallet release `b498351e`, npm
+  `shinjuku-shield@0.3.362`.
   Install that exact version. The wallet runs Tor for you,
   Windows needs no WSL, the `shinjuku` screen runs every job, setup offers a backup
   before the first deposit, and a wallet from an older version updates with no
   new setup. The [changelog](CHANGELOG.md) lists the rest.
-  How to start: the [0.3.360 release notes](#release-03360).
-  Hash: the `f94e4f7c` row of [Releases](#releases).
-- The stable version before it: wallet release `7a2ec16e` (npm 0.3.357,
+  How to start: the [0.3.362 release notes](#release-03362).
+  Hash: the `b498351e` row of [Releases](#releases).
+- The stable version before it: wallet release `f94e4f7c` (npm 0.3.360,
+  pinned 2026-12-16): the [0.3.360 release notes](#release-03360).
+- An older stable version: wallet release `7a2ec16e` (npm 0.3.357,
   pinned 2026-12-14): the [0.3.357 release notes](#release-03357).
 - An older stable version: wallet release `c9fef54e` (npm 0.3.335,
   pinned 2026-12-04): the [0.3.335 release notes](#release-03335).
@@ -1344,8 +1360,8 @@ Listed in the official [MCP Registry](https://registry.modelcontextprotocol.io/v
 as `io.github.ShinjukuStaition/shinjuku-shield` (the older name `io.github.ShinjukuStaition/shinjuku-mcp` is deprecated). npm: [`shinjuku-shield`](https://www.npmjs.com/package/shinjuku-shield) (the one package that holds the wallet; the older name `shinjuku-shielded` runs the same wallet at the same version, so wallets installed under it keep updating: from the release after 0.3.186 it is a small package that runs `shinjuku-shield`; 0.3.186 and earlier hold the same files),
 published from this repository's workflow with npm provenance (from 0.1.1).
 
-Live on Solana mainnet. The current wallet release is `f94e4f7c` (npm
-0.3.360, pinned 2026-12-16). How to start: [Release 0.3.360](#release-03360).
+Live on Solana mainnet. The current wallet release is `b498351e` (npm
+0.3.362, pinned 2026-12-16). How to start: [Release 0.3.362](#release-03362).
 
 Every release and its changes: [CHANGELOG.md](CHANGELOG.md).
 
@@ -1383,7 +1399,7 @@ X: [@Shin_StAItion](https://x.com/Shin_StAItion)
 ```
 git clone https://github.com/ShinjukuStaition/shinjuku-shield
 cd shinjuku-shield
-node verify.mjs 0.3.360
+node verify.mjs 0.3.362
 ```
 
 - It downloads the npm package `shinjuku-shield` and checks it against its npm sha512.
@@ -1416,7 +1432,7 @@ Our website serves the files and their SHA-256 hashes at
 `https://shinjukustaition.com/proof-tools/<sha8>/`. This repository is a
 second, separate place for those hashes: each release adds its row here.
 
-The stable version is `f94e4f7c`, on npm as `shinjuku-shield@0.3.360`
+The stable version is `b498351e`, on npm as `shinjuku-shield@0.3.362`
 (pinned 2026-12-16). Use it for a new install.
 A row marked "candidate" records a
 release served beside the stable version and published on npm under the
@@ -1785,9 +1801,9 @@ is in the [changelog](CHANGELOG.md).
 | 2026-12-13 (stable until 2026-12-16, 0.3.357) | [`7a2ec16e`](https://shinjukustaition.com/wallet/7a2ec16e/shinjuku-wallet.mjs) | `7a2ec16e6d60b80a721eb4ff35c35c89e8a602c380790117fcc0cc1903a6ecb5` | 14,036,770 | [`f8ea3738`](https://shinjukustaition.com/proof-tools/f8ea3738/SHA256SUMS) | `f8ea3738903128152725ef9f6505c53fb61ff142734ba1a63b218915eb96a3c8` | 36 (205,459,679 bytes) |
 | 2026-12-14 (candidate, npm `next`, 0.3.358) | [`40601bc8`](https://shinjukustaition.com/wallet/40601bc8/shinjuku-wallet.mjs) | `40601bc8c3958adb36dd679424326e395ea02e2b05d066666171950d6f5e8722` | 14,089,588 | [`f8ea3738`](https://shinjukustaition.com/proof-tools/f8ea3738/SHA256SUMS) | `f8ea3738903128152725ef9f6505c53fb61ff142734ba1a63b218915eb96a3c8` | 36 (205,459,679 bytes) |
 | 2026-12-15 (candidate, npm `next`, 0.3.359) | [`eb3d9ffc`](https://shinjukustaition.com/wallet/eb3d9ffc/shinjuku-wallet.mjs) | `eb3d9ffce0dd8c9f16d78456dd2bbe530f6e7d1d2b90ede788bf4a152153d452` | 14,106,844 | [`f8ea3738`](https://shinjukustaition.com/proof-tools/f8ea3738/SHA256SUMS) | `f8ea3738903128152725ef9f6505c53fb61ff142734ba1a63b218915eb96a3c8` | 36 (205,459,679 bytes) |
-| 2026-12-15 (stable, npm `latest`, 0.3.360) | [`f94e4f7c`](https://shinjukustaition.com/wallet/f94e4f7c/shinjuku-wallet.mjs) | `f94e4f7c9c5cfdb58b1d9d8bdbb166f3cea36961fba0dee0abc18012fc3151dc` | 14,111,960 | [`f8ea3738`](https://shinjukustaition.com/proof-tools/f8ea3738/SHA256SUMS) | `f8ea3738903128152725ef9f6505c53fb61ff142734ba1a63b218915eb96a3c8` | 36 (205,459,679 bytes) |
+| 2026-12-15 (stable until 2026-12-16, 0.3.360) | [`f94e4f7c`](https://shinjukustaition.com/wallet/f94e4f7c/shinjuku-wallet.mjs) | `f94e4f7c9c5cfdb58b1d9d8bdbb166f3cea36961fba0dee0abc18012fc3151dc` | 14,111,960 | [`f8ea3738`](https://shinjukustaition.com/proof-tools/f8ea3738/SHA256SUMS) | `f8ea3738903128152725ef9f6505c53fb61ff142734ba1a63b218915eb96a3c8` | 36 (205,459,679 bytes) |
 | 2026-12-16 (candidate, npm `next`, 0.3.361) | [`1bc0af36`](https://shinjukustaition.com/wallet/1bc0af36/shinjuku-wallet.mjs) | `1bc0af365825b251f340db5b4c71127d6b3456a7ae21b4e68639210a87ac28a7` | 13,274,073 | [`f8ea3738`](https://shinjukustaition.com/proof-tools/f8ea3738/SHA256SUMS) | `f8ea3738903128152725ef9f6505c53fb61ff142734ba1a63b218915eb96a3c8` | 36 (205,459,679 bytes) |
-| 2026-12-16 (candidate, npm `next`, 0.3.362) | [`b498351e`](https://shinjukustaition.com/wallet/b498351e/shinjuku-wallet.mjs) | `b498351e596ad1cc17d11e55802d5e5646a1292a127362464c818d947be9d035` | 13,279,944 | [`f8ea3738`](https://shinjukustaition.com/proof-tools/f8ea3738/SHA256SUMS) | `f8ea3738903128152725ef9f6505c53fb61ff142734ba1a63b218915eb96a3c8` | 36 (205,459,679 bytes) |
+| 2026-12-16 (stable, npm `latest`, 0.3.362) | [`b498351e`](https://shinjukustaition.com/wallet/b498351e/shinjuku-wallet.mjs) | `b498351e596ad1cc17d11e55802d5e5646a1292a127362464c818d947be9d035` | 13,279,944 | [`f8ea3738`](https://shinjukustaition.com/proof-tools/f8ea3738/SHA256SUMS) | `f8ea3738903128152725ef9f6505c53fb61ff142734ba1a63b218915eb96a3c8` | 36 (205,459,679 bytes) |
 
 Beside each wallet file, the website also serves `LICENSE.txt` (the
 copyright notice), `THIRD_PARTY_NOTICES.txt` (the open-source licenses inside
@@ -1804,7 +1820,7 @@ You do not need this part: `shinjuku setup` does all of it. It is for a
 machine without npm, or to get and check each file yourself.
 
 The wallet needs Node.js 24.22.1 or later (or Node.js 22.23.4 or later) and nothing
-else. The stable release is `f94e4f7c`: put it in place of `<sha8>` below.
+else. The stable release is `b498351e`: put it in place of `<sha8>` below.
 
 ### 1. Download
 
