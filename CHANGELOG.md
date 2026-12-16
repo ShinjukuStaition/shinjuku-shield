@@ -4,6 +4,25 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-16: wallet release `5e681fe4`, npm `shinjuku@0.3.364` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version `0.3.362`. To try the candidate, install its
+exact version. It is the candidate `0.3.363` with these changes:
+
+- **Hermes without a key to copy.** With a Hermes plugin that makes its own key, setup
+  and the private AI screens no longer ask you to copy one. With the plugin in Hermes's
+  catalog today, the steps stay as they were.
+- **Clearer words.** Setup no longer says that a new Hermes uses another AI model, and
+  it says what it adds to an app: the wallet's tools (balance, pay, send).
+- **Commands you can copy.** On the private AI screens, each command stands on a line of
+  its own.
+- **Installers of this version**, for programs that check an installer by its SHA-256:
+  - `https://shinjukustaition.com/wallet/5e681fe4/install-0.3.364.sh`
+    `ebd0b49fff89ead9ad6d5cd83358d09876d4d8d9425e72861abaeece7c9c580e`
+  - `https://shinjukustaition.com/wallet/5e681fe4/install-0.3.364.ps1`
+    `134924098d930f2dbfc4749a2e38d197d8221b6a4fe68c150f3225b4bc6fa7d4`
+
 ## 2026-12-16: wallet release `1e708ac8`, npm `shinjuku@0.3.363` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
