@@ -4,6 +4,28 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-16: wallet release `1bc0af36`, npm `shinjuku@0.3.361` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version `0.3.360`. To try the candidate, install its
+exact version. It is `0.3.360` with these changes:
+
+- **Hermes setup.** Setup for private AI in Hermes asks no question about
+  paying in a token, names no token price and writes no coin setting. A new
+  profile pays in USDC. A setting that you saved before stays.
+- **Pay-me links.** When a Shinjuku wallet pays your link, the get-paid screen
+  shows "Paid" in seconds. Before, it could take about a minute.
+- **While a payment runs.** A payment that started less than two minutes ago
+  says "started a moment ago" and is no longer called unfinished. The wallet
+  says that what it does not spend comes back.
+- **Private AI.** Each screen says that your AI credit pays first when it can,
+  else your private balance. The wallet tells you when your saved model has a
+  new version, and when it could not save your choice of a model.
+- **Balance.** Each balance of 0 that you ask for names the step that adds
+  money. Esc at the private AI address page goes back to the home screen at once.
+- **Files.** The published wallet file holds no source comments, so it is about
+  0.8 MB smaller.
+
 ## 2026-12-16: wallet release `f94e4f7c`, npm `shinjuku@0.3.360` (stable, npm tag `latest`)
 
 The new stable version. It replaces `0.3.357` (wallet release `7a2ec16e`). It is
