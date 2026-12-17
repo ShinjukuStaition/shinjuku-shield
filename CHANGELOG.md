@@ -4,6 +4,29 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-17: wallet release `b930fd8b`, npm `shinjuku@0.3.367` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version `0.3.366`. To try the candidate, install its
+exact version. It is the stable version `0.3.366` with these changes:
+
+- **Less memory.** A wallet that waits in an agent app holds about 40 % less memory on
+  Windows and about 28 % less on Linux.
+- **Tor starts again by itself.** When the wallet's Tor ends while an agent app is open,
+  the wallet starts it again at once.
+- **When many people pay at the same moment.** The wallet says that your payment is not
+  confirmed yet and asks you to ask again in a minute. It then checks the same payment and
+  never pays twice.
+- **Setup on a difficult network.** The question about the public setup files stays open
+  for 12 hours. When Tor cannot be downloaded, setup names the likely cause.
+- **Signed programs on Windows.** The messages no longer say that the proof programs are
+  not signed, because they are.
+- **Installers of this version**, for programs that check an installer by its SHA-256:
+  - `https://shinjukustaition.com/wallet/b930fd8b/install-0.3.367.sh`
+    `ea5b4aa0e48dfa72c5740c395603dbc27aac68e60e32be69b6317f18fe80fdf3`
+  - `https://shinjukustaition.com/wallet/b930fd8b/install-0.3.367.ps1`
+    `10d7c8f90fb0f29f66598e4f1db6855e8ee9fe3b833154dd3f6c639efc9dae4b`
+
 ## 2026-12-16: wallet release `3e996fbe`, npm `shinjuku@0.3.366` (stable, npm tag `latest`)
 
 The new stable version. It replaces `0.3.362` (wallet release `b498351e`). It is
