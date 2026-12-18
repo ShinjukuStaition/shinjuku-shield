@@ -257,6 +257,9 @@ does not name these steps. Use the steps above.
 
 ### Known limits
 
+- On a network that blocks Tor, the start through a Tor bridge can stop at "Tor 25%" after
+  one minute. Nothing is sent, and the wallet says so. Ask again: a later try can pass. A fix
+  is in work for the next version.
 - After a break of a few hours, the next question of a long AI chat can take several
   times more from your AI credit than the one before it. The AI company then reads the
   whole chat again at its full price. A new chat costs less.
