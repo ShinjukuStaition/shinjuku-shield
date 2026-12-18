@@ -4,6 +4,33 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-18: wallet release `bc510a57`, npm `shinjuku@0.3.368` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version `0.3.366`. To try the candidate, install its
+exact version. It is the candidate `0.3.367` with these changes:
+
+- **Tor on a network that blocks it.** The wallet gives Tor only the bridges that
+  answer, and a bridge start that loads the list of Tor relays gets more time before
+  it starts again. When Tor did not start, the home screen says that Tor can work now.
+- **True waiting words for Tor.** A start through a bridge or Snowflake says from its
+  first line that it can take a few minutes. A Tor step that does not move for 30
+  seconds says that the wallet still connects and the most it waits. Setup counts the
+  seconds of one step without starting again.
+- **When the history servers do not answer.** The wallet asks once more by itself, then
+  says in plain words what happened and what to do.
+- **When many people pay at the same moment.** The first answer says that your payment
+  waits its turn.
+- **A price above what Shinjuku can pay privately now.** A price above the largest private
+  payment Shinjuku can make now is refused before anything is paid, with that amount named.
+- **Combining small received payments.** When an agent app has the wallet combine
+  received payments into one before a payment, that step now finishes.
+- **Installers of this version**, for programs that check an installer by its SHA-256:
+  - `https://shinjukustaition.com/wallet/bc510a57/install-0.3.368.sh`
+    `8c2f753f10c8d93c994ee95e34ddf188517da5dd95bd4453b6b3cc63ded120ee`
+  - `https://shinjukustaition.com/wallet/bc510a57/install-0.3.368.ps1`
+    `4becc1d6b60383ee138430cb0b5442ed71750845caf6f84ac23efc9db0c54c69`
+
 ## 2026-12-17: wallet release `b930fd8b`, npm `shinjuku@0.3.367` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
