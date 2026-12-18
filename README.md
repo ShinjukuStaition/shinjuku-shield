@@ -183,7 +183,7 @@ it. On Windows and on Linux x64 the wallet runs its own Tor in the background: y
    The line downloads Shinjuku from our website and Node.js from nodejs.org directly (Tor is not set
    up yet), so both see your IP address for that download.
 
-   If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, use the Command Prompt line above.
+   If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, use the Command Prompt line above. If you install Shinjuku with npm on Windows, type the npm line and your first `shinjuku` in Command Prompt: Windows PowerShell's default setting refuses npm's script files ("running scripts is disabled"). After the first `shinjuku` in Command Prompt, plain `shinjuku` works in PowerShell too.
 
    Setup asks these questions, in this order: make a new wallet or restore one; use Tor
    (Enter = yes); which AI apps on this computer to add Shinjuku to (only when it finds
@@ -239,8 +239,8 @@ Your wallet, its address and its balance stay the same. Save a backup first: typ
 - **The one-line install:** run the line from Get started again. Setup starts by
   itself and moves your AI apps that use this wallet to the new version. Then restart
   those apps.
-- **npm:** install the `shinjuku` package again with npm, as you did the first time.
-  Then type `shinjuku`: it moves your AI apps in the same way. Restart those apps. With
+- **npm:** install the `shinjuku` package again with npm, as you did the first time (on Windows, in Command Prompt).
+  Then type `shinjuku` (on Windows, in Command Prompt too): it moves your AI apps in the same way. Restart those apps. With
   a Node.js that is too old for the wallet, use the one-line install in place of this.
   Update the same way you installed: an npm install does not replace an older one-line
   install, and your terminal can then still start the older one.
@@ -913,7 +913,7 @@ the stable version 0.3.368 (wallet release `bc510a57`). Its SHA-256 in the
 Releases table is
 `bc510a57860261a3d69d5c5b8aeb3109a2cc2ca2e5e7c45aa902147ce492862e`.
 
-1. Install the npm package into a new, empty folder. Type each line alone:
+1. Install the npm package into a new, empty folder. Type each line alone (on Windows, in Command Prompt: Windows PowerShell's default setting refuses npm's script files):
 
    ```sh
    mkdir shinjuku-check
@@ -1081,7 +1081,7 @@ you paid, in millionths of a USDC (3118 = 0.003118 USDC).
 
 ### 3b. TypeScript or JavaScript (needs Node.js)
 
-Node.js is already on your computer if the wallet runs. In a new folder:
+Node.js is already on your computer if the wallet runs. In a new folder (on Windows, in Command Prompt: Windows PowerShell's default setting refuses npm's and npx's script files):
 
 ```
 npm install openai tsx
@@ -1863,6 +1863,7 @@ is in the [changelog](CHANGELOG.md).
 | 2026-12-16 (stable until 2026-12-18, 0.3.366) | [`3e996fbe`](https://shinjukustaition.com/wallet/3e996fbe/shinjuku-wallet.mjs) | `3e996fbe3346120fe7396abf91c77de77ee7a9ab2b9ba62b08365bd10daec4c8` | 13,285,686 | [`f8ea3738`](https://shinjukustaition.com/proof-tools/f8ea3738/SHA256SUMS) | `f8ea3738903128152725ef9f6505c53fb61ff142734ba1a63b218915eb96a3c8` | 36 (205,459,679 bytes) |
 | 2026-12-17 (candidate, npm `next`, 0.3.367) | [`b930fd8b`](https://shinjukustaition.com/wallet/b930fd8b/shinjuku-wallet.mjs) | `b930fd8b5fc567a4e3cebfbb9a643c749a0d633bb0970ad148b72baf37e872d4` | 13,296,302 | [`f8ea3738`](https://shinjukustaition.com/proof-tools/f8ea3738/SHA256SUMS) | `f8ea3738903128152725ef9f6505c53fb61ff142734ba1a63b218915eb96a3c8` | 36 (205,459,679 bytes) |
 | 2026-12-18 (stable, npm `latest`, 0.3.368) | [`bc510a57`](https://shinjukustaition.com/wallet/bc510a57/shinjuku-wallet.mjs) | `bc510a57860261a3d69d5c5b8aeb3109a2cc2ca2e5e7c45aa902147ce492862e` | 13,307,190 | [`f8ea3738`](https://shinjukustaition.com/proof-tools/f8ea3738/SHA256SUMS) | `f8ea3738903128152725ef9f6505c53fb61ff142734ba1a63b218915eb96a3c8` | 36 (205,459,679 bytes) |
+| 2026-12-18 (candidate, npm `next`, 0.3.370) | [`617a6308`](https://shinjukustaition.com/wallet/617a6308/shinjuku-wallet.mjs) | `617a6308633e3497eb7e5a1849a3ebd0a7d67f196cdae4925a435202d8a95497` | 13,333,383 | [`f8ea3738`](https://shinjukustaition.com/proof-tools/f8ea3738/SHA256SUMS) | `f8ea3738903128152725ef9f6505c53fb61ff142734ba1a63b218915eb96a3c8` | 36 (205,459,679 bytes) |
 
 Beside each wallet file, the website also serves `LICENSE.txt` (the
 copyright notice), `THIRD_PARTY_NOTICES.txt` (the open-source licenses inside
