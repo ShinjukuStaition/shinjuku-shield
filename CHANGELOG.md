@@ -4,6 +4,42 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-18: wallet release `617a6308`, npm `shinjuku@0.3.370` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version `0.3.368`. To try the candidate, install its
+exact version. 0.3.369 was not published. 0.3.370 is the stable version
+`0.3.368` with these changes:
+
+- **Tor on a network that blocks it.** The wallet keeps what it learned about the Tor
+  bridges between tries, so a later start through a bridge does not wait for a bridge
+  that serves nothing. A bridge that holds Tor at the start is left out, and the start
+  goes on without it. Each bridge step gets two minutes.
+- **When no way into Tor works.** The words say so and name the two ways that are
+  left: a volunteer's computer (Snowflake), which a command typed in a terminal asks
+  you about, or Tor off. They no longer say to ask again. The command they name works
+  as your wallet was installed, with the install line first when you have no
+  `shinjuku` command.
+- **Combining received payments.** A wallet with one account combines its own received
+  payments and pays in the same step.
+- **Private AI questions.** Before an AI question that needs several paid steps, the
+  wallet checks that your balance pays each step, and says how much to add when it
+  does not.
+- **Request ids.** The wallet makes the id of each payment request itself. An id that an
+  earlier payment used is answered as that earlier payment, in plain words.
+- **Remove Shinjuku on Windows.** `shinjuku uninstall` finds the programs that use
+  Shinjuku also when Windows refuses the first way to list them. When it cannot
+  tell, it says to close the apps that use Shinjuku and run it again in a window on
+  the desktop.
+- **The Windows install lines.** Where the wallet shows how to install or update
+  Shinjuku on Windows, it shows the two lines of the website, each with the window
+  it runs in: Windows PowerShell or Command Prompt.
+- **Installers of this version**, for programs that check an installer by its SHA-256:
+  - `https://shinjukustaition.com/wallet/617a6308/install-0.3.370.sh`
+    `5dd5aae36fdc0c5caaa0d222d2bf5953a351e718e9f84454cf2d9cd92e402d96`
+  - `https://shinjukustaition.com/wallet/617a6308/install-0.3.370.ps1`
+    `d227670cc3df65af6d7288e7fde7802c4f339d845c4254aa87f9b5e4f7063a41`
+
 ## 2026-12-18: wallet release `bc510a57`, npm `shinjuku@0.3.368` (stable, npm tag `latest`)
 
 The new stable version. It replaces `0.3.366` (wallet release `3e996fbe`). It is
