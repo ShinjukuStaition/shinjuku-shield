@@ -412,17 +412,24 @@ jobs:
           [[ "$(jq -r '.engines.node' package.json)" == ">=8" ]] || { echo "::error::shinjuku-shield engines must be >=8 (the launcher's range)"; exit 1; }
           [[ "$(jq -r '.engines.node' ../names/shinjuku/package.json)" == ">=8" ]] || { echo "::error::shinjuku engines must be >=8 (the launcher's range)"; exit 1; }
           node --check seller.mjs
+          node --check seller.cjs
           node --check shinjuku-seller.mjs
           # The name a seller's server imports resolves to the checked file, and the name the two pointers resolve still does.
           try="$RUNNER_TEMP/try-exports"
           mkdir -p "$try/node_modules/shinjuku-shield"
-          cp package.json shinjuku-wallet.mjs seller.mjs shinjuku-seller.mjs "$try/node_modules/shinjuku-shield/"
-          (cd "$try" && node --input-type=commonjs -e 'for (const [name, file] of [["shinjuku-shield/seller", "seller.mjs"], ["shinjuku-shield/shinjuku-wallet.mjs", "shinjuku-wallet.mjs"]]) { if (require("path").basename(require.resolve(name, { paths: [process.cwd()] })) !== file) throw new Error(name); }')
-          [[ "$(jq -r '.exports["./seller"]' package.json)" == "./seller.mjs" ]] || { echo "::error::exports ./seller is not ./seller.mjs"; exit 1; }
+          cp package.json shinjuku-wallet.mjs seller.mjs seller.cjs shinjuku-seller.mjs "$try/node_modules/shinjuku-shield/"
+          (cd "$try" && node --input-type=commonjs -e 'for (const [name, file] of [["shinjuku-shield/seller", "seller.cjs"], ["shinjuku-shield/shinjuku-wallet.mjs", "shinjuku-wallet.mjs"]]) { if (require("path").basename(require.resolve(name, { paths: [process.cwd()] })) !== file) throw new Error(name); }')
+          # A CommonJS server (require) gets seller.cjs, an ES module server (import) gets seller.mjs; both call the same library.
+          (cd "$try" && node --input-type=module -e 'if (!import.meta.resolve("shinjuku-shield/seller").endsWith("/seller.mjs")) throw new Error("import of shinjuku-shield/seller is not seller.mjs");')
+          [[ "$(jq -r '.exports["./seller"].import' package.json)" == "./seller.mjs" ]] || { echo "::error::exports ./seller import is not ./seller.mjs"; exit 1; }
+          [[ "$(jq -r '.exports["./seller"].require' package.json)" == "./seller.cjs" ]] || { echo "::error::exports ./seller require is not ./seller.cjs"; exit 1; }
+          # The require form never lets a request through before the seller started: here the x402 packages are not
+          # installed, so the start fails, and a request must get 503 and never reach the next handler.
+          (cd "$try" && node --input-type=commonjs -e 'const { shinjukuSeller } = require("shinjuku-shield/seller"); const s = shinjukuSeller({ routes: { "GET /x": { price: "$0.01" } } }); const res = { headersSent: false, statusCode: 0, setHeader() {}, end() { this.headersSent = true; } }; let on = false; s.middleware({ method: "GET", url: "/x" }, res, () => { on = true; }); s.ready.then(() => { throw new Error("the start must fail without the x402 packages"); }, () => setTimeout(() => { if (on || res.statusCode !== 503) throw new Error("a failed start must answer 503 and never go on"); console.log("failed start: 503, not passed on"); }, 50));')
           # A text check: loading the library needs the x402 packages, which this job does not install.
-          node --input-type=commonjs -e 'const fs = require("fs"); if (!/export\s*\{[^}]*\bcreateShinjukuSeller\b[^}]*\}/.test(fs.readFileSync("shinjuku-seller.mjs", "utf8"))) throw new Error("the seller library does not export createShinjukuSeller"); const loader = fs.readFileSync("seller.mjs", "utf8"); if (!/export async function createShinjukuSeller\b/.test(loader) || !/library\.createShinjukuSeller\(/.test(loader)) throw new Error("seller.mjs does not call createShinjukuSeller");'
+          node --input-type=commonjs -e 'const fs = require("fs"); if (!/export\s*\{[^}]*\bcreateShinjukuSeller\b[^}]*\}/.test(fs.readFileSync("shinjuku-seller.mjs", "utf8"))) throw new Error("the seller library does not export createShinjukuSeller"); const loader = fs.readFileSync("seller.mjs", "utf8"); if (!/export async function createShinjukuSeller\b/.test(loader) || !/library\.createShinjukuSeller\(/.test(loader)) throw new Error("seller.mjs does not call createShinjukuSeller"); const cjs = fs.readFileSync("seller.cjs", "utf8"); if (!/import\("\.\/seller\.mjs"\)/.test(cjs) || !/library\.createShinjukuSeller\(/.test(cjs) || !/module\.exports = \{ createShinjukuSeller, shinjukuSeller \}/.test(cjs)) throw new Error("seller.cjs does not call seller.mjs");'
           npm pack --dry-run --json > "$RUNNER_TEMP/pack.json"
-          for f in shinjuku-wallet.mjs seller.mjs shinjuku-seller.mjs SELLER_THIRD_PARTY_NOTICES.txt manifest.json shinjuku.cjs install.sh install.ps1; do
+          for f in shinjuku-wallet.mjs seller.mjs seller.cjs shinjuku-seller.mjs SELLER_THIRD_PARTY_NOTICES.txt manifest.json shinjuku.cjs install.sh install.ps1; do
             jq -e --arg f "$f" '.[0].files | any(.path == $f)' "$RUNNER_TEMP/pack.json" > /dev/null || { echo "::error::the package does not hold $f"; exit 1; }
           done
           # The package holds exactly the Tor files the step above laid out from its fixed list (a release in TOR_LEGACY:

@@ -32,7 +32,10 @@
     "shinjuku-wallet": "shinjuku.cjs"
   },
   "exports": {
-    "./seller": "./seller.mjs",
+    "./seller": {
+      "import": "./seller.mjs",
+      "require": "./seller.cjs"
+    },
     "./shinjuku-wallet.mjs": "./shinjuku-wallet.mjs",
     "./shinjuku.cjs": "./shinjuku.cjs",
     "./manifest.json": "./manifest.json",
@@ -44,6 +47,7 @@
     "install.ps1",
     "shinjuku-wallet.mjs",
     "seller.mjs",
+    "seller.cjs",
     "shinjuku-seller.mjs",
     "LICENSE.txt",
     "THIRD_PARTY_NOTICES.txt",
