@@ -12,7 +12,7 @@
 // failed start every request answers 503 (nothing is served, paid or not), as an ES module server whose start fails
 // does not run at all.
 
-/** How long one request waits for the seller's start before it gets 503 (the start includes Tor). Session-made, 2026-12-21. */
+/** How long one request waits for the seller's start before it gets 503 (the start includes Tor). */
 const START_WAIT_MS = 120000;
 
 let started;
