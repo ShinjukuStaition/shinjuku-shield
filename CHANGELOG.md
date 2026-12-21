@@ -4,6 +4,30 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-21: wallet release `edeff844`, npm `shinjuku@0.3.371` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version `0.3.370`. To try the candidate, install its
+exact version. 0.3.371 is the stable version `0.3.370` with these changes:
+
+- **The Windows lines.** No line that the wallet shows names a `.cmd` file. Where you
+  have no `shinjuku` command yet, the line installs it first. A line inside a sentence
+  is the Windows PowerShell line, with how Command Prompt takes it.
+- **Sending money out in a terminal.** A send shows one plain line when the network
+  is slow, then the result. It shows no request id and no retry lines.
+- **Sending all of a balance made of received payments.** Each payment you received
+  stays a part of its own. When one send cannot take all of them, the wallet sends
+  them one after another in a terminal, and says how many sends it makes.
+  Known limit: when the last of these sends stops, the result also says "The other
+  sends are done.", a line that does not help there.
+- **Reading the balance.** A payment record in the pool that is not well formed no longer
+  stops a balance read.
+- **Installers of this version**, for programs that check an installer by its SHA-256:
+  - `https://shinjukustaition.com/wallet/edeff844/install-0.3.371.sh`
+    `c077fa9844040f6bb4e735018195833927bc3766095e7eb31cdc74c52716dedd`
+  - `https://shinjukustaition.com/wallet/edeff844/install-0.3.371.ps1`
+    `040753007cf7758c7b3db1946ec62468bc4606f226c579891a200ae179426bfc`
+
 ## 2026-12-18: wallet release `617a6308`, npm `shinjuku@0.3.370` (stable, npm tag `latest`)
 
 The new stable version. It replaces `0.3.368` (wallet release `bc510a57`). It is
