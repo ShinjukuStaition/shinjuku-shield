@@ -1282,9 +1282,14 @@ one to another place.
   transfer from a Shinjuku float pocket to the seller. Many buyers pay from
   the same float pockets. The transfer lands seconds after the pool payment,
   so time can pair the two.
-- For a float payment, our server sees which private payment paid which
-  seller, the price, the URL, and the time, until the payment is final or
-  refunded. It does not see your wallet.
+- For a float payment, our server sees the seller's address and the price
+  while the payment runs; your wallet does not send it the URL. It keeps a
+  record that ties your private payment to its payout: a digest of your
+  payment, the price, which of our wallets paid the seller, and the times.
+  With the public chain, this record shows which seller was paid. Our server
+  keeps this record after the payment is final too, because it needs it to
+  refund a wrong or second payment and to recover after a failure. It does
+  not see your wallet. We are working on keeping less.
 - `wallet_add_funds`: the chain shows the USDC that arrives at the one-time
   address, the amount, and the time. Use each address for one payer.
 - `wallet_shield` is a public step: the chain shows USDC leave the wallet's
