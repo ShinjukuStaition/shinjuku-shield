@@ -4,6 +4,24 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-22: wallet release `a01beef8`, npm `shinjuku@0.3.378` (stable, npm tag `latest`)
+
+The new stable version. It replaces `0.3.374` (wallet release `af2b4602`). It is
+the candidate 0.3.378 below with no other change.
+
+- **Hermes asks you again.** Setup of 0.3.374 let Hermes run 11 of the wallet's tools
+  without a question; none of them pays or sends. The update with the install line
+  takes these approvals out, when all 11 are still there.
+- **Installers of this version**, for programs that check an installer by its SHA-256:
+  - `https://shinjukustaition.com/wallet/a01beef8/install-0.3.378.sh`
+    `2e08dc5aca205d3282bcfb7f6d1d073a1b950a18ff5eb39967a76acffdb64157`
+  - `https://shinjukustaition.com/wallet/a01beef8/install-0.3.378.ps1`
+    `d63432ade68b4d2a8c7349ede0fc79c5f18fdbfc0d4d7b5c040610c051ba1955`
+
+Set it up with one line: see Install in the README. To update an older
+version, see Update in the README. The candidate entries 0.3.378, 0.3.377 and
+0.3.376 below list each change since 0.3.374. 0.3.375 was not published.
+
 ## 2026-12-22: wallet release `a01beef8`, npm `shinjuku@0.3.378` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
