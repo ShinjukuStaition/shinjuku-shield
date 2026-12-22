@@ -4,6 +4,35 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-22: wallet release `16d86cb8`, npm `shinjuku@0.3.377` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version `0.3.374`. To try the candidate, install its
+exact version. 0.3.377 is the candidate `0.3.376` with these changes:
+
+- **A wallet that is too old for Shinjuku's pool.** When Shinjuku's pool changes
+  and this wallet version cannot read it, the wallet says so in plain words: your
+  money is safe, and here is the line that updates the wallet. It makes no new
+  address in that state. An address made before stays yours, and USDC sent there
+  waits for the update. After the update, run the same command again: your
+  balance comes back, and an open send or deposit goes on where it stopped.
+- **The update step fits your window.** On the home screen, the update step names
+  the command as it was typed in that window, so it also works as typed in a
+  Windows window.
+- **Clearer deposit checks.** When the chain reader (RPC) that you named refuses
+  the check of a deposit, the wallet says which setting to change, or to leave it out
+  so that the wallet uses Shinjuku's own chain reader. These words no longer say
+  that nothing moved, because a deposit that was sent can already be in the pool.
+- **The Shinjuku bar stays on screen.** A typed command such as the add-money
+  screen with its QR code keeps the Shinjuku bar on the two bottom rows of the
+  window, as setup, the private AI chat and the home screen already do. The QR
+  code is sized to fit above it.
+- **Installers of this version**, for programs that check an installer by its SHA-256:
+  - `https://shinjukustaition.com/wallet/16d86cb8/install-0.3.377.sh`
+    `1bb79cea791291630e903f273668e9471b0bfd3d5298447fc8f46a0c26ca7769`
+  - `https://shinjukustaition.com/wallet/16d86cb8/install-0.3.377.ps1`
+    `7521772becc048b033e5817491571b87fd46599017ef8d27cea1926e63c9d3af`
+
 ## 2026-12-22: wallet release `2f444144`, npm `shinjuku@0.3.376` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
