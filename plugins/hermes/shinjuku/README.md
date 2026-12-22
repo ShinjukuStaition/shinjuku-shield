@@ -41,6 +41,7 @@ again by itself and the plugin connects (70 seconds on our test computer). You c
 
 Start Hermes and ask "set up my Shinjuku wallet". Hermes gives you the address of Shinjuku's install page:
 https://shinjukustaition.com/wallet#quick-start
+If Hermes has no AI model yet, it cannot answer you: open that page yourself.
 
 1. Open that page.
 2. Under "Set up the wallet", copy the line for your computer: Windows PowerShell, Windows Command Prompt or Linux.
@@ -109,8 +110,9 @@ makes that USDC private.
 
 Setup of wallet version 0.3.374 puts 11 of the wallet's tools on Hermes's permanent allowlist, so Hermes runs them
 without its question. None of them pays or sends money to anyone. Later versions of setup put no tool there.
-`shinjuku setup --add-to hermes` with a later version takes those 11 out when all 11 are still there; an update by
-itself leaves them. To make Hermes ask before every wallet call, delete the lines that start with `- mcp:shinjuku/`
+`shinjuku setup --add-to hermes` with a later version takes those 11 out when all 11 are still there. An update with
+the install line to version 0.3.377 or later takes them out too, when all 11 are still there; an update to version
+0.3.376 leaves them. To make Hermes ask before every wallet call, delete the lines that start with `- mcp:shinjuku/`
 under `command_allowlist:` in Hermes's settings file `config.yaml`; setup shows its path.
 
 ## Update the wallet
