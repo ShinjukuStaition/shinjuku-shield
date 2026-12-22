@@ -4,6 +4,28 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-22: wallet release `a01beef8`, npm `shinjuku@0.3.378` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version `0.3.374`. To try the candidate, install its
+exact version. 0.3.378 is the candidate `0.3.377` with these changes:
+
+- **Amounts are easier to type.** Each question that asks for an amount of USDC
+  (add money, send, make public USDC private, spending limits) also takes `.01`
+  for 0.01 and `2.` for 2. No amount that the wallet took before means a
+  different amount now. When the add-money, make-private or spending-limit
+  question cannot use what you typed, it first says what is wrong with it (a
+  comma, a sign, a letter, two points, more than 6 digits after the point, or 0),
+  then asks again.
+- **Plain text in files.** When the wallet's output goes to a file or to another
+  program, for example `shinjuku payments 2> payments.txt`, it holds no colour
+  codes, also when the other output still goes to the terminal.
+- **Installers of this version**, for programs that check an installer by its SHA-256:
+  - `https://shinjukustaition.com/wallet/a01beef8/install-0.3.378.sh`
+    `2e08dc5aca205d3282bcfb7f6d1d073a1b950a18ff5eb39967a76acffdb64157`
+  - `https://shinjukustaition.com/wallet/a01beef8/install-0.3.378.ps1`
+    `d63432ade68b4d2a8c7349ede0fc79c5f18fdbfc0d4d7b5c040610c051ba1955`
+
 ## 2026-12-22: wallet release `16d86cb8`, npm `shinjuku@0.3.377` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
