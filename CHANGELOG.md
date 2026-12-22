@@ -4,6 +4,27 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-22: wallet release `af2b4602`, npm `shinjuku@0.3.374` (stable, npm tag `latest`)
+
+The new stable version. It replaces `0.3.370` (wallet release `617a6308`). It is
+the candidate 0.3.373 below with these changes:
+
+- **Add money without its setup files.** When the files that make a deposit private
+  are missing, adding money stops at once, before any step starts. It says to run
+  setup again, which installs them and keeps your wallet, then to add money again.
+- **The same in an agent app.** When a set-up wallet does not have those files, the
+  wallet's money tools in an agent app say that nothing was moved, and that setup
+  downloads the files again and keeps your money.
+- **Installers of this version**, for programs that check an installer by its SHA-256:
+  - `https://shinjukustaition.com/wallet/af2b4602/install-0.3.374.sh`
+    `f80392d088da1d7a9abbc63a41f43f28a5cebaad4c5ece4c24c47958346d3a26`
+  - `https://shinjukustaition.com/wallet/af2b4602/install-0.3.374.ps1`
+    `2967aca1a70dbedefc7fe71cb4e50e5989c7314c998be5b56763256f8ba0a4e5`
+
+Set it up with one line: see Get started in the README. To update an older
+version, see Update in the README. The candidate entries 0.3.373, 0.3.372 and
+0.3.371 below list each other change since 0.3.370.
+
 ## 2026-12-21: wallet release `b60bfbc9`, npm `shinjuku@0.3.373` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
