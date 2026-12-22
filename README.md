@@ -12,6 +12,37 @@
 
 **The privacy suite for AI. Shield once. Pay anywhere.**
 
+<a name="get-started"></a>
+
+## Install
+
+**Windows.** Open PowerShell: press the Windows key, type `PowerShell` and press Enter.
+Paste this line there and press Enter:
+
+```powershell
+irm https://shinjukustaition.com/install.ps1 | iex
+```
+
+**Linux.** Open a terminal, paste this line and press Enter:
+
+```sh
+curl -fsSL https://shinjukustaition.com/install.sh | sh
+```
+
+The line installs Shinjuku, and then setup starts. It asks a few questions: at most of them,
+Enter keeps the default ([First steps](#first-steps) lists them). You need no Node.js and no
+administrator rights.
+
+To open Shinjuku later, open a new terminal window and type `shinjuku`.
+
+If you use Command Prompt instead:
+
+```bat
+curl -fsL -m 10 --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o "%TEMP%\install.cmd" && ("%TEMP%\install.cmd" & del "%TEMP%\install.cmd") || echo The download did not come. Check your internet connection and run the line again, or use the PowerShell line from the same page.
+```
+
+## What it does
+
 Install it once. Take your privacy everywhere you and your AI go.
 
 - **Private payments.** Your AI pays for services online from your shielded balance: a private
@@ -23,10 +54,84 @@ Install it once. Take your privacy everywhere you and your AI go.
 - **No SOL needed.** Add USDC from any wallet or exchange. USDC is a digital dollar: 1 USDC is
   worth about 1 US dollar. We pay the network fees.
 
-It works today in Claude Code and in a terminal. To start, follow the line in
-[Get started](#get-started).
+It works today in Claude Code and in a terminal.
 
-### For builders
+## First steps
+
+Tor is optional: setup asks whether to use it. On Windows and on Linux x64 the wallet runs its own Tor in the background: you start nothing.
+
+### What the install line does
+
+The line installs the `shinjuku` command for your user, with no sudo and no administrator
+rights, and starts setup.
+The line changes your PATH, so that each new window finds the command. On Windows it adds
+its folder to your user PATH. On Linux it adds a line to your shell's start files (for
+example `~/.bashrc` and `~/.profile`) when its folder is not on your PATH yet. To leave PATH as it is, set
+`SHINJUKU_NO_MODIFY_PATH=1` before you run the line.
+The line downloads Shinjuku from our website and Node.js from nodejs.org directly (Tor is not set
+up yet), so both see your IP address for that download.
+
+### If you install with npm on Windows
+
+If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, use the Command Prompt line above. If you install Shinjuku with npm on Windows, type the npm line and your first `shinjuku` in Command Prompt: Windows PowerShell's default setting refuses npm's script files ("running scripts is disabled"). After the first `shinjuku` in Command Prompt, plain `shinjuku` works in PowerShell too.
+
+### Setup's questions
+
+Setup asks these questions, in this order: make a new wallet or restore one; use Tor
+(Enter = yes); which AI apps on this computer to add Shinjuku to (only when it finds
+some); where to save your backup; and how much USDC to add (Enter = add money later). At
+the end it asks one more question: when your private balance holds money, "Ask your first
+private AI question now?"; else "Open Shinjuku now?". At the backup question, type a
+number from the list or a folder (or s to skip for now). At the other questions, Enter
+keeps the default.
+It makes the wallet on your machine and a private passphrase file, and
+downloads every proof file it needs (about 205 MB on Linux, 225 MB on Windows, checked by hash).
+Some of these files are programs from us. The wallet runs them on your computer to make
+the proofs for its private payments. The set of files is the one that this wallet version
+names, or a newer one that our signed release list names, for example after an upgrade of
+the payment program on Solana.
+
+### Add it to your agent app
+
+For Claude Code, run
+`shinjuku setup --add-to claude-code` once. For Claude Desktop, Cursor and
+other apps, setup prints the config at the end: paste it once (in Claude
+Desktop, Settings > Developer > Edit Config opens its settings file). Then
+restart the app once. On Windows, Claude Desktop keeps running when you close
+its window: right-click its icon by the clock (it may be under the ^ arrow
+there) and choose Exit, then open it again. On a Mac, press Command+Q. Your
+agent app then starts the wallet by itself.
+
+Setup also adds the wallet for you to other apps: `--add-to codex` for the ChatGPT desktop app (its Codex
+side) and Codex CLI, `--add-to claude-desktop` for Claude Desktop, also
+the Microsoft Store version, and `--add-to hermes` for Hermes Agent. Setup then
+says how to restart and check that app. In the ChatGPT desktop app, use its Codex side: ChatGPT's own chat
+cannot start a program on your computer.
+
+### Add money
+
+Ask your agent "Give me an address to add 1 USDC to my wallet." It gives
+you a one-time address. If you skipped the backup in setup, it asks you to save the
+backup first. Nothing moves until you send USDC on Solana to it
+from your own wallet or an exchange. You need no SOL. A few minutes after it
+arrives, the wallet moves it into your own private balance; it pays no one
+and sends nothing out.
+
+### Use it
+
+Ask your agent to pay a URL, find a paid API, send money out,
+or ask an AI model. Every feature below works from a plain request.
+
+In a terminal, `shinjuku help` lists every command.
+
+### Remove Shinjuku (beta)
+
+In a terminal, type `shinjuku uninstall`. It shows what it will remove and asks first. It takes the
+wallet out of your agent apps and removes the program (if you installed with npm, it shows the npm line to type). Your
+wallet folder, with your keys and your money, stays on the computer, and a new install uses it again. Do not delete that
+folder unless you have a backup of it.
+
+## For builders
 
 Shinjuku Shield is a privacy-only x402 payment facilitator on Solana.
 An agent pays an x402 endpoint from a balance that it holds itself. No
@@ -45,11 +150,6 @@ transaction names its wallet as the payer.
   other). The seller changes nothing. Your wallet pays us privately, and we
   pay the seller from our own float. The chain shows Shinjuku paying the
   seller, never your wallet.
-
-> **Notice, 2026-11-01:** Shinjuku updated its on-chain program at 11:50 UTC.
-> If you use version 0.3.131, update to the stable version 0.3.374: run the line in
-> [Get started](#get-started). Your balance is safe.
-> The next release follows such an update by itself.
 
 ## What your agent gets
 
@@ -106,6 +206,11 @@ This repository holds the setup guide, the [examples](examples/), the [docs](#do
   changelog of the wallet file, up to `08a4b56f` (npm 0.3.8):
   [changelog-to-0.3.8.md](docs/changelog-to-0.3.8.md).
 
+> **Notice, 2026-11-01:** Shinjuku updated its on-chain program at 11:50 UTC.
+> If you use version 0.3.131, update to the stable version 0.3.374: run the line in
+> [Install](#install). Your balance is safe.
+> The next release follows such an update by itself.
+
 ## Release 0.3.374
 
 Stable version, pinned 2026-12-22. A self-custody wallet for AI agents. It
@@ -139,97 +244,15 @@ candidates 0.3.373, 0.3.372 and 0.3.371, list each change.
   missing, adding money stops at once, before any step starts, and says to run setup
   again: setup installs them and keeps your wallet. An agent app says the same.
 
-If Windows blocks the update line that an older wallet shows, use the install line in
-Get started below (or on the website): it installs 0.3.374 and keeps your wallet.
-
-### Get started
-
-You need no Node.js for the line below. Tor is optional: setup asks whether to use
-it. On Windows and on Linux x64 the wallet runs its own Tor in the background: you start nothing.
-
-1. **Set up the wallet.** In a terminal, copy the line for your system.
-
-   Windows PowerShell:
-
-   ```powershell
-   irm https://shinjukustaition.com/install.ps1 | iex
-   ```
-
-   Windows Command Prompt:
-
-   ```bat
-   curl -fsL -m 10 --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o "%TEMP%\install.cmd" && ("%TEMP%\install.cmd" & del "%TEMP%\install.cmd") || echo The download did not come. Check your internet connection and run the line again, or use the PowerShell line from the same page.
-   ```
-
-   Linux:
-
-   ```sh
-   curl -fsSL https://shinjukustaition.com/install.sh | sh
-   ```
-
-   The line installs the `shinjuku` command for your user, with no sudo and no administrator
-   rights, and starts setup. In a new terminal window, type `shinjuku` to open it.
-   The line changes your PATH, so that each new window finds the command. On Windows it adds
-   its folder to your user PATH. On Linux it adds a line to your shell's start files (for
-   example `~/.bashrc` and `~/.profile`) when its folder is not on your PATH yet. To leave PATH as it is, set
-   `SHINJUKU_NO_MODIFY_PATH=1` before you run the line.
-   The line downloads Shinjuku from our website and Node.js from nodejs.org directly (Tor is not set
-   up yet), so both see your IP address for that download.
-
-   If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, use the Command Prompt line above. If you install Shinjuku with npm on Windows, type the npm line and your first `shinjuku` in Command Prompt: Windows PowerShell's default setting refuses npm's script files ("running scripts is disabled"). After the first `shinjuku` in Command Prompt, plain `shinjuku` works in PowerShell too.
-
-   Setup asks these questions, in this order: make a new wallet or restore one; use Tor
-   (Enter = yes); which AI apps on this computer to add Shinjuku to (only when it finds
-   some); where to save your backup; and how much USDC to add (Enter = add money later). At
-   the end it asks one more question: when your private balance holds money, "Ask your first
-   private AI question now?"; else "Open Shinjuku now?". At the backup question, type a
-   number from the list or a folder (or s to skip for now). At the other questions, Enter
-   keeps the default.
-   It makes the wallet on your machine and a private passphrase file, and
-   downloads every proof file it needs (about 205 MB on Linux, 225 MB on Windows, checked by hash).
-   Some of these files are programs from us. The wallet runs them on your computer to make
-   the proofs for its private payments. The set of files is the one that this wallet version
-   names, or a newer one that our signed release list names, for example after an upgrade of
-   the payment program on Solana.
-
-2. **Add it to your agent app.** For Claude Code, run
-   `shinjuku setup --add-to claude-code` once. For Claude Desktop, Cursor and
-   other apps, setup prints the config at the end: paste it once (in Claude
-   Desktop, Settings > Developer > Edit Config opens its settings file). Then
-   restart the app once. On Windows, Claude Desktop keeps running when you close
-   its window: right-click its icon by the clock (it may be under the ^ arrow
-   there) and choose Exit, then open it again. On a Mac, press Command+Q. Your
-   agent app then starts the wallet by itself.
-
-   Setup also adds the wallet for you to other apps: `--add-to codex` for the ChatGPT desktop app (its Codex
-   side) and Codex CLI, `--add-to claude-desktop` for Claude Desktop, also
-   the Microsoft Store version, and `--add-to hermes` for Hermes Agent. Setup then
-   says how to restart and check that app. In the ChatGPT desktop app, use its Codex side: ChatGPT's own chat
-   cannot start a program on your computer.
-
-3. **Add money.** Ask your agent "Give me an address to add 1 USDC to my wallet." It gives
-   you a one-time address. If you skipped the backup in setup, it asks you to save the
-   backup first. Nothing moves until you send USDC on Solana to it
-   from your own wallet or an exchange. You need no SOL. A few minutes after it
-   arrives, the wallet moves it into your own private balance; it pays no one
-   and sends nothing out.
-
-4. **Use it.** Ask your agent to pay a URL, find a paid API, send money out,
-   or ask an AI model. Every feature below works from a plain request.
-
-In a terminal, `shinjuku help` lists every command.
-
-**Remove Shinjuku (beta).** In a terminal, type `shinjuku uninstall`. It shows what it will remove and asks first. It takes the
-wallet out of your agent apps and removes the program (if you installed with npm, it shows the npm line to type). Your
-wallet folder, with your keys and your money, stays on the computer, and a new install uses it again. Do not delete that
-folder unless you have a backup of it.
+If Windows blocks the update line that an older wallet shows, use the line in
+[Install](#install) at the top (or on the website): it installs 0.3.374 and keeps your wallet.
 
 ### Update from an older version
 
 Your wallet, its address and its balance stay the same. Save a backup first: type
 `shinjuku` and press b. Nothing updates by itself. Use the way you installed Shinjuku:
 
-- **The one-line install:** run the line from Get started again. Setup starts by
+- **The one-line install:** run the line from [Install](#install) again. Setup starts by
   itself and moves your AI apps that use this wallet to the new version. Then restart
   those apps.
 - **npm:** install the `shinjuku` package again with npm, as you did the first time (on Windows, in Command Prompt).
