@@ -4,6 +4,40 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-22: wallet release `2f444144`, npm `shinjuku@0.3.376` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version `0.3.374`. To try the candidate, install its
+exact version. 0.3.376 is the stable version `0.3.374` with these changes:
+
+- **Plain model names.** A model's name says its maker once, with size words in
+  capitals: "Qwen4 35B A3B", not "Qwen Qwen4 35b A3b". The private AI chat, its price
+  line and the answers to your agent use the same name.
+- **Receipts with no seller transfer.** When a seller sends no transfer signature,
+  the receipt says only what it can show: the seller served the request, so it was
+  paid and no refund comes, and the receipt has no seller transaction to show.
+- **A small balance in the private AI chat.** When your private balance is small,
+  the chat now says once that the answer was paid at its full quoted price, in place
+  of a request to add money.
+- **After a Shinjuku program update.** When Shinjuku's program is updated,
+  the wallet gets the new setup files by itself, once, and checks each file.
+  If they do not come, the wallet is unchanged and tries again at the next
+  command. In the minutes after an update, a balance read says in plain words
+  that it only read and that nothing was sent or changed.
+- **Payments on a restored wallet.** On a wallet restored on a computer, the
+  payment list says that payments and sends from before the restore are not
+  listed.
+- **Clearer deposit answers.** When the USDC of a deposit can already have
+  left its address (another payment of the wallet runs, or the deposit was sent
+  and its result is not known yet), the answer no longer says the USDC is at
+  the address. It says that nothing is lost and that the deposit goes on at the
+  next check.
+- **Installers of this version**, for programs that check an installer by its SHA-256:
+  - `https://shinjukustaition.com/wallet/2f444144/install-0.3.376.sh`
+    `b77774da9fad653ba49e1ff3c2cb70e3f6ba553aa9103627b5d7d46e401f754b`
+  - `https://shinjukustaition.com/wallet/2f444144/install-0.3.376.ps1`
+    `151e0c6e306e45bedbfd8545b92074181ed14419a99b6c97ebba12f6f7b6ed4c`
+
 ## 2026-12-22: wallet release `af2b4602`, npm `shinjuku@0.3.374` (stable, npm tag `latest`)
 
 The new stable version. It replaces `0.3.370` (wallet release `617a6308`). It is
