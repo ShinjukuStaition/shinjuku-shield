@@ -86,13 +86,25 @@ Ask in plain words:
   when it is private and ready to spend.
 
 The agent pays or sends only when you ask for that payment or send. The plugin marks the wallet as
-untrusted, so Hermes asks for your OK before each wallet call; you can say no, and nothing happens. Hermes 1.0.4
-asks before a balance check too, in a box with the title "Dangerous Command": that is Hermes's own title, and the
-box names the wallet's tool, for example `wallet_balance`. "Allow once" allows that one call. "Allow for this
-session" allows that one tool in this chat. "Add to permanent allowlist" stops Hermes's question for that tool in
-every chat. Choose "Allow once" for a payment or a send, never "Add to permanent allowlist". Your approval setting in
-Hermes can change when Hermes asks. The wallet can also ask you itself ("Allow once") before some steps. A balance check pays
-and sends nothing, but when USDC you added is waiting, it makes that USDC private.
+untrusted, so Hermes asks for your OK before each wallet call, a balance check too. You can say no, and nothing
+happens.
+
+In a Hermes terminal chat, Hermes asks in a box with the title "Dangerous Command": that is Hermes's own title. The
+box names the wallet's tool, for example `wallet_balance`, and gives five choices:
+
+- "Allow once" allows that one call.
+- "Allow for this session" allows that tool in this chat.
+- "Add to permanent allowlist" stops Hermes's question for that tool in every chat.
+- "Deny" stops that call. Nothing happens.
+- "Show full command" shows what the call sends. For a payment or a send, it shows the amount and the address.
+  For a private AI question, it shows the model, your question and `max_payment`, the most it may pay.
+
+For a payment, a send or a private AI question, check what it sends, then allow that one call only ("Allow once"),
+never the permanent allow. For a tool that pays and sends nothing, such as `wallet_balance` or
+`wallet_receipts`, you may choose the permanent allow, so Hermes stops asking for it. Setup never makes that choice for
+you. Your approval setting in Hermes can change when Hermes asks. The wallet can also ask you itself
+("Allow once") before some steps. A balance check pays and sends nothing, but when USDC you added is waiting, it
+makes that USDC private.
 
 ## Update the wallet
 
