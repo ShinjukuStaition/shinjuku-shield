@@ -21,16 +21,30 @@ still goes to its AI company, and that company reads what the wallet answers in 
   On Windows, download Git for Windows from https://git-scm.com/download/win, run it with its default choices,
   then close Hermes and open it again. On Linux, install Git from your system's packages.
 
-## Before you start: install and set up the wallet once
+## 1. Install the plugin
 
-Do this once, before you use the wallet in Hermes:
+In the Hermes desktop app: Capabilities → Plugins, search "Shinjuku", open the "shinjuku" card and choose
+Install. Or Capabilities → Plugins → Install from Git, then paste `https://github.com/ShinjukuStaition/hermes-shinjuku`.
+Or in a terminal:
 
-1. Open Shinjuku's install page: https://shinjukustaition.com/wallet#quick-start
+```
+hermes plugins install ShinjukuStaition/hermes-shinjuku
+hermes plugins enable shinjuku
+```
+
+The first time, the Hermes desktop app on Windows can show a red note: "MCP server shinjuku is not
+connected". This is normal and you do not need to do anything. Hermes first prepares its own copy of
+Node.js, and on a new computer that takes longer than Hermes waits. About a minute later, Hermes tries
+again by itself and the plugin connects (70 seconds on our test computer). You can close the note.
+
+## 2. Install and set up the wallet once
+
+Start Hermes and ask "set up my Shinjuku wallet". Hermes gives you the address of Shinjuku's install page:
+https://shinjukustaition.com/wallet#quick-start
+
+1. Open that page.
 2. Under "Set up the wallet", copy the line for your computer: Windows PowerShell, Windows Command Prompt or Linux.
 3. Paste it there and press Enter.
-
-You do not need to look up the page: after you install the plugin, ask Hermes anything about the wallet and it gives
-you the address.
 
 If you installed Shinjuku with npm on Windows and PowerShell says that running scripts is disabled, use the Command Prompt line on Shinjuku's install page.
 
@@ -42,33 +56,18 @@ window and type `shinjuku setup`. Setup:
 - asks whether to use Tor (yes is the default: then the services the wallet reaches do not see your IP
   address, and setup's own downloads go over Tor),
 - creates your private wallet and asks you to save its backup,
-- downloads the wallet's proof programs, and Tor when you chose Tor.
+- downloads the wallet's proof programs, and Tor when you chose Tor,
+- in its list of AI apps, keeps Hermes Agent ticked: setup adds the wallet to Hermes. It also turns off Hermes's own
+  page reader for links you type, unless you chose one yourself. Setup says so on the screen, and how to turn it on again.
+
+Hermes then loads the wallet by itself within a minute. Only if it does not show, reload the wallet in Hermes: in
+a terminal, type `/reload-mcp`; in the Hermes desktop app, press Ctrl+K and choose "Restart gateway"; if Hermes
+then asks to restart the shared gateway, choose "Restart all" (this also reconnects the other bots that share that
+gateway). (Closing the app window does not restart the wallet.)
+
+Type `/shinjuku:wallet` to see your wallet card. It says whether Tor is on.
 
 The wallet runs with Node.js on Windows (x64) and Linux. It does not run on a Mac yet.
-
-## Install the plugin
-
-1. In the Hermes desktop app: Capabilities → Plugins, search "Shinjuku", open the "shinjuku" card and choose
-   Install. Or Capabilities → Plugins → Install from Git, then paste `https://github.com/ShinjukuStaition/hermes-shinjuku`.
-   Or in a terminal:
-
-   ```
-   hermes plugins install ShinjukuStaition/hermes-shinjuku
-   hermes plugins enable shinjuku
-   ```
-
-   The first time, the Hermes desktop app on Windows can show a red note: "MCP server shinjuku is not
-   connected". This is normal and you do not need to do anything. Hermes first prepares its own copy of
-   Node.js, and on a new computer that takes longer than Hermes waits. About a minute later, Hermes tries
-   again by itself and the plugin connects (70 seconds on our test computer). You can close the note.
-
-2. Start Hermes and ask "set up my Shinjuku wallet". Hermes gives you the address of the install
-   page. Do the three steps above. Hermes then loads the wallet by itself within a minute. Only if it does not show, reload
-   the wallet in Hermes: in a terminal, type `/reload-mcp`; in the Hermes desktop app, press Ctrl+K and choose
-   "Restart gateway"; if Hermes then asks to restart the shared gateway, choose "Restart all" (this also reconnects
-   the other bots that share that gateway). (Closing the app window does not restart the wallet.)
-
-3. Type `/shinjuku:wallet` to see your wallet card. It says whether Tor is on.
 
 ## Use it
 
@@ -77,6 +76,8 @@ Ask in plain words:
 - "What is my balance?": shows your private balance, pays nothing.
 - "What does this API cost?" with its address: checks the price, pays nothing.
 - "Find a paid API for weather data": searches public lists on your computer, pays nothing.
+- "Read this page privately: https://example.com": the wallet reads the page and pays nothing. With Tor on, the site does
+  not see your IP address. Of a long page Hermes gets the first part, and the wallet saves the page in a file.
 - "Pay for this service, at most 5 cents": pays privately from your balance.
 - "Show my receipts", "Send 2 USDC back to my wallet".
 - Keep the wallet backup that setup saved (the recovery file and the passphrase file) in a safe place, away
@@ -86,8 +87,8 @@ Ask in plain words:
   when it is private and ready to spend.
 
 The agent pays or sends only when you ask for that payment or send. The plugin marks the wallet as
-untrusted, so Hermes asks for your OK before each wallet call, a balance check too. You can say no, and nothing
-happens.
+untrusted, so Hermes asks for your OK before each wallet call, a balance check too, except for a tool on Hermes's
+permanent allowlist (below). You can say no, and nothing happens.
 
 In a Hermes terminal chat, Hermes asks in a box with the title "Dangerous Command": that is Hermes's own title. The
 box names the wallet's tool, for example `wallet_balance`, and gives five choices:
@@ -99,12 +100,18 @@ box names the wallet's tool, for example `wallet_balance`, and gives five choice
 - "Show full command" shows what the call sends. For a payment or a send, it shows the amount and the address.
   For a private AI question, it shows the model, your question and `max_payment`, the most it may pay.
 
-For a payment, a send or a private AI question, check what it sends, then allow that one call only ("Allow once"),
-never the permanent allow. For a tool that pays and sends nothing, such as `wallet_balance` or
-`wallet_receipts`, you may choose the permanent allow, so Hermes stops asking for it. Setup never makes that choice for
-you. Your approval setting in Hermes can change when Hermes asks. The wallet can also ask you itself
+For a payment, a send or a private AI question, choose "Show full command" and check the amount and the address (for a
+private AI question, `max_payment`), then allow that one call only ("Allow once"), never the permanent allow. For a
+tool that pays and sends nothing, such as `wallet_balance` or `wallet_receipts`, you may choose the permanent allow, so
+Hermes stops asking for it. Your approval setting in Hermes can change when Hermes asks. The wallet can also ask you itself
 ("Allow once") before some steps. A balance check pays and sends nothing, but when USDC you added is waiting, it
 makes that USDC private.
+
+Setup of wallet version 0.3.374 puts 11 of the wallet's tools on Hermes's permanent allowlist, so Hermes runs them
+without its question. None of them pays or sends money to anyone. Later versions of setup put no tool there.
+`shinjuku setup --add-to hermes` with a later version takes those 11 out when all 11 are still there; an update by
+itself leaves them. To make Hermes ask before every wallet call, delete the lines that start with `- mcp:shinjuku/`
+under `command_allowlist:` in Hermes's settings file `config.yaml`; setup shows its path.
 
 ## Update the wallet
 

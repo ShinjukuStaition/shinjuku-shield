@@ -39,10 +39,12 @@ A self-custody Shinjuku Shield wallet; no tool takes or returns its keys or pass
   this session, or always) before each wallet call. Newer Hermes versions ask before the reads too (`wallet_balance`,
   `wallet_receipts`, `find_paid_services`), in a box that Hermes calls "Dangerous Command". Before the first one, tell
   the user in one sentence that this box comes and that a read moves nothing out of the wallet. The user's approval
-  setting in Hermes can change this. Tell the user it is Hermes asking for the wallet,
+  setting in Hermes can change this: a tool on Hermes's permanent allowlist runs with no box (setup of wallet
+  version 0.3.374 put 11 tools there that pay and send nothing, `wallet_balance` and `wallet_receipts` among them). Tell the user it is Hermes asking for the wallet,
   and that saying no is safe: nothing happens.
-  For a payment or a send, tell the user to choose "Allow once". "Add to permanent allowlist" stops Hermes's question
-  for that tool in every chat.
+  Before a payment, a send or a private AI question, tell the user to choose "Show full command" first (it shows
+  the amount and the address, or the model, the question and `max_payment`), then "Allow once". "Add to permanent
+  allowlist" stops Hermes's question for that tool in every chat.
 - **The wallet can ask too.** Some calls show the wallet's own question ("Allow once"). That is a second,
   separate question from the wallet itself. Tell the user what it allows, in the words of its text.
 - **What changes nothing:** `check_price` and `find_paid_services` pay and send nothing. `wallet_receipts`
