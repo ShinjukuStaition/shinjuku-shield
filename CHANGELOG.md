@@ -4,6 +4,30 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-24: wallet release `abbcdf73`, npm `shinjuku@0.3.379` (stable, npm tag `latest`)
+
+The new stable version. It replaces `0.3.378` (wallet release `a01beef8`).
+
+- **Clearer answers when you send.** When the send question cannot use the amount you
+  typed, it says first what is wrong with what you typed, then asks again. A pasted
+  link that it cannot use, also one without its start (such as `https://`), is not
+  called a wrong number: the question says what it takes.
+- **Plainer failure messages.** When a command cannot finish, it says why in plain words.
+- **Setup says what a no does.** Each yes or no question in setup says what happens when
+  you answer no. The Tor line is plainer, setup names the key for spending limits, and
+  a backup saved on this computer says to copy it to a USB stick.
+- **Money you received.** When your wallet holds money that you received, the wallet says
+  first that you can send it out now. To pay a service or the AI chat with it, add money
+  once. The home screen shows the key for each: send it out, or add money.
+- **Installers of this version**, for programs that check an installer by its SHA-256:
+  - `https://shinjukustaition.com/wallet/abbcdf73/install-0.3.379.sh`
+    `602938d3c82d09cb639d067affde8acbcb6100b32a4334c54b4c08d20c4a1832`
+  - `https://shinjukustaition.com/wallet/abbcdf73/install-0.3.379.ps1`
+    `943a53b8a86f840042b94a9d351864927fcb6ffc926b54aeec85cae440474cca`
+
+Set it up with one line: see Install in the README. To update an older
+version, see Update in the README.
+
 ## 2026-12-22: wallet release `a01beef8`, npm `shinjuku@0.3.378` (stable, npm tag `latest`)
 
 The new stable version. It replaces `0.3.374` (wallet release `af2b4602`). It is
