@@ -1397,7 +1397,9 @@ our first customer and our live demo.
   new setup. The [changelog](CHANGELOG.md) lists the rest.
   How to start: the [0.3.380 release notes](#release-03380).
   Hash: the `6b875d78` row of [Releases](#releases).
-- The stable version before it: wallet release `a01beef8` (npm 0.3.378,
+- The stable version before it: wallet release `abbcdf73` (npm 0.3.379,
+  pinned 2026-12-24): the [0.3.379 release notes](#release-03379).
+- An older stable version: wallet release `a01beef8` (npm 0.3.378,
   pinned 2026-12-22): the [0.3.378 release notes](#release-03378).
 - An older stable version: wallet release `af2b4602` (npm 0.3.374,
   pinned 2026-12-22): the [0.3.374 release notes](#release-03374).
