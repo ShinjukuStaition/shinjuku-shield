@@ -4,6 +4,33 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-25: wallet release `06ab8141`, npm `shinjuku@0.3.381` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version `0.3.380`. To try the candidate, install its
+exact version. 0.3.381 is the stable `0.3.380` with these changes:
+
+- **Added money that Shinjuku refuses no longer holds your wallet.** The wallet
+  tries that USDC again by itself, at longer and longer gaps, and goes on with
+  your other money.
+- **USDC that arrives late comes in by itself.** USDC sent later to an add-money address
+  that you stopped or that was already used goes into your private balance by
+  itself. Less than 0.01 USDC stays at that address, and the wallet says so.
+- **One question per send.** Each send asks one question, with the amount and the
+  whole address. Its first choice sends, its second sends nothing. A send back to
+  the wallet that added your money says that it shows both wallets are yours.
+- **Shorter answers.** Answers name no transaction id and no explorer link unless
+  you ask for them. Your payments list still shows them.
+- **Private AI address.** Each wallet keeps its own port (11402, or the next free
+  one), so two wallets on one computer each get their own address.
+- **Retry times.** When a seller answers with a server error, the "try again in"
+  time is right.
+- **Installers of this version**, for programs that check an installer by its SHA-256:
+  - `https://shinjukustaition.com/wallet/06ab8141/install-0.3.381.sh`
+    `832b6df1fedb4e60b1d87332825962420021ec98a09a35bed49840baca6f2299`
+  - `https://shinjukustaition.com/wallet/06ab8141/install-0.3.381.ps1`
+    `de4618f0f2744854b5082b6be15eb9485880a85aa049673306bab1f89ecb2a35`
+
 ## 2026-12-24: wallet release `6b875d78`, npm `shinjuku@0.3.380` (stable, npm tag `latest`)
 
 The new stable version. It replaces `0.3.379` (wallet release `abbcdf73`).
