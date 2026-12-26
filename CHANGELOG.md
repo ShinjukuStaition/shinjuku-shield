@@ -4,6 +4,45 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-26: wallet release `4cd6d3c9`, npm `shinjuku@0.3.382` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version `0.3.380`. To try the candidate, install its
+exact version. 0.3.382 is the stable `0.3.380` with these changes:
+
+- **Some seller payments that came back now go through.** A few sellers ask for extra
+  payment details. The wallet now sends back only the details that the seller can use,
+  so the payment is not refused and you get what you paid for.
+- **One question per send.** Each send asks one question, with the amount and the
+  whole address. Its first choice sends, its second sends nothing. An answer in less
+  than one second sends nothing.
+- **A send back to the wallet that added your money** says, in the same question, that
+  people can guess it's the same person. After your first yes for that address, later
+  sends to it show the plain question, also after a restart.
+- **The same send twice.** When you ask again for a send with the same amount and address
+  within 10 minutes of a finished one, the wallet does not send again: it says that the
+  send was already made, how many minutes ago and at what time on your computer. A send
+  that was never answered or was refused does not stop a new one.
+- **No second question after you say no in your app.** When your app's own approval box
+  was refused or ran out, nothing started: the agent says so and asks nothing more.
+- **Shorter answers.** Answers name no transaction id and no explorer link unless
+  you ask for them. Your payments list still shows them.
+- **Added money that Shinjuku refuses no longer holds your wallet.** The wallet
+  tries that USDC again by itself, at longer and longer gaps, and goes on with
+  your other money.
+- **USDC that arrives late comes in by itself.** USDC sent later to an add-money address
+  that you stopped or that was already used goes into your private balance by
+  itself. Less than 0.01 USDC stays at that address, and the wallet says so.
+- **Private AI address.** Each wallet keeps its own port (11402, or the next free
+  one), so two wallets on one computer each get their own address.
+- **Retry times.** When a seller answers with a server error, the "try again in"
+  time is right.
+- **Installers of this version**, for programs that check an installer by its SHA-256:
+  - `https://shinjukustaition.com/wallet/4cd6d3c9/install-0.3.382.sh`
+    `2bc2e5573d86559f3a4e8bf41bee6154572608cd72cdd4b8abdc45c1d2ca51c1`
+  - `https://shinjukustaition.com/wallet/4cd6d3c9/install-0.3.382.ps1`
+    `09a7e22af8d3c02481402e08f35769d4d77deca4e6d3ba3affc55fc1021dffbe`
+
 ## 2026-12-25: wallet release `06ab8141`, npm `shinjuku@0.3.381` (candidate, npm tag `next`)
 
 A candidate: npm publishes it under the tag `next`, and the tag `latest`
