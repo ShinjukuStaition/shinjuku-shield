@@ -4,6 +4,47 @@ The Shinjuku Shielded MCP server is the `mcp` command of the wallet file
 `shinjuku-wallet.mjs`. Each wallet release has its SHA-256 in the
 [Releases table](README.md#releases) of this repository. Dates are UTC.
 
+## 2026-12-28: wallet release `63ab76a0`, npm `shinjuku@0.3.383` (candidate, npm tag `next`)
+
+A candidate: npm publishes it under the tag `next`, and the tag `latest`
+stays on the stable version `0.3.382`. To try the candidate, install its
+exact version. 0.3.383 is the stable `0.3.382` with these changes:
+
+- **Private AI in Hermes, paid from your wallet.** Type `shinjuku hermes-key`: the wallet makes your
+  Hermes key and puts USDC on it privately from your private balance. Then install Shinjuku in Hermes
+  (`hermes plugins install shinjuku-ai`), paste the key, and choose Shinjuku private AI in `hermes model`.
+  Setup's app list names this step when Hermes is on your computer.
+- **Setup keeps the apps you left unticked:** when you run setup again, for example
+  after an update, they stay unticked. In a wallet that an earlier version set up, setup
+  now ticks no app that does not have the wallet already. Before, setup ticked Claude
+  Code again after you had chosen no app. You can still tick any app.
+- **Your AI app knows about a send you just made in the terminal.** When you ask your AI
+  app for the same send (the same amount to the same address) less than 10 minutes after
+  that send went out from the wallet's terminal, nothing new is sent: the app says how many
+  minutes ago it was made in this wallet's terminal and asks whether to send it again.
+  While the terminal send may still be on its way, nothing new is sent either, and the
+  answer says so.
+- **A send on its way.** While a send is still on its way, the answer says to ask again
+  in a minute whether it arrived.
+- **Faster over a slow Tor path.** When the wallet reads its payment history over Tor and
+  the path does not open within 4 seconds, it tries another path at once. Before, it
+  waited 20 seconds.
+- **Short internet drop:** if your internet drops while the wallet connects, it now starts its own Tor
+  connection again by itself, usually in about half a minute. Before, it could wait for minutes.
+- **Your balance says when it was read.** When the wallet shows your balance from an earlier read (for
+  example right after your internet dropped), it now names the time of that read.
+- **Stricter Tor runs.** In a run over Tor, the wallet now also refuses direct name lookups and UDP, as it
+  already refused direct connections.
+- **Less memory while idle.** The wallet in your AI app ends its helper threads after a minute with no work,
+  and starts them again when new work comes.
+- **Clearer words** in a few answers. On a Node.js version that cannot keep your requests private, the
+  wallet says so in plain words and sends nothing.
+- **Installers of this version**, for programs that check an installer by its SHA-256:
+  - `https://shinjukustaition.com/wallet/63ab76a0/install-0.3.383.sh`
+    `a6d8d982e506a996f7c7de2c5d3e46483b328ab3a1804f0d59bbd381a3dd49c1`
+  - `https://shinjukustaition.com/wallet/63ab76a0/install-0.3.383.ps1`
+    `4cec33adbefb3ea0c97d34a013f3605e637ad54c3d748b088028e9ca3ea88bf2`
+
 ## 2026-12-26: wallet release `4cd6d3c9`, npm `shinjuku@0.3.382` (stable, npm tag `latest`)
 
 The new stable version. It replaces `0.3.380` (wallet release `6b875d78`).
