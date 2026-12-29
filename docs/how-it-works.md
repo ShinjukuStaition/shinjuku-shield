@@ -88,8 +88,9 @@ seller from our own float.
 
 Limits: the transfer from our float pocket shows the seller, the amount,
 and the time. Our server sees which private payment paid which seller, the
-price, the resource URL, and the time, until the payment is final or
-refunded. A seller whose `exact` offer names our own facilitator is paid the
+price, and the time. Current wallets do not send it the resource URL. It
+keeps a record of the payment after the payment is final too
+([privacy-model.md](privacy-model.md) says what is in it). A seller whose `exact` offer names our own facilitator is paid the
 same way. A refund waits for the next pool
 anchor: it comes back within about 7 minutes.
 

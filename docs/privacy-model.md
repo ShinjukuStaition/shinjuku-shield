@@ -22,7 +22,7 @@ service, and the RPC relay.
 |---|---|---|
 | Chain | A pool program call signed by our fee payer, and its time. | The payer, the amount, and any token movement. |
 | Seller | Your request, the price, the time, and your IP unless you use `--tor`. | Your wallet's key. |
-| Our facilitator | What it processes: the payment, its time, and the IP of each request (a Tor exit with `--tor`). | Your keys and seed. |
+| Our facilitator | What it processes: the payment, its time, the resource URL, and the IP of each request (a Tor exit with `--tor`). | Your keys and seed. |
 | RPC | With our relay (the default): which addresses your wallet reads, the transactions it sends, and your IP unless `--tor`. With your own RPC: the same, at your provider. | Your keys. |
 | MCP host and model provider | Every URL, body, price, and paid answer the agent handles. | Your keys and passphrase: they stay in the wallet process. |
 
@@ -40,11 +40,20 @@ own facilitator settles that transfer.
 | Chain | Your payment to us: a pool program call, as for `shielded-exact`. Then a transfer from a Shinjuku float pocket to the seller: the amount, the seller, and the time. | Your wallet. Many buyers pay from the same float pockets, so a chain observer cannot group one buyer's purchases. |
 | Seller | A Shinjuku float pocket, the price, the time, and your IP unless `--tor`. | Your wallet. |
 | The seller's facilitator | Our float pocket, the seller, the amount, and the time. | Your wallet. |
-| Our facilitator | That this private payment paid seller X: the price, the resource URL, and the time. It keeps that link only until the payment is final or refunded. The IP of each request (a Tor exit with `--tor`). | Your wallet's key and seed. |
+| Our facilitator | That this private payment paid seller X, the price, and the time. The IP of each request (a Tor exit with `--tor`). | Your wallet's key and seed. With a current wallet, the resource URL. |
 | MCP host and model provider | Every URL, body, price, and paid answer. | Your keys. |
 
-Limits: until a float payment is final or refunded, our server holds your
-private payment and the seller transfer together. The seller's price is
+The record: when the payment is final, our server deletes the seller's
+address from its record. It keeps, encrypted and with no end date, a digest
+of your payment, the price, which of our wallets paid the seller, and the
+times. With the public chain, this record shows which seller was paid. Our
+server needs it to refund a wrong or second payment and to recover after a
+failure.
+
+The URL: the wallet does not send our server the resource URL since npm
+0.3.132. A wallet of version 0.3.131 or older still sends it.
+
+Limits: the seller's price is
 public on chain, as it is in its 402. The transfer to the seller lands
 seconds after your pool payment, so time can pair the two; the pool payment
 still does not show your wallet. If the seller does not take the
@@ -125,8 +134,9 @@ can see.
 - **See what it processes.** Our server sees your deposits, payments, and
   exits, their times, and the IP of each request (a Tor exit with `--tor`).
 - **Link a float payment to its seller.** For float pay, our server sees
-  which private payment paid which seller, the price, the URL, and the time,
-  until the payment is final or refunded. It does not see your wallet.
+  which private payment paid which seller, the price, and the time. It keeps
+  a record after the payment is final too (see "Float pay" above). It does
+  not see your wallet, and current wallets do not send it the URL.
 - **Setup keys.** The proving keys came from single-operator setups. No
   multi-party ceremony has run.
 - **No audit.** No independent audit of the circuits, the verifiers, or the

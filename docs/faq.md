@@ -40,8 +40,9 @@ the facilitator serves now.
 
 Our server sees what it processes: your deposits, payments, and exits, their
 times, and the IP of each request (a Tor exit with `--tor`). With float pay
-we also see which private payment paid which seller, the price, and the
-URL, until the payment is final or refunded. We do not see your wallet. The
+we also see which private payment paid which seller, and the price. Current
+wallets do not send us the URL. We keep a record of the payment after it is
+final too. We do not see your wallet. The
 details for each scheme are in
 [privacy-model.md](privacy-model.md).
 

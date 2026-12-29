@@ -2253,9 +2253,10 @@ What it does not hide:
   When you are the only user (k=1), waiting buys nothing. Our pools are new
   and have few users.
 - **Float pay: our server sees both sides.** For a float payment, our server
-  sees that this private payment paid seller X, the price, the resource URL,
-  and the time. It does not see your wallet. It keeps that link only until
-  the payment is final or refunded.
+  sees that this private payment paid seller X, the price, and the time. It
+  does not see your wallet, and current wallets do not send it the URL. It
+  keeps a record of the payment after the payment is final too
+  ([What others can see](#what-others-can-see) says what is in it).
 - **Float pay: the seller's price is public.** The transfer from our float
   pocket to the seller shows the amount, the seller, and the time. It lands
   seconds after your pool payment, so time can pair the two.

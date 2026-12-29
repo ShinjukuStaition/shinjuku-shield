@@ -34,8 +34,9 @@ facilitator, 0.10 and 1.50 USDC: see [proof.md](proof.md).
 - You and your facilitator see a Shinjuku float pocket, the price, and the
   time. You do not see the buyer's wallet. You see the buyer's IP unless it
   uses `--tor`.
-- We see that a private payment paid you, the price, the URL, and the time,
-  until the payment is final or refunded. We do not see the buyer's wallet.
+- We see that a private payment paid you, the price, and the time, and we
+  keep a record of the payment after it is final too. Current wallets do not
+  send us your URL. We do not see the buyer's wallet.
 - The chain shows our float pocket paying you, the amount, and the time.
   Many buyers pay from the same float pockets.
 
