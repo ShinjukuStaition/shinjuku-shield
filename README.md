@@ -12,6 +12,17 @@
 
 **The privacy suite for AI. Shield once. Pay anywhere.**
 
+Private, anonymous, untraceable. One private balance pays for web services and AI answers, and no payment names your wallet.
+
+- **Pay x402 sellers on Solana, also ones you have never used before.** x402 is how apps and AI agents pay for web services by themselves. Your AI finds the service, pays it and brings back the answer.
+- **Uncensored private AI.** Lyber's uncensored and abliterated models, 25% below Lyber's own price, with zero-data-retention models. No account, no email, no card.
+- **Never on our disk.** Our server writes no AI question and no answer to disk.
+- **Tor built in.** The wallet runs its own Tor, on by default, and hides your internet address.
+- **You hold the keys.** The wallet makes them on your computer. We never have them.
+- **No SOL needed.** Add USDC, a digital dollar, on Solana from any wallet or exchange. We pay the network fees.
+
+Works on Windows and Linux: in your terminal, in Claude Code, and as private AI in Hermes.
+
 <a name="get-started"></a>
 
 ## Install
@@ -40,21 +51,6 @@ If you use Command Prompt instead:
 ```bat
 curl -fsL -m 10 --retry 3 --retry-all-errors https://shinjukustaition.com/install.cmd -o "%TEMP%\install.cmd" && ("%TEMP%\install.cmd" & del "%TEMP%\install.cmd") || echo The download did not come. Check your internet connection and run the line again, or use the PowerShell line from the same page.
 ```
-
-## What it does
-
-Install it once. Take your privacy everywhere you and your AI go.
-
-- **Private payments.** Your AI pays for services online from your shielded balance: a private
-  balance that stays in your own wallet. No transaction names your wallet as the payer.
-- **Private AI.** Each AI answer is paid privately, and the AI service does not see who asked.
-  More is coming.
-- **Your keys stay with you.** The wallet makes your keys on your computer. We never hold them,
-  and only they can spend your balance.
-- **No SOL needed.** Add USDC from any wallet or exchange. USDC is a digital dollar: 1 USDC is
-  worth about 1 US dollar. We pay the network fees.
-
-It works today in Claude Code and in a terminal.
 
 ## First steps
 
@@ -1337,44 +1333,44 @@ each shield and unshield, the wallet writes an encrypted backup to
 complete, verified backups. They are on the same disk as the wallet: copy
 one to another place.
 
-## What others can see
+<a name="what-others-can-see"></a>
+<a name="what-the-privacy-covers-and-what-it-does-not"></a>
 
-- The seller sees your request, the price, the time, and your IP unless you
-  use `--tor`.
-- Your agent host and its model provider see every URL, body, price, paid
-  answer, amount, and unshield address the agent handles. A local model
-  removes that observer.
-- Your MCP client app (Claude Code, Codex, Claude Desktop, Cursor, ...) answers the
-  confirmation of a send, not the model. So a prompt-injected agent cannot
-  approve a send. But the wallet trusts the client app to show the dialog to
-  you: a malicious or modified client app could answer "accept" by itself.
-  For a strict setup, name your addresses with `--unshield-to` and use a
-  client without elicitation. Then any other address is refused.
-- Our facilitator processes your payment. It keeps no access logs.
-- On chain, a `shielded-exact` payment names no payer. A float pay
-  payment is a pool payment to us (the payer hidden), then a normal USDC
-  transfer from a Shinjuku float pocket to the seller. Many buyers pay from
-  the same float pockets. The transfer lands seconds after the pool payment,
-  so time can pair the two.
-- For a float payment, our server sees the seller's address and the price
-  while the payment runs; your wallet does not send it the URL. It keeps a
-  record that ties your private payment to its payout: a digest of your
-  payment, the price, which of our wallets paid the seller, and the times.
-  With the public chain, this record shows which seller was paid. Our server
-  keeps this record after the payment is final too, because it needs it to
-  refund a wrong or second payment and to recover after a failure. It does
-  not see your wallet. We are working on keeping less.
-- `wallet_add_funds`: the chain shows the USDC that arrives at the one-time
-  address, the amount, and the time. Use each address for one payer.
-- `wallet_shield` is a public step: the chain shows USDC leave the wallet's
-  own key, the amount, and the time.
-- `wallet_unshield` is a public step: the chain shows the amount, the
-  address that receives it, and the time.
-- `inference_chat`: Shinjuku, the AI service and the company that runs the
-  model see the prompt and the answer.
-- The UNSHIELDED line of `wallet_balance` reads the wallet's own key. The RPC
-  (our relay by default) sees which key it reads.
-- Privacy needs a crowd. With few users, timing can still link payments.
+## Privacy details
+
+**On the public record (the blockchain)**
+
+- A payment from your private balance names no payer. When a seller takes `shielded-exact`, the record shows the time of the payment, not the amount.
+- For a standard x402 seller that takes USDC, you pay us privately and we pay the seller. The record shows our wallet, the seller, the amount and the time. It comes within seconds of your private payment, so the time can pair the two.
+- Money you add is public until it is private: the record shows the amount and the time at your one-time address. Use each address for one payer.
+- Money you send out is public: the record shows the amount, the time and the address that gets it.
+- `wallet_shield` moves USDC from the wallet's own public address into your private balance. That step is public: the address, the amount and the time.
+- The seller's own payment service sees the same as the public record: our wallet, the seller, the amount and the time.
+- More users make a match harder. Our pools are new and have few users, so an uncommon amount or a close time can pair two steps.
+
+**What our server sees**
+
+- Your payments, the money you add and the money you send out, with their times, and the internet address of each request. We keep no log of that address, and with Tor on we do not see it. On Linux arm64, the wallet uses a Tor that you install yourself.
+- For a payment to an outside seller: the seller's address and the price, not your wallet. Our server deletes the seller's address when the payment is final. It keeps, encrypted and with no end date, a digest of your payment, the price, which of our wallets paid the seller, and the times. With the public record, this shows which seller was paid. Our server needs it for refunds and to recover after a fault.
+- The link you pay: current wallets do not send it to us. A wallet of npm 0.3.131 or older still does. When you pay a private Shinjuku seller, our server settles that payment, sees the link and keeps it.
+- For each time you add or send money: the amount, the time and the Solana transaction, encrypted, with no end date. Our server deletes your one-time address within about a day, and the address you sent to about 10 minutes after the send lands. The public record shows both.
+
+**What the AI service sees**
+
+- Shinjuku, Lyber and the company that runs the model read each question to answer it. It is not end-to-end encryption. Lyber gets the question from our server, without your wallet and without your internet address. What you write in a question can still identify you.
+- Zero data retention is Lyber's policy for the models marked with it, with the exceptions that Lyber lists, such as a cache or a legal order.
+- An abliterated model refuses much less. It can still refuse some questions.
+
+**What others see**
+
+- The seller sees your request, the price and the time. It sees your internet address unless you use Tor.
+- Your AI app sees all that your agent handles: links, prices, paid answers and addresses. Its AI company sees what the app sends it. A model on your own computer removes the AI company, not the app.
+- An AI app that supports it shows you a question before a send. The wallet trusts that app to show it. For a strict setup, name your addresses with `--unshield-to` and use an app without that question: then every other address is refused.
+- The service that reads Solana for your wallet sees which accounts it reads. By default that is our server; with your own provider, it is that provider, and a provider link with your key in it names you.
+
+**Keys and checks**
+
+- The keys of our main payment pool came from a setup by one person, offline. No outside audit of the proofs has run.
 
 ## Which endpoints you can pay
 
@@ -2235,43 +2231,8 @@ that moves value.
 - We never ask for your seed, passphrase, or recovery file. Anyone who asks
   is not us.
 
-## What the privacy covers, and what it does not
+## Speed and size
 
-What no transaction names: the wallet that paid a seller from a Shinjuku
-Shielded balance. With float pay, the chain shows a pool payment (the payer hidden)
-and then a Shinjuku float pocket that pays the seller. Many buyers pay from
-the same float pockets, so a chain observer cannot group one buyer's
-purchases.
-
-What it does not hide:
-
-- **Our server sees what it processes**: your deposits, payments, and exits,
-  their times, and the IP address of each request (a Tor exit with
-  `--tor`).
-- **Deposits are public.** A deposit's amount and time are public. With few
-  depositors in a pool, time can pair your deposit with your later payments.
-  When you are the only user (k=1), waiting buys nothing. Our pools are new
-  and have few users.
-- **Float pay: our server sees both sides.** For a float payment, our server
-  sees that this private payment paid seller X, the price, and the time. It
-  does not see your wallet, and current wallets do not send it the URL. It
-  keeps a record of the payment after the payment is final too
-  ([What others can see](#what-others-can-see) says what is in it).
-- **Float pay: the seller's price is public.** The transfer from our float
-  pocket to the seller shows the amount, the seller, and the time. It lands
-  seconds after your pool payment, so time can pair the two.
-- **Another facilitator sees its last step.** The seller's own facilitator
-  settles the transfer from our float pocket. It sees our pocket, the
-  seller, the amount, and the time, as the chain does.
-- **Your own traces.** A keyed RPC URL names you. The timing of your
-  requests links them. Everything you sign on chain is public.
-
-Keys, audits, and limits:
-
-- The production keys of the main shielded pool came from a
-  single-operator offline setup. No multi-party ceremony has run.
-- No independent audit of the circuits, the verifiers, or the binding has
-  run.
 - Do not expect a cold wallet to settle at once: on 2026-09-23 a payment
   took 1.5 to 4 minutes.
 - A new deposit pays after the next pool anchor (about every 30 s when the
