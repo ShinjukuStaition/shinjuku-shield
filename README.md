@@ -6,6 +6,7 @@
 <img alt="MCP" src="https://img.shields.io/badge/MCP-stdio-DEB868?style=flat-square&labelColor=0C0707">
 <img alt="Self-custody" src="https://img.shields.io/badge/keys-self--custody-DEB868?style=flat-square&labelColor=0C0707">
 <img alt="Tor" src="https://img.shields.io/badge/Tor-built%20in-ECE6DA?style=flat-square&labelColor=0C0707">
+<a href="https://www.tensorblock.co/mcp/servers/github-shinjukustaition-shinjuku-shield-b9624abe"><img src="https://mcp-index.tensorblock.co/v1/servers/github-shinjukustaition-shinjuku-shield-b9624abe/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
 </p>
 
 # Shinjuku Shield
