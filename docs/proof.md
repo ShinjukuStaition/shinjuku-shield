@@ -30,6 +30,18 @@ seller. We read all four again on 2026-10-11 from the public RPC
 | 0.10 USDC to a stock PayAI seller, 15 s, 08:27Z. | [`5v44HKT1…MpbG`](https://solscan.io/tx/5v44HKT15m24LdYy7PsHuZgTnQsQTWXfbDN7ZgTzTumDUXQGMAnqpCSshFUxB3XeY2nJ1CydsMbrKmNr9YgxMpbG) | [`3tDcBaMb…qrps`](https://solscan.io/tx/3tDcBaMbxKXnhfE3AmbmTeKAJ2oYFuswV5JUZdq3ay4VpjZhzepqWkgooqVqzRG3CJy5YX1gdYmFTEpWXYQCqrps) | Payment: one pool program call signed only by our fee payer (`6LhX4sv2…`). Transfer: 100,000 atomic USDC from a Shinjuku float pocket to the seller, signed by the seller's facilitator fee payer and the float pocket. | The buyer's wallet. The payment moves no token and shows no amount. |
 | 1.50 USDC to a stock PayAI seller, 20 s, 08:52Z. | [`2KnWsvJV…hdwy`](https://solscan.io/tx/2KnWsvJV86EP8LtD6xhGJ46xFt4oRDdZCh6MZLFDftzhVQjebxTnNvCVxdH4JMLV9UPWsVRaMBG4qi8XuaqZhdwy) | [`q2nPBr6o…UAo2`](https://solscan.io/tx/q2nPBr6o2wRwRy8pCyevNmzb1mm9G3jHqTT7kE8dk21tQYRGjTb2v7wBJh3gDaVwcWqDNgqp6VjJgbW9FUDUAo2) | The same shape: 1,500,000 atomic USDC from a float pocket to the seller. | The buyer's wallet. |
 
+To check the two seller credits, use the transfer column. The same USDC
+token account is at index 2 in the first transaction and 3 in the second.
+Find the transfer's destination in `transaction.message.accountKeys` each
+time. Match that zero-based `accountIndex` and the USDC mint in both
+`meta.preTokenBalances` and `meta.postTokenBalances`. Subtract the raw
+`uiTokenAmount.amount` values (six decimals for USDC).
+
+| Seller transfer | Slot | Before | After | Credit (atomic USDC) |
+|---|---:|---:|---:|---:|
+| `3tDcBaMb…qrps` | 455584993 | 20989916 | 21089916 | 100000 |
+| `q2nPBr6o…UAo2` | 455591925 | 21089916 | 22589916 | 1500000 |
+
 Limits: each transfer to the seller landed 2 to 3 seconds after its buyer
 payment, so time pairs them in a quiet pool. Our server saw which payment
 paid which seller until each row was final.
